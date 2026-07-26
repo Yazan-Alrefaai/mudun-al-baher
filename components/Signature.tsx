@@ -35,7 +35,7 @@ export default function Signature() {
         <div className="shell">
           <Reveal>
             <p className="micro mb-7 flex items-center gap-4 text-brass-500">
-              <span className="tabular-nums text-brass-700">02</span>
+              <span className="tabular-nums text-brass-600">02</span>
               <span className="inline-block h-px w-10 bg-line-strong" />
               {t("طبق الاختصاص", "Signature")}
             </p>

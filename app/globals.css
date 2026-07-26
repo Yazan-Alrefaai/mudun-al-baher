@@ -24,17 +24,22 @@
   --color-sea-500: #17505f;
   --color-sea-300: #7ba8b6;
 
-  /* brass ramp */
+  /* brass ramp — 900 and 700 are gradient/fill stops, not text colours.
+     brass-600 is the dimmest brass that still clears AA (5.35:1 on ink,
+     4.92:1 on surface-2), so small numerals use that. */
   --color-brass-900: #5f4620;
   --color-brass-700: #936f31;
+  --color-brass-600: #a37e3b;
   --color-brass-500: #c9a153;
   --color-brass-300: #e3c78e;
   --color-brass-100: #fbf0d8;
 
-  /* text */
+  /* text — every value below clears WCAG AA (4.5:1) on ink, surface-1 and
+     surface-2. `faint` was #6d675f at 3.30:1 on surface-2, which is a fail at
+     the .micro sizes it is actually used at. */
   --color-cream: #f2ece1;
   --color-muted: #9d968c;
-  --color-faint: #6d675f;
+  --color-faint: #857f77;
 
   --color-line: rgba(227, 199, 142, 0.14);
   --color-line-strong: rgba(227, 199, 142, 0.3);

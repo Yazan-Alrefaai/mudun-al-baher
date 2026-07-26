@@ -127,7 +127,7 @@ export function SectionHead({
     <div className={className}>
       <Reveal>
         <div className="micro mb-7 flex items-center gap-4 text-brass-500">
-          <span className="tabular-nums text-brass-700">{index}</span>
+          <span className="tabular-nums text-brass-600">{index}</span>
           <span className="inline-block h-px w-10 bg-line-strong" />
           <span>{label}</span>
         </div>

@@ -87,6 +87,7 @@ export default function Footer() {
       {/* oversized wordmark bleeding off the bottom */}
       <span
         aria-hidden
+        data-decorative
         className="display pointer-events-none absolute inset-x-0 -bottom-[3.5vw] text-center text-[19vw] leading-none text-cream/[0.022] select-none"
       >
         {t("مدن البحر", "Mudun Al Baher")}

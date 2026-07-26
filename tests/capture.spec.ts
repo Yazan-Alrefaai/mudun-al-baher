@@ -114,11 +114,11 @@ test.describe("P0.1 — interactive states", () => {
     await waitForStage(page);
     await settle(page);
 
-    await page.locator("#gallery figure").first().scrollIntoViewIfNeeded();
+    await page.locator("#gallery li button").first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);
     await shoot(page, "states/gallery-grid-ar", { fullPage: false });
 
-    await page.locator("#gallery figure").first().click();
+    await page.locator("#gallery li button").first().click();
     await page.waitForTimeout(1_000);
     await shoot(page, "states/lightbox-ar", { fullPage: false });
 
@@ -138,7 +138,7 @@ test.describe("P0.1 — interactive states", () => {
     await waitForStage(page);
     await settle(page);
 
-    const tabs = page.locator("#menu button");
+    const tabs = page.locator("#menu [role='tab']");
     const count = await tabs.count();
     record("menu.categoryCount", count);
 

@@ -290,3 +290,29 @@ export const GALLERY: { src: string; alt: Bi }[] = [
   { src: asset("/images/terrace.jpg"), alt: { ar: "إطلالة المطعم", en: "The view" } },
   { src: asset("/images/entrance.jpg"), alt: { ar: "مدخل المطعم", en: "The entrance" } },
 ];
+
+/* ------------------------------------------------------------
+   نصوص الوصول — تُقرأ بقارئ الشاشة فقط
+   Accessibility strings: screen-reader labels and announcements.
+   ------------------------------------------------------------ */
+export const A11Y: Record<string, Bi> = {
+  skipToContent: { ar: "تخطَّ إلى المحتوى", en: "Skip to content" },
+  mainMenu: { ar: "القائمة الرئيسية", en: "Main menu" },
+  closeMenu: { ar: "إغلاق القائمة", en: "Close menu" },
+  menuCategories: { ar: "أقسام القائمة", en: "Menu categories" },
+  gallery: { ar: "معرض الصور", en: "Image gallery" },
+  openImage: { ar: "تكبير الصورة", en: "Enlarge image" },
+  closeGallery: { ar: "إغلاق المعرض", en: "Close gallery" },
+};
+
+/** Announced politely when the visitor switches language. */
+export const LANG_ANNOUNCEMENT: Bi = {
+  ar: "تم تغيير لغة الصفحة إلى العربية",
+  en: "Page language changed to English",
+};
+
+/** Per-language <title>. */
+export const DOC_TITLE: Bi = {
+  ar: "مدن البحر | مطعم أسماك في دمشق",
+  en: "Mudun Al Baher | Seafood Restaurant in Damascus",
+};

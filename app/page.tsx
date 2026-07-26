@@ -13,7 +13,8 @@ export default function Page() {
   return (
     <>
       <Header />
-      <main>
+      {/* tabIndex -1 so the skip link can move focus here, not just the scroll */}
+      <main id="main" tabIndex={-1}>
         <Hero />
         <Marquee />
         <Story />

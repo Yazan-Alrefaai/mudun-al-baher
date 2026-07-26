@@ -1,8 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
-import { MENU } from "@/lib/content";
+import { useRef, useState } from "react";
+import { A11Y, MENU } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 import { Reveal, SectionHead, SplitWords } from "./ui/Reveal";
 
@@ -12,11 +12,28 @@ export default function MenuSection() {
   const { t, lang } = useLang();
   const [active, setActive] = useState(0);
   const category = MENU[active];
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  /** Roving tabindex: one tab stop for the rail, arrows move between tabs. */
+  const onRailKey = (e: React.KeyboardEvent) => {
+    const forward = lang === "ar" ? "ArrowLeft" : "ArrowRight";
+    const back = lang === "ar" ? "ArrowRight" : "ArrowLeft";
+    let next = active;
+    if (e.key === forward) next = (active + 1) % MENU.length;
+    else if (e.key === back) next = (active - 1 + MENU.length) % MENU.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = MENU.length - 1;
+    else return;
+    e.preventDefault();
+    setActive(next);
+    tabs.current[next]?.focus();
+  };
 
   return (
     <section id="menu" className="section-pad relative overflow-hidden bg-surface-1">
       <span
         aria-hidden
+        data-decorative
         className="display pointer-events-none absolute -top-8 end-[-3vw] text-[24vw] leading-none text-cream/[0.02] select-none"
       >
         {t("سمك", "fish")}
@@ -44,10 +61,23 @@ export default function MenuSection() {
         </div>
 
         {/* category rail */}
-        <div className="mt-16 flex flex-wrap items-baseline gap-x-9 gap-y-4 border-b border-line pb-5">
+        <div
+          role="tablist"
+          aria-label={A11Y.menuCategories[lang]}
+          onKeyDown={onRailKey}
+          className="mt-16 flex flex-wrap items-baseline gap-x-9 gap-y-4 border-b border-line pb-5"
+        >
           {MENU.map((cat, i) => (
             <button
               key={cat.name.en}
+              ref={(el) => {
+                tabs.current[i] = el;
+              }}
+              role="tab"
+              id={`menu-tab-${i}`}
+              aria-selected={i === active}
+              aria-controls="menu-panel"
+              tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)}
               className={`group relative flex items-baseline gap-2 pb-2 transition-colors duration-500 ${
                 i === active ? "text-cream" : "text-faint hover:text-muted"
@@ -55,7 +85,7 @@ export default function MenuSection() {
             >
               <span
                 className={`micro tabular-nums transition-colors duration-500 ${
-                  i === active ? "text-brass-500" : "text-brass-900"
+                  i === active ? "text-brass-500" : "text-faint"
                 }`}
               >
                 0{i + 1}
@@ -78,6 +108,9 @@ export default function MenuSection() {
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
+            id="menu-panel"
+            role="tabpanel"
+            aria-labelledby={`menu-tab-${active}`}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}

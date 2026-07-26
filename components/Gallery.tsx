@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
-import { GALLERY } from "@/lib/content";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { A11Y, GALLERY } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
+import { useFocusTrap } from "@/lib/focus";
 import { lenisStart, lenisStop } from "@/lib/lenis";
 import { Reveal, SectionHead, SplitWords } from "./ui/Reveal";
 
@@ -22,10 +23,13 @@ const SPAN = [
 export default function Gallery() {
   const { t, lang } = useLang();
   const [open, setOpen] = useState<number | null>(null);
+  const dialog = useRef<HTMLDivElement>(null);
 
   const step = useCallback((dir: number) => {
     setOpen((v) => (v === null ? null : (v + dir + GALLERY.length) % GALLERY.length));
   }, []);
+
+  useFocusTrap(dialog, open !== null);
 
   useEffect(() => {
     if (open === null) {
@@ -66,39 +70,53 @@ export default function Gallery() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-3 md:grid-cols-12">
+        <ul className="mt-16 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-12">
           {GALLERY.map((shot, i) => (
-            <motion.figure
+            <motion.li
               key={shot.src}
-              className={`group relative cursor-pointer overflow-hidden bg-surface-2 ${SPAN[i] ?? "md:col-span-4 aspect-4/3"}`}
+              className={`group relative overflow-hidden bg-surface-2 ${SPAN[i] ?? "md:col-span-4 aspect-4/3"}`}
               initial={{ opacity: 0, clipPath: "inset(12% 0 12% 0)" }}
               whileInView={{ opacity: 1, clipPath: "inset(0% 0 0% 0)" }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 1.25, delay: (i % 3) * 0.09, ease: EASE }}
-              onClick={() => setOpen(i)}
-              data-cursor
             >
-              <img
-                src={shot.src}
-                alt={shot.alt[lang]}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-ink/80 via-ink/10 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-              <figcaption className="pointer-events-none absolute inset-x-5 bottom-5 flex items-baseline gap-3 opacity-0 transition-all duration-700 group-hover:opacity-100">
+              {/* a real button, so the tiles are reachable by keyboard */}
+              <button
+                type="button"
+                onClick={() => setOpen(i)}
+                aria-label={`${A11Y.openImage[lang]}: ${shot.alt[lang]}`}
+                className="block h-full w-full cursor-pointer"
+                data-cursor
+              >
+                <img
+                  src={shot.src}
+                  alt={shot.alt[lang]}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                />
+                <span className="pointer-events-none absolute inset-0 bg-linear-to-t from-ink/80 via-ink/10 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+              </button>
+              <p
+                aria-hidden
+                className="pointer-events-none absolute inset-x-5 bottom-5 flex items-baseline gap-3 opacity-0 transition-all duration-700 group-hover:opacity-100"
+              >
                 <span className="micro tabular-nums text-brass-500">0{i + 1}</span>
                 <span className="micro translate-y-2 text-cream transition-transform duration-700 group-hover:translate-y-0">
                   {shot.alt[lang]}
                 </span>
-              </figcaption>
-            </motion.figure>
+              </p>
+            </motion.li>
           ))}
-        </div>
+        </ul>
       </div>
 
       <AnimatePresence>
         {open !== null && (
           <motion.div
+            ref={dialog}
+            role="dialog"
+            aria-modal="true"
+            aria-label={A11Y.gallery[lang]}
             className="fixed inset-0 z-[120] grid place-items-center bg-ink/96 p-5 backdrop-blur-lg"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -106,6 +124,18 @@ export default function Gallery() {
             transition={{ duration: 0.4 }}
             onClick={() => setOpen(null)}
           >
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setOpen(null);
+              }}
+              aria-label={A11Y.closeGallery[lang]}
+              className="micro absolute end-6 top-6 rounded-full border border-line px-5 py-2.5 text-muted transition-colors hover:border-line-strong hover:text-brass-300"
+            >
+              {t("إغلاق", "Close")}
+            </button>
+
             <motion.img
               key={GALLERY[open].src}
               src={GALLERY[open].src}
@@ -144,7 +174,8 @@ export default function Gallery() {
               </button>
             </div>
 
-            <span className="micro absolute inset-x-0 top-8 text-center text-cream/70">
+            {/* px clears the close button in the same corner band */}
+            <span className="micro absolute inset-x-0 top-8 px-32 text-center text-cream/70">
               {GALLERY[open].alt[lang]}
             </span>
           </motion.div>

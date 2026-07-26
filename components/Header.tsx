@@ -1,10 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
-import { NAV, RESTAURANT, waLink } from "@/lib/content";
+import { useEffect, useRef, useState } from "react";
+import { A11Y, NAV, RESTAURANT, waLink } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 import { asset } from "@/lib/asset";
+import { useFocusTrap } from "@/lib/focus";
 import { lenisStart, lenisStop } from "@/lib/lenis";
 import OpenNow from "./ui/OpenNow";
 
@@ -14,6 +15,9 @@ export default function Header() {
   const { lang, toggle, t } = useLang();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+
+  useFocusTrap(panel, open, () => setOpen(false));
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 48);
@@ -52,7 +56,7 @@ export default function Header() {
                 href={`#${item.id}`}
                 className="micro group flex items-baseline gap-2 text-cream/75 transition-colors hover:text-cream"
               >
-                <span className="tabular-nums text-[0.62rem] text-brass-700 transition-colors group-hover:text-brass-300">
+                <span className="tabular-nums text-[0.62rem] text-brass-600 transition-colors group-hover:text-brass-300">
                   0{i + 1}
                 </span>
                 <span className="link-line">{item.label[lang]}</span>
@@ -86,6 +90,8 @@ export default function Header() {
               onClick={() => setOpen(true)}
               className="flex h-10 w-10 items-center justify-center lg:hidden"
               aria-label={t("القائمة", "Menu")}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
             >
               <span className="relative block h-2.5 w-6">
                 <span className="absolute inset-x-0 top-0 h-px bg-cream" />
@@ -99,6 +105,11 @@ export default function Header() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-menu"
+            ref={panel}
+            role="dialog"
+            aria-modal="true"
+            aria-label={A11Y.mainMenu[lang]}
             className="fixed inset-0 z-[110] bg-ink/97 backdrop-blur-2xl"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
@@ -108,6 +119,7 @@ export default function Header() {
             <div className="shell flex h-full flex-col justify-center pt-20">
               <button
                 onClick={() => setOpen(false)}
+                aria-label={A11Y.closeMenu[lang]}
                 className="micro absolute end-[clamp(20px,4.2vw,68px)] top-9 text-muted"
               >
                 {t("إغلاق", "Close")}
@@ -124,7 +136,7 @@ export default function Header() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 + i * 0.07, duration: 0.9, ease: EASE }}
                   >
-                    <span className="micro tabular-nums text-brass-700">0{i + 1}</span>
+                    <span className="micro tabular-nums text-brass-600">0{i + 1}</span>
                     <span className="display text-[11vw] leading-none text-cream/90 transition-colors group-hover:text-brass-300 md:text-6xl">
                       {item.label[lang]}
                     </span>

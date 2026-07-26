@@ -123,7 +123,7 @@ export default function Story() {
               delay={i * 0.1}
               className="group relative border-b border-line px-2 py-10 md:border-s md:px-8 md:first:border-s-0"
             >
-              <span className="micro tabular-nums text-brass-700">{p.n}</span>
+              <span className="micro tabular-nums text-brass-600">{p.n}</span>
               <h3 className="display-sm mt-5 text-[1.9rem] text-cream transition-colors duration-500 group-hover:text-brass-300">
                 {p.title[lang]}
               </h3>
