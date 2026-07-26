@@ -1,0 +1,292 @@
+import { asset } from "./asset";
+
+/* ============================================================
+   كل نصوص الموقع والقائمة في هذا الملف
+   All site copy and the menu live in this one file.
+   ar = العربية · en = English
+   price: اتركه فارغاً "" لإخفاء السعر / leave "" to hide the price
+   ============================================================ */
+
+export type Bi = { ar: string; en: string };
+
+export type Dish = {
+  name: Bi;
+  desc?: Bi;
+  price?: Bi;
+  star?: boolean;
+};
+
+export type Category = {
+  name: Bi;
+  note?: Bi;
+  items: Dish[];
+};
+
+export const RESTAURANT = {
+  nameAr: "مدن البحر",
+  nameEn: "Mudun Al Baher",
+  phones: ["0993315546", "0992444466"],
+  /** WhatsApp in international format — 0993315546 → 963993315546 */
+  whatsapp: "963993315546",
+  whatsappMsg: "مرحباً، أود حجز طاولة في مدن البحر",
+  instagram: "https://www.instagram.com/mudun_albaher",
+  maps: "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AF%D9%86+%D8%A7%D9%84%D8%A8%D8%AD%D8%B1+%D8%AF%D9%85%D8%B4%D9%82",
+  address: {
+    ar: "دمشق، جسر فيكتوريا — فوق سينما سيتي",
+    en: "Damascus, Victoria Bridge — above Cinema City",
+  },
+  /* عدّل أوقات العمل الحقيقية هنا / edit your real hours here */
+  hours: {
+    ar: "يومياً · ١٢:٠٠ ظهراً — ١٢:٠٠ منتصف الليل",
+    en: "Daily · 12:00 noon — midnight",
+  },
+  /** 24h clock, Damascus time. closeHour may pass 24 (e.g. 26 = 2am). */
+  openHour: 12,
+  closeHour: 24,
+};
+
+/** Is the kitchen open right now, in Damascus time? */
+export function isOpenNow(): boolean {
+  try {
+    const hour = Number(
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Damascus",
+        hour: "numeric",
+        hour12: false,
+      }).format(new Date()),
+    );
+    const { openHour, closeHour } = RESTAURANT;
+    return closeHour > 24
+      ? hour >= openHour || hour < closeHour - 24
+      : hour >= openHour && hour < closeHour;
+  } catch {
+    return true;
+  }
+}
+
+export const EVENTS = {
+  title: { ar: "المناسبات والطاولات الكبيرة", en: "Events & large tables" },
+  body: {
+    ar: "أعراس صغيرة، عزائم عمل، أو عائلة كاملة حول طاولة واحدة — تواصلوا معنا قبل الموعد ونرتّب كل شيء.",
+    en: "Small weddings, business dinners, or a whole family around one table — message us ahead and we will arrange it.",
+  },
+};
+
+export const waLink = () =>
+  `https://wa.me/${RESTAURANT.whatsapp}?text=${encodeURIComponent(RESTAURANT.whatsappMsg)}`;
+
+export const NAV: { id: string; label: Bi }[] = [
+  { id: "story", label: { ar: "الحكاية", en: "Story" } },
+  { id: "menu", label: { ar: "القائمة", en: "Menu" } },
+  { id: "gallery", label: { ar: "المكان", en: "The Room" } },
+  { id: "visit", label: { ar: "الحجز", en: "Reserve" } },
+];
+
+export const MENU: Category[] = [
+  {
+    name: { ar: "مقبلات باردة", en: "Cold Mezze" },
+    items: [
+      {
+        name: { ar: "حمص بطحينة", en: "Hummus" },
+        desc: { ar: "حمص مخفوق بالطحينة وزيت الزيتون والليمون", en: "Chickpeas whipped with tahini, olive oil and lemon" },
+      },
+      {
+        name: { ar: "متبل باذنجان", en: "Mutabbal" },
+        desc: { ar: "باذنجان مشوي على الفحم مع الطحينة واللبن", en: "Charcoal-roasted aubergine, tahini and yoghurt" },
+      },
+      {
+        name: { ar: "تبولة", en: "Tabbouleh" },
+        desc: { ar: "بقدونس وبرغل وبندورة وليمون حامض", en: "Parsley, bulgur, tomato and sharp lemon" },
+      },
+      {
+        name: { ar: "فتوش", en: "Fattoush" },
+        desc: { ar: "خضار موسمية مع خبز محمّص ودبس الرمان", en: "Seasonal vegetables, toasted bread, pomegranate molasses" },
+      },
+      {
+        name: { ar: "محمرة", en: "Muhammara" },
+        desc: { ar: "فليفلة حمراء وجوز وفتّة خبز", en: "Red pepper, walnut and breadcrumb dip" },
+      },
+      {
+        name: { ar: "لبنة بالثوم", en: "Garlic Labneh" },
+        desc: { ar: "لبنة مصفّاة بالثوم والنعنع", en: "Strained labneh with garlic and mint" },
+      },
+      {
+        name: { ar: "سلطة أخطبوط", en: "Octopus Salad" },
+        desc: { ar: "أخطبوط مسلوق، بصل أحمر، كزبرة وزيت ليمون", en: "Poached octopus, red onion, coriander, lemon oil" },
+        star: true,
+      },
+      {
+        name: { ar: "كبة سمك نية", en: "Fish Kibbeh Nayeh" },
+        desc: { ar: "على الطريقة اللاذقانية — سمك أبيض وبرغل ناعم وحمضيات", en: "Lattakia style — white fish, fine bulgur, citrus" },
+        star: true,
+      },
+    ],
+  },
+  {
+    name: { ar: "مقبلات ساخنة", en: "Hot Mezze" },
+    items: [
+      {
+        name: { ar: "كاليماري مقلي", en: "Fried Calamari" },
+        desc: { ar: "حلقات مقرمشة مع صلصة الطرطور", en: "Crisp rings with tartor sauce" },
+        star: true,
+      },
+      {
+        name: { ar: "جمبري بالثوم والليمون", en: "Garlic Shrimp" },
+        desc: { ar: "جمبري في زبدة الثوم والكزبرة والليمون", en: "Shrimp in garlic butter, coriander and lemon" },
+      },
+      {
+        name: { ar: "بلح البحر بالليمون", en: "Mussels" },
+        desc: { ar: "مطهو مع الثوم والبقدونس والليمون", en: "Steamed with garlic, parsley and lemon" },
+      },
+      {
+        name: { ar: "أخطبوط مشوي", en: "Grilled Octopus" },
+        desc: { ar: "على الفحم مع البطاطا والزيت الحار", en: "Over charcoal with potato and chilli oil" },
+      },
+      {
+        name: { ar: "سمبوسك سمك", en: "Fish Sambousek" },
+        desc: { ar: "عجينة رقيقة محشوة بالسمك والبهار السبع", en: "Thin pastry filled with spiced fish" },
+      },
+      {
+        name: { ar: "كبة سمك مقلية", en: "Fried Fish Kibbeh" },
+        desc: { ar: "أقراص برغل محشوة بالسمك والصنوبر", en: "Bulgur shells filled with fish and pine nuts" },
+      },
+      {
+        name: { ar: "شوربة سمك", en: "Fish Soup" },
+        desc: { ar: "مرق سمك غني بالخضار والزعفران", en: "Rich fish broth with vegetables and saffron" },
+      },
+      {
+        name: { ar: "جمبري مقرمش", en: "Crispy Shrimp" },
+        desc: { ar: "بطبقة خفيفة مع صلصة الكوكتيل", en: "Lightly battered, cocktail sauce" },
+      },
+    ],
+  },
+  {
+    name: { ar: "من الشبك", en: "From the Grill" },
+    note: {
+      ar: "تُوزن الأسماك الكاملة وتُسعّر حسب صيد اليوم — اختر سمكتك من العرض",
+      en: "Whole fish is weighed and priced by the day's catch — choose yours from the display",
+    },
+    items: [
+      {
+        name: { ar: "سلطان إبراهيم", en: "Sultan Ibrahim" },
+        desc: { ar: "مقلي مقرمش، الطريقة الساحلية الكلاسيكية", en: "Crisp-fried red mullet, the classic coastal way" },
+        price: { ar: "سعر السوق", en: "Market price" },
+        star: true,
+      },
+      {
+        name: { ar: "دنيس مشوي", en: "Grilled Sea Bream" },
+        desc: { ar: "على الفحم مع الليمون والزعتر البري", en: "Charcoal-grilled with lemon and wild thyme" },
+        price: { ar: "سعر السوق", en: "Market price" },
+      },
+      {
+        name: { ar: "قاروص — سي باس", en: "Sea Bass" },
+        desc: { ar: "مشوي كاملاً أو فيليه بزيت الزيتون", en: "Grilled whole or as fillet in olive oil" },
+        price: { ar: "سعر السوق", en: "Market price" },
+      },
+      {
+        name: { ar: "هامور", en: "Grouper" },
+        desc: { ar: "لحم أبيض متماسك، مشوي أو صيادية", en: "Firm white flesh, grilled or as sayadieh" },
+        price: { ar: "سعر السوق", en: "Market price" },
+      },
+      {
+        name: { ar: "صافي", en: "Rabbitfish" },
+        desc: { ar: "من الأسماك المفضّلة لدى أهل الساحل", en: "A favourite along the Syrian coast" },
+        price: { ar: "سعر السوق", en: "Market price" },
+      },
+      {
+        name: { ar: "جمبري جامبو مشوي", en: "Grilled Jumbo Prawns" },
+        desc: { ar: "جمبري كبير على الفحم مع زبدة الثوم", en: "Large prawns over charcoal with garlic butter" },
+        price: { ar: "سعر السوق", en: "Market price" },
+      },
+      {
+        name: { ar: "لوبستر", en: "Lobster" },
+        desc: { ar: "مشوي بالزبدة — يُفضّل الحجز المسبق", en: "Grilled in butter — advance order recommended" },
+        price: { ar: "سعر السوق", en: "Market price" },
+        star: true,
+      },
+      {
+        name: { ar: "مشاوي بحرية مشكّلة", en: "Mixed Seafood Grill" },
+        desc: { ar: "سمك وجمبري وكاليماري وأخطبوط على صحن واحد", en: "Fish, shrimp, calamari and octopus on one platter" },
+      },
+    ],
+  },
+  {
+    name: { ar: "أطباق رئيسية", en: "Signature Mains" },
+    items: [
+      {
+        name: { ar: "صيادية", en: "Sayadieh" },
+        desc: { ar: "سمك مع أرز بالبصل المكرمل والبهار وصلصة الطحينة", en: "Fish with caramelised onion rice, spices and tahini" },
+        star: true,
+      },
+      {
+        name: { ar: "سمكة حرة", en: "Samke Harra" },
+        desc: { ar: "على الطريقة الطرابلسية — طحينة، جوز، كزبرة وفليفلة حارة", en: "Tripoli style — tahini, walnut, coriander, hot pepper" },
+        star: true,
+      },
+      {
+        name: { ar: "سمك بالفرن على الطريقة الشامية", en: "Damascene Baked Fish" },
+        desc: { ar: "مع البطاطا والبندورة والفليفلة وزيت الزيتون", en: "Baked with potato, tomato, pepper and olive oil" },
+      },
+      {
+        name: { ar: "سبيط بالحبر", en: "Squid in Its Ink" },
+        desc: { ar: "مطهو ببطء في حبره مع البصل والثوم", en: "Slow-cooked in its own ink with onion and garlic" },
+      },
+      {
+        name: { ar: "باستا بالمأكولات البحرية", en: "Seafood Pasta" },
+        desc: { ar: "بصلصة البندورة الخفيفة أو الكريما بالثوم", en: "Light tomato sauce or garlic cream" },
+      },
+      {
+        name: { ar: "سلمون مشوي", en: "Grilled Salmon" },
+        desc: { ar: "مع خضار مشوية وصلصة الليمون", en: "With grilled vegetables and lemon sauce" },
+      },
+    ],
+  },
+  {
+    name: { ar: "إضافات", en: "Sides" },
+    items: [
+      { name: { ar: "بطاطا مقلية", en: "French Fries" }, desc: { ar: "مقرمشة مع رشة سماق", en: "Crisp, with a dusting of sumac" } },
+      { name: { ar: "أرز بالشعيرية", en: "Vermicelli Rice" } },
+      { name: { ar: "خضار مشوية", en: "Grilled Vegetables" } },
+      { name: { ar: "طرطور وليمون", en: "Tartor & Lemon" }, desc: { ar: "صلصة الطحينة والثوم", en: "Tahini and garlic sauce" } },
+      { name: { ar: "خبز صاج ساخن", en: "Hot Saj Bread" } },
+      { name: { ar: "سلطة خضراء", en: "Green Salad" } },
+    ],
+  },
+  {
+    name: { ar: "حلويات ومشروبات", en: "Desserts & Drinks" },
+    items: [
+      {
+        name: { ar: "مهلبية بالفستق", en: "Mahalabia" },
+        desc: { ar: "كريما الحليب بماء الزهر والفستق الحلبي", en: "Milk cream, orange blossom, Aleppo pistachio" },
+      },
+      { name: { ar: "هريسة", en: "Harissa" }, desc: { ar: "سميد بالسمنة والشيرة", en: "Semolina cake with ghee and syrup" } },
+      { name: { ar: "فواكه موسمية", en: "Seasonal Fruit" } },
+      {
+        name: { ar: "عصائر طازجة", en: "Fresh Juices" },
+        desc: { ar: "برتقال، ليمون بالنعنع، فراولة", en: "Orange, mint lemonade, strawberry" },
+      },
+      { name: { ar: "قهوة عربية / شاي", en: "Arabic Coffee / Tea" } },
+      { name: { ar: "مشروبات غازية ومياه", en: "Soft Drinks & Water" } },
+    ],
+  },
+];
+
+export const MARQUEE: Bi[] = [
+  { ar: "صيد اليوم", en: "Today's Catch" },
+  { ar: "سلطان إبراهيم", en: "Sultan Ibrahim" },
+  { ar: "صيادية", en: "Sayadieh" },
+  { ar: "كاليماري", en: "Calamari" },
+  { ar: "سمكة حرة", en: "Samke Harra" },
+  { ar: "لوبستر", en: "Lobster" },
+  { ar: "أخطبوط مشوي", en: "Grilled Octopus" },
+  { ar: "دنيس", en: "Sea Bream" },
+];
+
+export const GALLERY: { src: string; alt: Bi }[] = [
+  { src: asset("/images/interior-hall.jpg"), alt: { ar: "القاعة الرئيسية", en: "The main hall" } },
+  { src: asset("/images/fresh-catch.jpg"), alt: { ar: "عرض الصيد الطازج", en: "The fresh catch display" } },
+  { src: asset("/images/dish-calamari.jpg"), alt: { ar: "كاليماري", en: "Calamari" } },
+  { src: asset("/images/tables-window.jpg"), alt: { ar: "طاولات على النافذة", en: "Tables by the window" } },
+  { src: asset("/images/terrace.jpg"), alt: { ar: "إطلالة المطعم", en: "The view" } },
+  { src: asset("/images/entrance.jpg"), alt: { ar: "مدخل المطعم", en: "The entrance" } },
+];

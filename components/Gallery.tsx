@@ -1,0 +1,152 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { useCallback, useEffect, useState } from "react";
+import { GALLERY } from "@/lib/content";
+import { useLang } from "@/lib/i18n";
+import { lenisStart, lenisStop } from "@/lib/lenis";
+import { Reveal, SectionHead, SplitWords } from "./ui/Reveal";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+/** varied mosaic spans so the grid never looks like a spreadsheet */
+const SPAN = [
+  "md:col-span-7 aspect-16/10",
+  "md:col-span-5 aspect-4/5",
+  "md:col-span-4 aspect-square",
+  "md:col-span-4 aspect-square",
+  "md:col-span-4 aspect-square",
+  "md:col-span-12 aspect-21/9",
+];
+
+export default function Gallery() {
+  const { t, lang } = useLang();
+  const [open, setOpen] = useState<number | null>(null);
+
+  const step = useCallback((dir: number) => {
+    setOpen((v) => (v === null ? null : (v + dir + GALLERY.length) % GALLERY.length));
+  }, []);
+
+  useEffect(() => {
+    if (open === null) {
+      lenisStart();
+      return;
+    }
+    lenisStop();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, step]);
+
+  return (
+    <section id="gallery" className="section-pad">
+      <div className="shell">
+        <div className="flex flex-wrap items-end justify-between gap-10">
+          <SectionHead
+            index="04"
+            label={t("المكان", "The Room")}
+            title={
+              <h2 className="display text-[clamp(2.3rem,5.4vw,4.8rem)] text-cream">
+                <SplitWords text={t("حجر وفوانيس", "Stone and lanterns")} />
+              </h2>
+            }
+          />
+          <Reveal delay={0.1}>
+            <p className="max-w-[32ch] text-[0.97rem] text-muted">
+              {t(
+                "قناطر حجرية، أضواء دافئة، وسقف يحمل هيكل سمكة من الخشب.",
+                "Stone arches, warm light, and a wooden fish skeleton across the ceiling.",
+              )}
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="mt-16 grid grid-cols-1 gap-3 md:grid-cols-12">
+          {GALLERY.map((shot, i) => (
+            <motion.figure
+              key={shot.src}
+              className={`group relative cursor-pointer overflow-hidden bg-surface-2 ${SPAN[i] ?? "md:col-span-4 aspect-4/3"}`}
+              initial={{ opacity: 0, clipPath: "inset(12% 0 12% 0)" }}
+              whileInView={{ opacity: 1, clipPath: "inset(0% 0 0% 0)" }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 1.25, delay: (i % 3) * 0.09, ease: EASE }}
+              onClick={() => setOpen(i)}
+              data-cursor
+            >
+              <img
+                src={shot.src}
+                alt={shot.alt[lang]}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-ink/80 via-ink/10 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+              <figcaption className="pointer-events-none absolute inset-x-5 bottom-5 flex items-baseline gap-3 opacity-0 transition-all duration-700 group-hover:opacity-100">
+                <span className="micro tabular-nums text-brass-500">0{i + 1}</span>
+                <span className="micro translate-y-2 text-cream transition-transform duration-700 group-hover:translate-y-0">
+                  {shot.alt[lang]}
+                </span>
+              </figcaption>
+            </motion.figure>
+          ))}
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open !== null && (
+          <motion.div
+            className="fixed inset-0 z-[120] grid place-items-center bg-ink/96 p-5 backdrop-blur-lg"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+            onClick={() => setOpen(null)}
+          >
+            <motion.img
+              key={GALLERY[open].src}
+              src={GALLERY[open].src}
+              alt={GALLERY[open].alt[lang]}
+              className="max-h-[84vh] max-w-[92vw] object-contain"
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.7, ease: EASE }}
+            />
+
+            <div className="absolute inset-x-0 bottom-8 flex items-center justify-center gap-8">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  step(-1);
+                }}
+                className="micro text-muted transition-colors hover:text-brass-300"
+                aria-label={t("السابق", "Previous")}
+              >
+                ←
+              </button>
+              <span className="micro tabular-nums text-faint" dir="ltr">
+                {String(open + 1).padStart(2, "0")} / {String(GALLERY.length).padStart(2, "0")}
+              </span>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  step(1);
+                }}
+                className="micro text-muted transition-colors hover:text-brass-300"
+                aria-label={t("التالي", "Next")}
+              >
+                →
+              </button>
+            </div>
+
+            <span className="micro absolute inset-x-0 top-8 text-center text-cream/70">
+              {GALLERY[open].alt[lang]}
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
