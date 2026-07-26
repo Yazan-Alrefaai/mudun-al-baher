@@ -22,7 +22,7 @@ export default function FloatingCta() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="WhatsApp"
-          className="fixed bottom-6 end-6 z-[80] grid h-14 w-14 place-items-center rounded-full bg-[#1f8f5f] shadow-[0_12px_36px_rgba(0,0,0,0.5)] md:hidden"
+          className="fixed bottom-6 end-6 z-[60] grid h-14 w-14 place-items-center rounded-full bg-[#1f8f5f] shadow-[0_12px_36px_rgba(0,0,0,0.5)] md:hidden"
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0, opacity: 0 }}

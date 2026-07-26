@@ -26,6 +26,9 @@ export default function Signature() {
         />
       </motion.div>
       <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/50 to-ink/80" />
+      {/* the copy sits on the inline-start side, which in RTL is the bright half
+          of this photo — so the scrim has to follow the reading direction */}
+      <div className="absolute inset-0 bg-linear-to-l from-transparent via-ink/45 to-ink/85 rtl:bg-linear-to-r" />
       <div className="absolute inset-0 bg-sea-900/25 mix-blend-color" />
 
       <motion.div style={{ y: textY }} className="relative z-10 flex h-full items-center">

@@ -7,11 +7,14 @@ import "./globals.css";
  * Origin only — no path. The deploy workflow sets it; asset() supplies the
  * base path, so together they make one correct absolute URL for previews.
  * With your own domain later: NEXT_PUBLIC_SITE_URL=https://mudunalbaher.com
+ *
+ * The fallback keeps `next build` from warning — and from silently resolving
+ * social images against localhost — when someone builds without the variable.
  */
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yazan-alrefaai.github.io";
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(siteUrl),
   title: "مدن البحر | Mudun Al Baher — مطعم أسماك في دمشق",
   description:
     "مدن البحر — مطعم أسماك ومأكولات بحرية في دمشق، فوق سينما سيتي عند جسر فيكتوريا. صيد طازج يومياً في أجواء دمشقية عريقة.",

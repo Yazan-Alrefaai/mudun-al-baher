@@ -33,14 +33,15 @@ export default function Gallery() {
       return;
     }
     lenisStop();
+    // arrow keys follow the reading direction, not the axis
+    const forward = lang === "ar" ? "ArrowLeft" : "ArrowRight";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") step(e.key === forward ? 1 : -1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, step]);
+  }, [open, step, lang]);
 
   return (
     <section id="gallery" className="section-pad">
@@ -124,7 +125,9 @@ export default function Gallery() {
                 className="micro text-muted transition-colors hover:text-brass-300"
                 aria-label={t("السابق", "Previous")}
               >
-                ←
+                {/* the flex row is already mirrored in RTL, so the glyph has to
+                    mirror too or "next" ends up pointing backwards */}
+                {t("→", "←")}
               </button>
               <span className="micro tabular-nums text-faint" dir="ltr">
                 {String(open + 1).padStart(2, "0")} / {String(GALLERY.length).padStart(2, "0")}
@@ -137,7 +140,7 @@ export default function Gallery() {
                 className="micro text-muted transition-colors hover:text-brass-300"
                 aria-label={t("التالي", "Next")}
               >
-                →
+                {t("←", "→")}
               </button>
             </div>
 

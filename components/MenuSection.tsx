@@ -64,7 +64,10 @@ export default function MenuSection() {
               {i === active && (
                 <motion.span
                   layoutId="menu-underline"
-                  className="absolute inset-x-0 -bottom-[21px] h-px bg-linear-to-r from-brass-700 via-brass-300 to-brass-700"
+                  /* sits on the button, not on the rail's bottom border: the
+                     rail wraps to three rows on mobile and the old offset put
+                     the underline under the row below */
+                  className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-brass-700 via-brass-300 to-brass-700"
                   transition={{ duration: 0.6, ease: EASE }}
                 />
               )}
@@ -98,7 +101,7 @@ export default function MenuSection() {
                   <span className="pointer-events-none absolute inset-x-[-1.25rem] inset-y-0 origin-left scale-x-0 bg-linear-to-r from-brass-500/[0.07] to-transparent transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 rtl:origin-right" />
 
                   <div className="relative flex items-baseline">
-                    <h3 className="display flex items-baseline gap-2.5 text-[1.42rem] text-cream transition-colors duration-500 group-hover:text-brass-300">
+                    <h3 className="display-sm flex items-baseline gap-2.5 text-[1.42rem] text-cream transition-colors duration-500 group-hover:text-brass-300">
                       {dish.name[lang]}
                       {dish.star && (
                         <span className="text-[0.55rem] text-brass-500" title={t("طبق مميز", "Signature")}>
@@ -106,10 +109,14 @@ export default function MenuSection() {
                         </span>
                       )}
                     </h3>
-                    <span className="leader" />
-                    <span className="micro shrink-0 text-brass-500/90">
-                      {dish.price ? dish.price[lang] : ""}
-                    </span>
+                    {/* leader dots only earn their place when they lead to a
+                        price — 34 of the 42 dishes have none yet */}
+                    {dish.price?.[lang] && (
+                      <>
+                        <span className="leader" />
+                        <span className="micro shrink-0 text-brass-500/90">{dish.price[lang]}</span>
+                      </>
+                    )}
                   </div>
 
                   {dish.desc && (

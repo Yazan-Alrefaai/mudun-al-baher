@@ -3,8 +3,10 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import { useLang } from "@/lib/i18n";
 import { useStageReady } from "@/lib/stage";
 import {
+  EYE,
   applySwim,
   buildFishGeometry,
   goldMaterial,
@@ -65,10 +67,16 @@ function Fish({
   quality,
   geometry,
   ready,
+  compact,
+  side,
 }: {
   quality: "high" | "low";
   geometry: THREE.BufferGeometry;
   ready: boolean;
+  /** phone-sized: stack the fish above the copy instead of beside it */
+  compact: boolean;
+  /** +1 puts the fish on the right of the copy, -1 on the left */
+  side: 1 | -1;
 }) {
   const group = useRef<THREE.Group>(null);
   const scroll = useScrollProgress();
@@ -83,7 +91,7 @@ function Fish({
     return m;
   }, [uniforms]);
 
-  const eyeGeo = useMemo(() => new THREE.SphereGeometry(0.055, 24, 18), []);
+  const eyeGeo = useMemo(() => new THREE.SphereGeometry(EYE.radius, 24, 18), []);
   const eyeMat = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
@@ -106,7 +114,17 @@ function Fish({
     [material, eyeGeo, eyeMat],
   );
 
-  const scale = THREE.MathUtils.clamp(viewport.width / 5.2, 0.46, 1.14);
+  // Smaller than it was, and parked clear of the headline. At full size it
+  // covered ~70% of the hero and the copy sat unreadably on its flank.
+  // With fins and tail the silhouette runs ~3 world units, not FISH_LENGTH, so
+  // the phone floor has to be well under 0.4 or the tips clip against the edges.
+  const scale = THREE.MathUtils.clamp(
+    viewport.width / (compact ? 5.6 : 7.4),
+    compact ? 0.29 : 0.4,
+    0.8,
+  );
+  const anchorX = compact ? 0 : side * viewport.width * 0.21;
+  const anchorY = compact ? viewport.height * 0.28 : 0.12;
 
   useFrame((state, delta) => {
     const d = Math.min(delta, 0.05);
@@ -127,11 +145,14 @@ function Fish({
     const p = scroll.current;
     const { x: px, y: py } = pointer.current;
 
-    g.rotation.y = -0.56 + Math.sin(t * 0.2) * 0.19 + px * 0.22 - p * 0.85 - (1 - e) * 0.5;
+    // closer to side-on than it was: at -0.56 the head turned far enough toward
+    // the camera that both eyes were in shot at once
+    g.rotation.y = -0.32 + Math.sin(t * 0.2) * 0.19 + px * 0.22 - p * 0.85 - (1 - e) * 0.5;
     g.rotation.z = Math.sin(t * 0.31) * 0.05 - py * 0.09 + (1 - e) * 0.16;
     g.rotation.x = 0.05 + py * 0.06;
-    g.position.x = Math.sin(t * 0.15) * 0.1 + px * 0.1 - (1 - e) * 5.6;
-    g.position.y = Math.sin(t * 0.46) * 0.07 + p * 0.62 - (1 - e) * 0.5;
+    // always enters from the left, because the fish is modelled swimming right
+    g.position.x = anchorX + Math.sin(t * 0.15) * 0.1 + px * 0.1 - (1 - e) * 5.6;
+    g.position.y = anchorY + Math.sin(t * 0.46) * 0.07 + p * 0.62 - (1 - e) * 0.5;
     g.position.z = -p * 1.5;
 
     const s = scale * (0.94 + 0.06 * e);
@@ -141,10 +162,16 @@ function Fish({
   return (
     <group ref={group} scale={scale}>
       <mesh geometry={geometry} material={material} />
-      <mesh geometry={eyeGeo} material={eyeMat} position={[0.85, 0.12, 0.14]} />
-      <mesh geometry={eyeGeo} material={eyeMat} position={[0.85, 0.12, -0.14]} />
+      <mesh geometry={eyeGeo} material={eyeMat} position={[EYE.x, EYE.y, EYE.z]} />
+      <mesh geometry={eyeGeo} material={eyeMat} position={[EYE.x, EYE.y, -EYE.z]} />
       {quality === "high" && (
-        <pointLight position={[1.4, 0.5, 1.2]} intensity={2.4} distance={4} decay={2} color="#ffd79c" />
+        <pointLight
+          position={[1.4, 0.5, 1.2]}
+          intensity={2.4}
+          distance={4}
+          decay={2}
+          color="#ffd79c"
+        />
       )}
     </group>
   );
@@ -167,14 +194,15 @@ function GhostFish({ geometry, ready }: { geometry: THREE.BufferGeometry; ready:
     const g = group.current;
     if (!g || !ready) return;
     const t = state.clock.elapsedTime;
-    // drifts slowly across the back of the scene
-    g.position.set(2.6 - ((t * 0.16) % 7), -1.05 + Math.sin(t * 0.3) * 0.12, -3.4);
+    // drifts slowly across the back of the scene — pushed further back than it
+    // was, where it read as a second fish rather than as depth
+    g.position.set(2.6 - ((t * 0.16) % 7), -1.15 + Math.sin(t * 0.3) * 0.12, -4.8);
     g.rotation.y = Math.PI + 0.35 + Math.sin(t * 0.18) * 0.12;
     g.rotation.z = Math.sin(t * 0.24) * 0.06;
   });
 
   return (
-    <group ref={group} scale={0.52} position={[3, -1, -3.4]}>
+    <group ref={group} scale={0.44} position={[3, -1.15, -4.8]}>
       <mesh geometry={geometry} material={material} />
     </group>
   );
@@ -241,15 +269,31 @@ function Dust({ count = 220 }: { count?: number }) {
 export default function FishScene() {
   const host = useRef<HTMLDivElement>(null);
   const ready = useStageReady();
+  const { lang } = useLang();
   const [active, setActive] = useState(true);
   const [quality, setQuality] = useState<"high" | "low">("low");
+  const [compact, setCompact] = useState(true);
   const [reduce, setReduce] = useState(false);
+  const [hasWebGL, setHasWebGL] = useState(true);
+
+  // the copy runs along the inline-start edge, so the fish takes the other half
+  const side: 1 | -1 = lang === "ar" ? -1 : 1;
 
   useEffect(() => {
     const small = window.matchMedia("(max-width: 820px)").matches;
     const noMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReduce(noMotion);
+    setCompact(small);
     setQuality(small || noMotion ? "low" : "high");
+
+    // Probe before mounting the Canvas: three throws an uncaught error when it
+    // cannot get a context, and a hero decoration must never do that.
+    try {
+      const probe = document.createElement("canvas");
+      setHasWebGL(Boolean(probe.getContext("webgl2") ?? probe.getContext("webgl")));
+    } catch {
+      setHasWebGL(false);
+    }
 
     const el = host.current;
     if (!el) return;
@@ -265,29 +309,41 @@ export default function FishScene() {
 
   return (
     <div ref={host} className="absolute inset-0" aria-hidden="true">
-      <Canvas
-        frameloop={active ? "always" : "never"}
-        dpr={[1, 1.8]}
-        camera={{ position: [0, 0, 4.6], fov: 34 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-        onCreated={({ gl }) => {
-          gl.toneMapping = THREE.ACESFilmicToneMapping;
-          gl.toneMappingExposure = 1.12;
-        }}
-      >
-        <Environment />
-        <CameraRig enabled={!reduce} />
+      {hasWebGL && (
+        <Canvas
+          frameloop={active ? "always" : "never"}
+          dpr={[1, 1.8]}
+          camera={{ position: [0, 0, 4.6], fov: 34 }}
+          gl={{
+            antialias: true,
+            alpha: true,
+            powerPreference: "high-performance",
+          }}
+          onCreated={({ gl }) => {
+            gl.toneMapping = THREE.ACESFilmicToneMapping;
+            gl.toneMappingExposure = 1.12;
+          }}
+        >
+          <Environment />
+          <CameraRig enabled={!reduce} />
 
-        {/* warm key from the lanterns, cool sea rim from behind */}
-        <ambientLight intensity={0.32} color="#ffd9ac" />
-        <directionalLight position={[3.2, 4.4, 5]} intensity={2.35} color="#ffe3ba" />
-        <directionalLight position={[-4.6, -1.4, -3]} intensity={1.55} color="#7ba8b6" />
-        <pointLight position={[-1.8, 1.6, -2.4]} intensity={5} distance={9} decay={2} color="#17505f" />
+          {/* warm key from the lanterns, cool sea rim from behind */}
+          <ambientLight intensity={0.32} color="#ffd9ac" />
+          <directionalLight position={[3.2, 4.4, 5]} intensity={2.35} color="#ffe3ba" />
+          <directionalLight position={[-4.6, -1.4, -3]} intensity={1.55} color="#7ba8b6" />
+          <pointLight
+            position={[-1.8, 1.6, -2.4]}
+            intensity={5}
+            distance={9}
+            decay={2}
+            color="#17505f"
+          />
 
-        <Fish quality={quality} geometry={geometry} ready={ready} />
-        {quality === "high" && <GhostFish geometry={geometry} ready={ready} />}
-        {quality === "high" && <Dust />}
-      </Canvas>
+          <Fish quality={quality} geometry={geometry} ready={ready} compact={compact} side={side} />
+          {quality === "high" && <GhostFish geometry={geometry} ready={ready} />}
+          {quality === "high" && <Dust />}
+        </Canvas>
+      )}
     </div>
   );
 }

@@ -1,10 +1,24 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useLang } from "@/lib/i18n";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * `useReducedMotion()` reads the media query synchronously in the browser but
+ * is always false during the static export, so branching on it directly makes
+ * the first client render disagree with the prerendered HTML — React 19 treats
+ * that as a hard hydration failure (#418). Deferring by one commit costs a
+ * single frame and keeps the console clean.
+ */
+function useReducedMotionAfterMount() {
+  const reduce = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted && Boolean(reduce);
+}
 
 export function Reveal({
   children,
@@ -17,7 +31,7 @@ export function Reveal({
   y?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterMount();
   if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
@@ -32,9 +46,25 @@ export function Reveal({
   );
 }
 
+const WORD = {
+  hidden: { y: "118%", opacity: 0 },
+  shown: { y: "0%", opacity: 1 },
+};
+
 /**
  * Word-by-word mask reveal. Splits on spaces only — never letters, so Arabic
  * letter-joining stays intact.
+ *
+ * Two things here are load-bearing:
+ *
+ * 1. The viewport trigger lives on the *outer* span. Putting it on the masked
+ *    word would deadlock: the word starts translated fully outside its
+ *    overflow-hidden parent, an IntersectionObserver reports ratio 0 for a
+ *    fully clipped element, so it would never be considered in view and would
+ *    never come back.
+ * 2. The space between words is a text node *between* the inline-block masks,
+ *    not inside them. A trailing space at the end of an inline-block is
+ *    trimmed, which is what turned "From the sea" into "Fromthesea".
  */
 export function SplitWords({
   text,
@@ -50,30 +80,34 @@ export function SplitWords({
   /** when provided, animation is driven by this flag instead of the viewport */
   play?: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterMount();
   if (reduce) return <span className={className}>{text}</span>;
 
-  const hidden = { y: "118%", opacity: 0 };
-  const shown = { y: "0%", opacity: 1 };
+  const words = text.split(" ");
 
   return (
-    <span className={className} aria-label={text}>
-      {text.split(" ").map((word, i) => (
-        <span key={`${word}-${i}`} className="inline-block overflow-hidden pb-[0.14em] align-bottom">
-          <motion.span
-            className="inline-block"
-            initial={hidden}
-            {...(play === undefined
-              ? { whileInView: shown, viewport: { once: true, amount: 0.3 } }
-              : { animate: play ? shown : hidden })}
-            transition={{ duration: 1.2, delay: delay + i * stagger, ease: EASE }}
-          >
-            {word}
-            {" "}
-          </motion.span>
+    <motion.span
+      className={className}
+      initial="hidden"
+      {...(play === undefined
+        ? { whileInView: "shown" as const, viewport: { once: true, amount: 0.3 } }
+        : { animate: play ? "shown" : "hidden" })}
+    >
+      {words.map((word, i) => (
+        <span key={`${word}-${i}`}>
+          <span className="inline-block overflow-hidden pb-[0.14em] align-bottom">
+            <motion.span
+              className="inline-block"
+              variants={WORD}
+              transition={{ duration: 1.2, delay: delay + i * stagger, ease: EASE }}
+            >
+              {word}
+            </motion.span>
+          </span>
+          {i < words.length - 1 ? " " : null}
         </span>
       ))}
-    </span>
+    </motion.span>
   );
 }
 
@@ -103,7 +137,20 @@ export function SectionHead({
   );
 }
 
-/** Image that uncovers itself with a clip wipe and a slow settle. */
+const WIPE = {
+  hidden: { clipPath: "inset(0 0 100% 0)" },
+  shown: { clipPath: "inset(0 0 0% 0)" },
+};
+const SETTLE = { hidden: { scale: 1.18 }, shown: { scale: 1 } };
+
+/**
+ * Image that uncovers itself with a clip wipe and a slow settle.
+ *
+ * The viewport trigger sits on an outer wrapper that is never clipped. Chromium
+ * folds `clip-path` into the IntersectionObserver rect, so putting the trigger
+ * on the wiped element itself made it report ratio 0 forever and the image
+ * never appeared.
+ */
 export function ClipImage({
   src,
   alt,
@@ -117,32 +164,40 @@ export function ClipImage({
   ratio?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterMount();
+
+  if (reduce) {
+    return (
+      <div className={`relative overflow-hidden bg-surface-2 ${className}`}>
+        <img src={src} alt={alt} loading="lazy" className={`w-full object-cover ${ratio}`} />
+      </div>
+    );
+  }
+
   return (
     <motion.div
       className={`relative overflow-hidden bg-surface-2 ${className}`}
-      initial={reduce ? undefined : { clipPath: "inset(0 0 100% 0)" }}
-      whileInView={reduce ? undefined : { clipPath: "inset(0 0 0% 0)" }}
+      initial="hidden"
+      whileInView="shown"
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 1.35, delay, ease: EASE }}
     >
-      <motion.img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        className={`w-full object-cover ${ratio}`}
-        initial={reduce ? undefined : { scale: 1.18 }}
-        whileInView={reduce ? undefined : { scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 1.9, delay, ease: EASE }}
-      />
+      <motion.div variants={WIPE} transition={{ duration: 1.35, delay, ease: EASE }}>
+        <motion.img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          className={`w-full object-cover ${ratio}`}
+          variants={SETTLE}
+          transition={{ duration: 1.9, delay, ease: EASE }}
+        />
+      </motion.div>
     </motion.div>
   );
 }
 
 /** Pointer-following wrapper — buttons lean toward the cursor. */
 export function Magnetic({ children, strength = 0.24 }: { children: ReactNode; strength?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterMount();
   if (reduce) return <>{children}</>;
   return (
     <div
@@ -172,7 +227,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden
-      className="fixed top-0 z-[95] h-px w-full bg-linear-to-r from-brass-700 via-brass-300 to-brass-100"
+      className="fixed top-0 z-[75] h-px w-full bg-linear-to-r from-brass-700 via-brass-300 to-brass-100"
       style={{ scaleX: width, transformOrigin: lang === "ar" ? "right" : "left" }}
     />
   );

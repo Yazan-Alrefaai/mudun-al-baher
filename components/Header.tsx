@@ -41,7 +41,7 @@ export default function Header() {
             <img
               src={asset("/images/logo.png")}
               alt="مدن البحر"
-              className={`w-auto transition-all duration-700 ${solid ? "h-10" : "h-12"}`}
+              className={`w-auto transition-all duration-700 ${solid ? "h-12" : "h-16"}`}
             />
           </a>
 

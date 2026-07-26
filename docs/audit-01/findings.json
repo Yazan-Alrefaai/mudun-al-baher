@@ -2,80 +2,80 @@
   "layout.mobile-390.ar": {
     "scrollWidth": 390,
     "clientWidth": 390,
-    "scrollHeight": 10318,
+    "scrollHeight": 10472,
     "horizontalOverflow": false,
     "overflowing": [
       {
         "tag": "div",
         "cls": "caustics",
-        "right": 495,
+        "right": 489,
         "left": -84
       },
       {
         "tag": "div",
         "cls": "marquee-track",
-        "right": -453,
-        "left": -2757
+        "right": -554,
+        "left": -2858
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -453,
-        "left": -603
+        "right": -554,
+        "left": -704
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -453,
-        "left": -597
+        "right": -554,
+        "left": -698
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -597,
-        "left": -603
+        "right": -698,
+        "left": -704
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -603,
-        "left": -784
+        "right": -704,
+        "left": -884
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -603,
-        "left": -777
+        "right": -704,
+        "left": -878
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -777,
-        "left": -784
+        "right": -878,
+        "left": -884
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -784,
-        "left": -907
+        "right": -884,
+        "left": -1008
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -784,
-        "left": -901
+        "right": -884,
+        "left": -1002
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -901,
-        "left": -907
+        "right": -1002,
+        "left": -1008
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -907,
-        "left": -1051
+        "right": -1008,
+        "left": -1152
       }
     ],
     "dir": "rtl",
@@ -83,21 +83,6 @@
   },
   "diagnostics.mobile-390.ar": {
     "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -107,7 +92,7 @@
   "layout.mobile-390.en": {
     "scrollWidth": 390,
     "clientWidth": 390,
-    "scrollHeight": 10433,
+    "scrollHeight": 10555,
     "horizontalOverflow": false,
     "overflowing": [
       {
@@ -119,68 +104,68 @@
       {
         "tag": "div",
         "cls": "marquee-track",
-        "right": 2444,
-        "left": -246
+        "right": 2439,
+        "left": -251
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -62,
-        "left": -246
+        "right": -67,
+        "left": -251
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -68,
-        "left": -246
+        "right": -73,
+        "left": -251
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -62,
-        "left": -68
+        "right": -67,
+        "left": -73
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 133,
-        "left": -62
+        "right": 128,
+        "left": -67
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 126,
-        "left": -62
+        "right": 121,
+        "left": -67
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 430,
-        "left": 281
+        "right": 425,
+        "left": 276
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 424,
-        "left": 281
+        "right": 419,
+        "left": 276
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": 430,
-        "left": 424
+        "right": 425,
+        "left": 419
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 609,
-        "left": 430
+        "right": 603,
+        "left": 425
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 602,
-        "left": 430
+        "right": 597,
+        "left": 425
       }
     ],
     "dir": "ltr",
@@ -188,11 +173,6 @@
   },
   "diagnostics.mobile-390.en": {
     "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -202,7 +182,7 @@
   "layout.tablet-768.ar": {
     "scrollWidth": 768,
     "clientWidth": 768,
-    "scrollHeight": 8590,
+    "scrollHeight": 8610,
     "horizontalOverflow": false,
     "overflowing": [
       {
@@ -214,68 +194,68 @@
       {
         "tag": "div",
         "cls": "marquee-track",
-        "right": -698,
-        "left": -4272
+        "right": -699,
+        "left": -4273
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -698,
-        "left": -931
+        "right": -699,
+        "left": -932
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -698,
-        "left": -925
+        "right": -699,
+        "left": -926
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -925,
-        "left": -931
+        "right": -926,
+        "left": -932
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -931,
-        "left": -1213
+        "right": -932,
+        "left": -1214
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -931,
-        "left": -1206
+        "right": -932,
+        "left": -1208
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -1206,
-        "left": -1213
+        "right": -1208,
+        "left": -1214
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -1213,
-        "left": -1404
+        "right": -1214,
+        "left": -1405
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -1213,
-        "left": -1397
+        "right": -1214,
+        "left": -1398
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -1397,
-        "left": -1404
+        "right": -1398,
+        "left": -1405
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -1404,
-        "left": -1627
+        "right": -1405,
+        "left": -1628
       }
     ],
     "dir": "rtl",
@@ -283,11 +263,6 @@
   },
   "diagnostics.tablet-768.ar": {
     "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -297,409 +272,14 @@
   "layout.tablet-768.en": {
     "scrollWidth": 768,
     "clientWidth": 768,
-    "scrollHeight": 8604,
+    "scrollHeight": 8636,
     "horizontalOverflow": false,
     "overflowing": [
       {
         "tag": "div",
         "cls": "caustics",
-        "right": 965,
+        "right": 963,
         "left": -166
-      },
-      {
-        "tag": "div",
-        "cls": "marquee-track",
-        "right": 3799,
-        "left": -392
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -105,
-        "left": -392
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -111,
-        "left": -392
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": -105,
-        "left": -111
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": 200,
-        "left": -105
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 194,
-        "left": -105
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": 940,
-        "left": 662
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 934,
-        "left": 662
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": 940,
-        "left": 934
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": 1149,
-        "left": 940
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 1142,
-        "left": 940
-      }
-    ],
-    "dir": "ltr",
-    "lang": "en"
-  },
-  "diagnostics.tablet-768.en": {
-    "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
-    ],
-    "pageErrors": [],
-    "requestFailures": [],
-    "badResponses": []
-  },
-  "layout.laptop-1440.ar": {
-    "scrollWidth": 1440,
-    "clientWidth": 1440,
-    "scrollHeight": 8022,
-    "horizontalOverflow": false,
-    "overflowing": [
-      {
-        "tag": "div",
-        "cls": "caustics",
-        "right": 1805,
-        "left": -312
-      },
-      {
-        "tag": "div",
-        "cls": "marquee-track",
-        "right": -27,
-        "left": -3601
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -27,
-        "left": -261
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -27,
-        "left": -255
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": -255,
-        "left": -261
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -261,
-        "left": -542
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -261,
-        "left": -536
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": -536,
-        "left": -542
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -542,
-        "left": -733
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -542,
-        "left": -727
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": -727,
-        "left": -733
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -733,
-        "left": -956
-      }
-    ],
-    "dir": "rtl",
-    "lang": "ar"
-  },
-  "diagnostics.laptop-1440.ar": {
-    "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
-    ],
-    "pageErrors": [],
-    "requestFailures": [],
-    "badResponses": []
-  },
-  "layout.laptop-1440.en": {
-    "scrollWidth": 1440,
-    "clientWidth": 1440,
-    "scrollHeight": 7806,
-    "horizontalOverflow": false,
-    "overflowing": [
-      {
-        "tag": "div",
-        "cls": "caustics",
-        "right": 1808,
-        "left": -311
-      },
-      {
-        "tag": "div",
-        "cls": "marquee-track",
-        "right": 3808,
-        "left": -383
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -96,
-        "left": -383
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -102,
-        "left": -383
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": -96,
-        "left": -102
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": 209,
-        "left": -96
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 202,
-        "left": -96
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": 1464,
-        "left": 1157
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 1458,
-        "left": 1157
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": 1464,
-        "left": 1458
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": 1713,
-        "left": 1464
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 1706,
-        "left": 1464
-      }
-    ],
-    "dir": "ltr",
-    "lang": "en"
-  },
-  "diagnostics.laptop-1440.en": {
-    "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
-    ],
-    "pageErrors": [],
-    "requestFailures": [],
-    "badResponses": []
-  },
-  "layout.desktop-1920.ar": {
-    "scrollWidth": 1920,
-    "clientWidth": 1920,
-    "scrollHeight": 8471,
-    "horizontalOverflow": false,
-    "overflowing": [
-      {
-        "tag": "div",
-        "cls": "caustics",
-        "right": 2408,
-        "left": -415
-      },
-      {
-        "tag": "div",
-        "cls": "marquee-track",
-        "right": 454,
-        "left": -3120
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": 221,
-        "left": -61
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 221,
-        "left": -54
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": -54,
-        "left": -61
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -61,
-        "left": -252
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -61,
-        "left": -245
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": -245,
-        "left": -252
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -252,
-        "left": -475
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -252,
-        "left": -468
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": -468,
-        "left": -475
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -475,
-        "left": -684
-      }
-    ],
-    "dir": "rtl",
-    "lang": "ar"
-  },
-  "diagnostics.desktop-1920.ar": {
-    "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
-    ],
-    "pageErrors": [],
-    "requestFailures": [],
-    "badResponses": []
-  },
-  "layout.desktop-1920.en": {
-    "scrollWidth": 1920,
-    "clientWidth": 1920,
-    "scrollHeight": 8347,
-    "horizontalOverflow": false,
-    "overflowing": [
-      {
-        "tag": "div",
-        "cls": "caustics",
-        "right": 2407,
-        "left": -415
       },
       {
         "tag": "div",
@@ -740,32 +320,392 @@
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 2008,
-        "left": 1721
+        "right": 957,
+        "left": 679
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 2001,
-        "left": 1721
+        "right": 951,
+        "left": 679
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": 2008,
-        "left": 2001
+        "right": 957,
+        "left": 951
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 2312,
-        "left": 2008
+        "right": 1165,
+        "left": 957
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 2306,
-        "left": 2008
+        "right": 1159,
+        "left": 957
+      }
+    ],
+    "dir": "ltr",
+    "lang": "en"
+  },
+  "diagnostics.tablet-768.en": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.laptop-1440.ar": {
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 8038,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 1805,
+        "left": -312
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": -28,
+        "left": -3602
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -28,
+        "left": -262
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -28,
+        "left": -255
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -255,
+        "left": -262
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -262,
+        "left": -543
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -262,
+        "left": -537
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -537,
+        "left": -543
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -543,
+        "left": -734
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -543,
+        "left": -727
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -727,
+        "left": -734
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -734,
+        "left": -957
+      }
+    ],
+    "dir": "rtl",
+    "lang": "ar"
+  },
+  "diagnostics.laptop-1440.ar": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.laptop-1440.en": {
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 7835,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 1805,
+        "left": -312
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": 3816,
+        "left": -375
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -88,
+        "left": -375
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -94,
+        "left": -375
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -88,
+        "left": -94
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 217,
+        "left": -88
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 210,
+        "left": -88
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 1472,
+        "left": 1165
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 1466,
+        "left": 1165
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": 1472,
+        "left": 1466
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 1721,
+        "left": 1472
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 1714,
+        "left": 1472
+      }
+    ],
+    "dir": "ltr",
+    "lang": "en"
+  },
+  "diagnostics.laptop-1440.en": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.desktop-1920.ar": {
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "scrollHeight": 8487,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 2414,
+        "left": -414
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": 468,
+        "left": -3106
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 234,
+        "left": -47
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 234,
+        "left": -41
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -41,
+        "left": -47
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -47,
+        "left": -238
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -47,
+        "left": -232
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -232,
+        "left": -238
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -238,
+        "left": -461
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -238,
+        "left": -455
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -455,
+        "left": -461
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -461,
+        "left": -670
+      }
+    ],
+    "dir": "rtl",
+    "lang": "ar"
+  },
+  "diagnostics.desktop-1920.ar": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.desktop-1920.en": {
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "scrollHeight": 8376,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 2413,
+        "left": -415
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": 3801,
+        "left": -390
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -103,
+        "left": -390
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -110,
+        "left": -390
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -103,
+        "left": -110
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 201,
+        "left": -103
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 195,
+        "left": -103
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 1992,
+        "left": 1705
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 1986,
+        "left": 1705
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": 1992,
+        "left": 1986
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 2297,
+        "left": 1992
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 2290,
+        "left": 1992
       }
     ],
     "dir": "ltr",
@@ -773,21 +713,6 @@
   },
   "diagnostics.desktop-1920.en": {
     "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -798,37 +723,7 @@
   "focus.mobileMenu.en": "BUTTON",
   "diagnostics.mobileMenu": {
     "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -839,16 +734,6 @@
   "focus.afterLightboxClose": "BODY",
   "diagnostics.lightbox": {
     "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -858,21 +743,6 @@
   "menu.categoryCount": 6,
   "diagnostics.menu": {
     "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -881,54 +751,23 @@
   },
   "diagnostics.reducedMotion.ar": {
     "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
-    "pageErrors": [
-      "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
-    ],
+    "pageErrors": [],
     "requestFailures": [],
     "badResponses": []
   },
   "diagnostics.reducedMotion.en": {
     "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
-    "pageErrors": [
-      "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
-    ],
+    "pageErrors": [],
     "requestFailures": [],
     "badResponses": []
   },
   "diagnostics.noWebGL": {
-    "console": [
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.",
-      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
-      "[error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.",
-      "[error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."
-    ],
-    "pageErrors": [
-      "Error: THREE.WebGLRenderer: Error creating WebGL context.",
-      "Error: THREE.WebGLRenderer: Error creating WebGL context."
-    ],
+    "console": [],
+    "pageErrors": [],
     "requestFailures": [],
     "badResponses": []
   }

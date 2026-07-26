@@ -39,7 +39,9 @@ export default function Visit() {
   ];
 
   return (
-    <section id="visit" ref={ref} className="section-pad relative overflow-hidden">
+    /* `isolate` is required: without a stacking context here the -z-10 backdrop
+       falls into the root's negative layer and paints behind body's background. */
+    <section id="visit" ref={ref} className="section-pad relative isolate overflow-hidden">
       <motion.div className="absolute inset-0 -z-10" style={{ y: bgY }}>
         <img
           src={asset("/images/tables-window.jpg")}
@@ -109,7 +111,7 @@ export default function Visit() {
           <Reveal delay={0.2} className="self-end">
             <div className="relative border border-line bg-surface-2/60 p-9 backdrop-blur-xl">
               <span className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brass-500 to-transparent" />
-              <h3 className="display text-[1.7rem] text-cream">{EVENTS.title[lang]}</h3>
+              <h3 className="display-sm text-[1.7rem] text-cream">{EVENTS.title[lang]}</h3>
               <p className="mt-4 text-[0.97rem] text-muted">{EVENTS.body[lang]}</p>
               <a
                 href={waLink()}

@@ -69,7 +69,7 @@ function bodyGeometry(segments: number, rings: number) {
 
   pos.needsUpdate = true;
   g.computeVertexNormals();
-  return g.toNonIndexed();
+  return g.index ? g.toNonIndexed() : g;
 }
 
 /* --- the silhouette of the body, so fins can grow out of it seamlessly --- */
@@ -77,6 +77,35 @@ const spineAt = (t: number) => Math.sin(t * Math.PI * 1.1) * 0.045 - 0.02;
 const tAt = (x: number) => THREE.MathUtils.clamp(x / (FISH_LENGTH / 2), -1, 1) * 0.5 + 0.5;
 const bodyTop = (x: number) => catmull(tAt(x)) * 1.07 + spineAt(tAt(x));
 const bodyBottom = (x: number) => -catmull(tAt(x)) * 0.96 + spineAt(tAt(x));
+
+/** Half-thickness of the body in Z at a given x — the surface the fins and the
+ *  eye have to sit on. Mirrors the `width` term in `bodyGeometry`. */
+function bodyHalfWidth(x: number) {
+  const t = tAt(x);
+  return (
+    catmull(t) *
+    (0.4 + 0.16 * smoothstep(0.6, 0.95, t)) *
+    (0.5 + 0.5 * smoothstep(0, 0.2, t))
+  );
+}
+
+/**
+ * Where the eye belongs, derived from the body instead of guessed.
+ *
+ * The previous hardcoded `z = ±0.14` with `radius 0.055` put a third of each
+ * sphere outside a head that is only ~0.14 half-thick there, so both eyeballs
+ * stood proud of the surface and both were visible at once. This sinks the
+ * sphere until only its cap shows.
+ */
+export const EYE = (() => {
+  const x = 0.86;
+  const radius = 0.045;
+  const t = tAt(x);
+  const rel = 0.44; // fraction of the half-height above the mid-line
+  const y = spineAt(t) + catmull(t) * 1.07 * rel;
+  const z = Math.sqrt(1 - rel * rel) * bodyHalfWidth(x) - radius * 0.62;
+  return { x, y, z, radius };
+})();
 
 /**
  * A fin that follows the body silhouette: the inner edge sits *inside* the
@@ -132,7 +161,9 @@ function finGeometry(
   g.translate(0, 0, -depth / 2);
   g.applyMatrix4(matrix);
   g.computeVertexNormals();
-  return g.toNonIndexed();
+  // ExtrudeGeometry is already non-indexed; calling toNonIndexed() anyway is
+  // what produced ~5 console warnings per page load.
+  return g.index ? g.toNonIndexed() : g;
 }
 
 const mat4 = (
@@ -166,7 +197,9 @@ export function buildFishGeometry(quality: "high" | "low" = "high") {
     0.54,
     bodyTop,
     (u) => 0.26 * Math.pow(Math.sin(Math.PI * Math.pow(u, 1.45)), 1.12),
-    0.07,
+    // deeper inset: at 0.07 the fin root ended on the silhouette and left a
+    // bright seam along the back
+    0.12,
   );
 
   // anal fin — small, following the belly line behind the middle
@@ -185,13 +218,18 @@ export function buildFishGeometry(quality: "high" | "low" = "high") {
     [[0.0, -0.04], [0, 0]],
   ]);
 
+  // seated on the flank rather than lying flat against it, and pitched out so
+  // the blade catches light edge-on instead of blowing out to a white crescent
+  const pectoralX = 0.58;
+  const pectoralZ = bodyHalfWidth(pectoralX) * 0.88;
+
   const parts: THREE.BufferGeometry[] = [
     bodyGeometry(seg, rings),
     finGeometry(tail, 0.022, mat4([-half + 0.04, 0.0, 0])),
     finGeometry(dorsal, 0.02, mat4([0, 0, 0])),
     finGeometry(anal, 0.016, mat4([0, 0, 0])),
-    finGeometry(pectoral, 0.014, mat4([0.6, -0.04, 0.15], [0, 0.45, -0.18], 0.95)),
-    finGeometry(pectoral, 0.014, mat4([0.6, -0.04, -0.15], [0, -0.45, -0.18], 0.95)),
+    finGeometry(pectoral, 0.012, mat4([pectoralX, -0.09, pectoralZ], [0.72, 0.26, -0.42], 0.76)),
+    finGeometry(pectoral, 0.012, mat4([pectoralX, -0.09, -pectoralZ], [-0.72, -0.26, -0.42], 0.76)),
   ];
 
   const merged = mergeGeometries(parts, false);
@@ -223,9 +261,9 @@ export function goldMaterial(variant: "hero" | "far" = "hero") {
     sheen: hero ? 0.55 : 0.2,
     sheenColor: new THREE.Color("#7ba8b6"),
     sheenRoughness: 0.55,
-    envMapIntensity: hero ? 1.75 : 0.85,
+    envMapIntensity: hero ? 1.75 : 0.6,
     transparent: !hero,
-    opacity: hero ? 1 : 0.42,
+    opacity: hero ? 1 : 0.26,
     depthWrite: hero,
   });
 }

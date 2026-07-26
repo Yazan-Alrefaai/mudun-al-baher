@@ -22,7 +22,9 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-ink pt-20 pb-10">
+    /* extra bottom padding on mobile so the floating WhatsApp button does not
+       land on the opening hours */
+    <footer className="relative overflow-hidden border-t border-line bg-ink pt-20 pb-28 md:pb-10">
       <div className="shell">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
