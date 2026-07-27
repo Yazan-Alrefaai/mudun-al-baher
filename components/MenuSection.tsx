@@ -164,6 +164,33 @@ export default function MenuSection() {
           </m.div>
         </AnimatePresence>
 
+        {/* The whole card, for paper only. On screen the tabs are the better
+            interface; printed, one category out of six is a torn-out page. */}
+        <div className="hidden print:block">
+          {MENU.map((cat) => (
+            <section key={cat.name.en} className="mt-8">
+              <h3 className="display-sm text-[1.5rem]">{cat.name[lang]}</h3>
+              {cat.note && <p className="micro mt-1">{cat.note[lang]}</p>}
+              <ul className="mt-3 list-none p-0">
+                {cat.items.map((dish) => (
+                  <li key={dish.name.en} className="flex items-baseline py-1">
+                    <span>
+                      {dish.name[lang]}
+                      {dish.star && " ✦"}
+                    </span>
+                    {dish.price?.[lang] && (
+                      <>
+                        <span className="leader" />
+                        <span className="shrink-0">{dish.price[lang]}</span>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+
         <Reveal>
           <p className="micro mt-14 text-faint">
             {t(

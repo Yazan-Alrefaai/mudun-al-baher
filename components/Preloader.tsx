@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
 import { variant } from "@/lib/images";
 import { lenisStart, lenisStop } from "@/lib/lenis";
-import { markStageReady } from "@/lib/stage";
+import { markStageReady, preloaderSkipped } from "@/lib/stage";
 import Picture from "./ui/Picture";
 
 /**
@@ -31,7 +31,7 @@ export default function Preloader() {
   const target = useRef(0);
 
   useEffect(() => {
-    if (reduce) {
+    if (reduce || preloaderSkipped()) {
       setDone(true);
       markStageReady();
       return;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { track } from "./analytics";
 
 /**
  * One signal for "open the booking composer", shaped like lib/stage.ts.
@@ -19,6 +20,7 @@ function emit() {
 export function openReserve() {
   if (open) return;
   open = true;
+  track("reserve_open");
   emit();
 }
 

@@ -16,7 +16,7 @@ export default function Signature() {
   const textY = useTransform(scrollYProgress, [0, 1], ["34%", "-34%"]);
 
   return (
-    <section ref={ref} className="relative h-[94svh] overflow-hidden">
+    <section ref={ref} data-print="hide" className="relative h-[94svh] overflow-hidden">
       <m.div className="absolute inset-0" style={{ y }}>
         <m.div style={{ scale }} className="h-full w-full">
           <Picture

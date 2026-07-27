@@ -7,6 +7,7 @@ import Preloader from "./Preloader";
 import SmoothScroll from "./SmoothScroll";
 import SkipLink from "./ui/SkipLink";
 import Chrome from "./ui/Chrome";
+import TrackClicks from "./TrackClicks";
 
 /**
  * The custom cursor and the scroll bar are decoration that nobody misses for
@@ -39,6 +40,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         <SmoothScroll>
           <SkipLink />
           <Preloader />
+          <TrackClicks />
           <Chrome>
             <ScrollProgress />
             <Cursor />

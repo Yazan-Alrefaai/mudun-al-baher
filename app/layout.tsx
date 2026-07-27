@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Aref_Ruqaa, IBM_Plex_Sans_Arabic, Instrument_Serif, Inter } from "next/font/google";
 import ReactDOM from "react-dom";
+import Analytics from "@/components/Analytics";
 import Providers from "@/components/Providers";
 import { asset } from "@/lib/asset";
 import { variant } from "@/lib/images";
@@ -120,6 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd()) }}
         />
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );

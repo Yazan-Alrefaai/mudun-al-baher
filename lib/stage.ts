@@ -42,3 +42,21 @@ export function onStageReady(fn: () => void) {
     listeners.delete(fn);
   };
 }
+
+/**
+ * Pages that must not sit behind the curtain.
+ *
+ * The preloader is a piece of theatre for the front door. On a 404 it is a
+ * second of black before an apology, so that route opts out — and because
+ * React runs a child's effects before its parent's, the flag is set before the
+ * preloader's own effect ever looks at it.
+ */
+let skipped = false;
+
+export function skipPreloader() {
+  skipped = true;
+}
+
+export function preloaderSkipped() {
+  return skipped;
+}

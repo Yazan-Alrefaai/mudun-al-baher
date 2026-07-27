@@ -3,6 +3,7 @@
 import * as m from "motion/react-m";
 import { AnimatePresence } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { A11Y, RESERVE, RESTAURANT } from "@/lib/content";
 import { useFocusTrap } from "@/lib/focus";
 import { useLang } from "@/lib/i18n";
@@ -199,7 +200,11 @@ export default function ReserveDialog() {
                 rel="noopener noreferrer"
                 aria-disabled={!time}
                 onClick={(e) => {
-                  if (!time) e.preventDefault();
+                  if (!time) {
+                    e.preventDefault();
+                    return;
+                  }
+                  track("reserve_send", { party, time });
                 }}
                 className={`btn btn-solid micro px-7 py-3.5 ${time ? "" : "pointer-events-none opacity-40"}`}
               >

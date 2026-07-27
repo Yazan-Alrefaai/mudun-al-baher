@@ -153,6 +153,38 @@ test.describe("P0.1 — interactive states", () => {
   });
 });
 
+test.describe("P1.4 — trust and completeness", () => {
+  test("printing gives the whole menu, not the open tab", async ({ page }) => {
+    await seedLang(page, "ar");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await waitForStage(page);
+    await page.emulateMedia({ media: "print" });
+    await settle(page);
+
+    // the atmosphere is gone
+    await expect(page.locator("header")).toBeHidden();
+    await expect(page.locator("#gallery")).toBeHidden();
+    await expect(page.locator('[role="tablist"]')).toBeHidden();
+
+    // and every category is on the paper
+    const printed = page.locator("#menu .print\\:block");
+    await expect(printed).toBeVisible();
+    await expect(printed.locator("h3")).toHaveCount(6);
+
+    await shoot(page, "states/print-menu");
+    await page.emulateMedia({ media: "screen" });
+  });
+
+  test("the 404 offers a way back", async ({ page }) => {
+    const response = await page.goto("/404.html");
+    expect(response?.ok()).toBe(true);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.getByRole("link", { name: /الرئيسية|home page/i })).toBeVisible();
+    await shoot(page, "states/not-found");
+  });
+});
+
 test.describe("P0.1 — degraded environments", () => {
   for (const lang of LANGS) {
     test(`prefers-reduced-motion — ${lang}`, async ({ page }) => {

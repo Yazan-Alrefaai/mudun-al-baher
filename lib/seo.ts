@@ -1,5 +1,5 @@
 import { asset } from "./asset";
-import { MENU, RESTAURANT } from "./content";
+import { MENU, RESTAURANT, WEEK } from "./content";
 import { IMAGE_NAMES, image } from "./images";
 
 /* ============================================================
@@ -30,6 +30,42 @@ const clock = (hour: number) => {
   return `${String(hour % 24).padStart(2, "0")}:00`;
 };
 
+const DAY_NAMES = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
+
+/**
+ * One specification per distinct set of hours, listing the days that share it.
+ *
+ * Reading WEEK rather than the defaults means the day the owner tells us he
+ * closes on Mondays, the search result stops claiming otherwise. Closed days
+ * are simply absent, which is how schema.org expresses them.
+ */
+function openingHours() {
+  const groups = new Map<string, number[]>();
+  WEEK.forEach((day, index) => {
+    if (!day) return;
+    const key = `${day.open}-${day.close}`;
+    groups.set(key, [...(groups.get(key) ?? []), index]);
+  });
+
+  return [...groups.entries()].map(([key, days]) => {
+    const [open, close] = key.split("-").map(Number);
+    return {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: days.map((d) => DAY_NAMES[d]),
+      opens: clock(open),
+      closes: clock(close),
+    };
+  });
+}
+
 /**
  * Restaurant JSON-LD.
  *
@@ -57,22 +93,7 @@ export function restaurantJsonLd() {
     },
     sameAs: [RESTAURANT.instagram],
     image: IMAGE_NAMES.filter((n) => n !== "logo").map((n) => absolute(image(n).fallback)),
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
-        ],
-        opens: clock(RESTAURANT.openHour),
-        closes: clock(RESTAURANT.closeHour),
-      },
-    ],
+    openingHoursSpecification: openingHours(),
     hasMenu: {
       "@type": "Menu",
       name: RESTAURANT.nameAr,
