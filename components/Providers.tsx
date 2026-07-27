@@ -1,5 +1,6 @@
 "use client";
 
+import { LazyMotion } from "motion/react";
 import dynamic from "next/dynamic";
 import { LangProvider } from "@/lib/i18n";
 import Preloader from "./Preloader";
@@ -21,21 +22,33 @@ const ScrollProgress = dynamic(() => import("./ui/Reveal").then((m) => m.ScrollP
 // is the only part of the page that ships a form.
 const ReserveDialog = dynamic(() => import("./ReserveDialog"), { ssr: false });
 
+/**
+ * The animation engine, fetched after the document is interactive.
+ *
+ * Components render `m.*` rather than `motion.*`, which ships a small core and
+ * leaves the DOM animation features to this import. `strict` makes the mistake
+ * loud: a stray `motion.div` throws instead of silently pulling the full
+ * bundle back onto the critical path.
+ */
+const loadMotionFeatures = () => import("motion/react").then((mod) => mod.domAnimation);
+
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <LangProvider>
-      <SmoothScroll>
-        <SkipLink />
-        <Preloader />
-        <Chrome>
-          <ScrollProgress />
-          <Cursor />
-        </Chrome>
-        <div className="grain" />
-        <div className="vignette" />
-        {children}
-        <ReserveDialog />
-      </SmoothScroll>
-    </LangProvider>
+    <LazyMotion features={loadMotionFeatures} strict>
+      <LangProvider>
+        <SmoothScroll>
+          <SkipLink />
+          <Preloader />
+          <Chrome>
+            <ScrollProgress />
+            <Cursor />
+          </Chrome>
+          <div className="grain" />
+          <div className="vignette" />
+          {children}
+          <ReserveDialog />
+        </SmoothScroll>
+      </LangProvider>
+    </LazyMotion>
   );
 }

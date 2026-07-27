@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import * as m from "motion/react-m";
+import { useReducedMotion, useScroll, useSpring } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useLang } from "@/lib/i18n";
 import type { ImageName } from "@/lib/images";
@@ -36,7 +37,7 @@ export function Reveal({
   const reduce = useReducedMotionAfterMount();
   if (reduce) return <div className={className}>{children}</div>;
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -44,7 +45,7 @@ export function Reveal({
       transition={{ duration: 1.05, delay, ease: EASE }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -88,7 +89,7 @@ export function SplitWords({
   const words = text.split(" ");
 
   return (
-    <motion.span
+    <m.span
       className={className}
       initial="hidden"
       {...(play === undefined
@@ -98,18 +99,18 @@ export function SplitWords({
       {words.map((word, i) => (
         <span key={`${word}-${i}`}>
           <span className="inline-block overflow-hidden pb-[0.14em] align-bottom">
-            <motion.span
+            <m.span
               className="inline-block"
               variants={WORD}
               transition={{ duration: 1.2, delay: delay + i * stagger, ease: EASE }}
             >
               {word}
-            </motion.span>
+            </m.span>
           </span>
           {i < words.length - 1 ? " " : null}
         </span>
       ))}
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -178,19 +179,19 @@ export function ClipImage({
   }
 
   return (
-    <motion.div
+    <m.div
       className={`relative overflow-hidden bg-surface-2 ${className}`}
       initial="hidden"
       whileInView="shown"
       viewport={{ once: true, amount: 0.2 }}
     >
-      <motion.div variants={WIPE} transition={{ duration: 1.35, delay, ease: EASE }}>
+      <m.div variants={WIPE} transition={{ duration: 1.35, delay, ease: EASE }}>
         {/* the settle scales the wrapper, so the <picture> stays a plain element */}
-        <motion.div variants={SETTLE} transition={{ duration: 1.9, delay, ease: EASE }}>
+        <m.div variants={SETTLE} transition={{ duration: 1.9, delay, ease: EASE }}>
           {picture}
-        </motion.div>
-      </motion.div>
-    </motion.div>
+        </m.div>
+      </m.div>
+    </m.div>
   );
 }
 
@@ -224,7 +225,7 @@ export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const width = useSpring(scrollYProgress, { stiffness: 120, damping: 26, restDelta: 0.001 });
   return (
-    <motion.div
+    <m.div
       aria-hidden
       className="fixed top-0 z-[75] h-px w-full bg-linear-to-r from-brass-700 via-brass-300 to-brass-100"
       style={{ scaleX: width, transformOrigin: lang === "ar" ? "right" : "left" }}

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
+import * as m from "motion/react-m";
+import { useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { useLang } from "@/lib/i18n";
 import { asset } from "@/lib/asset";
@@ -85,7 +86,7 @@ export default function Story() {
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          <motion.div style={{ y: y1 }} className="relative col-span-2">
+          <m.div style={{ y: y1 }} className="relative col-span-2">
             <ClipImage
               name="sign"
               alt={t("لافتة مطعم مدن البحر", "The Mudun Al Baher sign")}
@@ -93,9 +94,9 @@ export default function Story() {
               sizes="(min-width: 1024px) 46vw, 92vw"
             />
             <span className="pointer-events-none absolute inset-3 border border-line" />
-          </motion.div>
+          </m.div>
 
-          <motion.div style={{ y: y2 }}>
+          <m.div style={{ y: y2 }}>
             <ClipImage
               name="fresh-catch"
               alt={t("الصيد الطازج", "The fresh catch")}
@@ -103,9 +104,9 @@ export default function Story() {
               sizes="(min-width: 1024px) 23vw, 46vw"
               delay={0.08}
             />
-          </motion.div>
+          </m.div>
 
-          <motion.div style={{ y: y1 }} className="mt-10">
+          <m.div style={{ y: y1 }} className="mt-10">
             <ClipImage
               name="terrace"
               alt={t("إطلالة المطعم", "The view")}
@@ -113,7 +114,7 @@ export default function Story() {
               sizes="(min-width: 1024px) 23vw, 46vw"
               delay={0.16}
             />
-          </motion.div>
+          </m.div>
         </div>
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
 import { variant } from "@/lib/images";
@@ -92,18 +93,18 @@ export default function Preloader() {
   return (
     <AnimatePresence>
       {!done && (
-        <motion.div
+        <m.div
           className="fixed inset-0 z-[140] overflow-hidden bg-ink"
           exit={{ opacity: 1 }}
           transition={{ duration: 1.2 }}
         >
           {/* two panels part like a curtain */}
-          <motion.div
+          <m.div
             className="absolute inset-x-0 top-0 h-1/2 bg-ink"
             exit={{ y: "-102%" }}
             transition={{ duration: 1.15, ease: [0.76, 0, 0.24, 1] }}
           />
-          <motion.div
+          <m.div
             className="absolute inset-x-0 bottom-0 h-1/2 bg-ink"
             exit={{ y: "102%" }}
             transition={{ duration: 1.15, ease: [0.76, 0, 0.24, 1] }}
@@ -113,7 +114,7 @@ export default function Preloader() {
               paint area than its own first paint, so the browser logged a fresh
               LCP candidate mid-curtain and mobile LCP came out at 4.1s for an
               image that had finished loading at 69ms. */}
-          <motion.div
+          <m.div
             className="absolute inset-0 flex flex-col items-center justify-center"
             exit={{ opacity: 0, scale: 0.985 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -134,7 +135,7 @@ export default function Preloader() {
             </div>
 
             <div className="mt-12 h-px w-[min(320px,58vw)] bg-line">
-              <motion.div
+              <m.div
                 className="h-px bg-linear-to-r from-brass-700 via-brass-300 to-brass-100"
                 style={{ width: `${pct}%` }}
               />
@@ -146,8 +147,8 @@ export default function Preloader() {
                 {String(pct).padStart(3, "0")}
               </span>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
+import * as m from "motion/react-m";
+import { useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { EVENTS, RESTAURANT, waLink } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
@@ -43,7 +44,7 @@ export default function Visit() {
     /* `isolate` is required: without a stacking context here the -z-10 backdrop
        falls into the root's negative layer and paints behind body's background. */
     <section id="visit" ref={ref} className="section-pad relative isolate overflow-hidden">
-      <motion.div className="absolute inset-0 -z-10" style={{ y: bgY }}>
+      <m.div className="absolute inset-0 -z-10" style={{ y: bgY }}>
         <Picture
           name="tables-window"
           alt=""
@@ -52,7 +53,7 @@ export default function Visit() {
         />
         <div className="absolute inset-0 bg-linear-to-b from-ink via-ink/88 to-ink" />
         <div className="absolute inset-0 bg-sea-900/30 mix-blend-color" />
-      </motion.div>
+      </m.div>
 
       <div className="shell">
         <div className="grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">

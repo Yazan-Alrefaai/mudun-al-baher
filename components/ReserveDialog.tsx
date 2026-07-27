@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { A11Y, RESERVE, RESTAURANT } from "@/lib/content";
 import { useFocusTrap } from "@/lib/focus";
@@ -71,7 +72,7 @@ export default function ReserveDialog() {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           className="fixed inset-0 z-[130] grid place-items-center overflow-y-auto bg-ink/96 p-5 backdrop-blur-lg"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -79,7 +80,7 @@ export default function ReserveDialog() {
           transition={{ duration: 0.35 }}
           onClick={closeReserve}
         >
-          <motion.div
+          <m.div
             ref={panel}
             role="dialog"
             aria-modal="true"
@@ -215,8 +216,8 @@ export default function ReserveDialog() {
                 </a>
               </span>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

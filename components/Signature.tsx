@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
+import * as m from "motion/react-m";
+import { useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { useLang } from "@/lib/i18n";
 import Picture from "./ui/Picture";
@@ -16,23 +17,23 @@ export default function Signature() {
 
   return (
     <section ref={ref} className="relative h-[94svh] overflow-hidden">
-      <motion.div className="absolute inset-0" style={{ y }}>
-        <motion.div style={{ scale }} className="h-full w-full">
+      <m.div className="absolute inset-0" style={{ y }}>
+        <m.div style={{ scale }} className="h-full w-full">
           <Picture
             name="dish-calamari"
             alt={t("كاليماري مدن البحر", "Mudun Al Baher calamari")}
             sizes="100vw"
             className="h-full w-full object-cover"
           />
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
       <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/50 to-ink/80" />
       {/* the copy sits on the inline-start side, which in RTL is the bright half
           of this photo — so the scrim has to follow the reading direction */}
       <div className="absolute inset-0 bg-linear-to-l from-transparent via-ink/45 to-ink/85 rtl:bg-linear-to-r" />
       <div className="absolute inset-0 bg-sea-900/25 mix-blend-color" />
 
-      <motion.div style={{ y: textY }} className="relative z-10 flex h-full items-center">
+      <m.div style={{ y: textY }} className="relative z-10 flex h-full items-center">
         <div className="shell">
           <Reveal>
             <p className="micro mb-7 flex items-center gap-4 text-brass-500">
@@ -53,7 +54,7 @@ export default function Signature() {
             </p>
           </Reveal>
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }
