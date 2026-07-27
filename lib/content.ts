@@ -304,6 +304,39 @@ export const A11Y: Record<string, Bi> = {
   gallery: { ar: "معرض الصور", en: "Image gallery" },
   openImage: { ar: "تكبير الصورة", en: "Enlarge image" },
   closeGallery: { ar: "إغلاق المعرض", en: "Close gallery" },
+  closeReserve: { ar: "إغلاق نموذج الحجز", en: "Close the booking form" },
+};
+
+/* ------------------------------------------------------------
+   نموذج الحجز عبر واتساب
+   The WhatsApp booking composer.
+   ------------------------------------------------------------ */
+export const RESERVE: Record<string, Bi> = {
+  title: { ar: "احجز طاولتك", en: "Book your table" },
+  lede: {
+    ar: "اختر الموعد وعدد الأشخاص، وسنفتح واتساب برسالة جاهزة.",
+    en: "Pick a time and a party size — we will open WhatsApp with the message ready.",
+  },
+  date: { ar: "التاريخ", en: "Date" },
+  time: { ar: "الوقت", en: "Time" },
+  party: { ar: "عدد الأشخاص", en: "Party size" },
+  name: { ar: "الاسم (اختياري)", en: "Name (optional)" },
+  note: { ar: "ملاحظة (اختياري)", en: "Note (optional)" },
+  notePlaceholder: {
+    ar: "طاولة قرب النافذة، مناسبة خاصة…",
+    en: "Table by the window, special occasion…",
+  },
+  preview: { ar: "الرسالة التي ستُرسل", en: "The message you will send" },
+  submit: { ar: "إرسال عبر واتساب", en: "Send on WhatsApp" },
+  or: { ar: "أو اتصل بنا", en: "or call us" },
+  /** Shown when every slot for the chosen day is already behind us. */
+  closedToday: {
+    ar: "انتهت مواعيد اليوم — اختر يوماً آخر.",
+    en: "Today's sittings have passed — pick another day.",
+  },
+  guest: { ar: "شخص", en: "guest" },
+  guests: { ar: "أشخاص", en: "guests" },
+  guestsPlus: { ar: "أكثر من ١٢", en: "more than 12" },
 };
 
 /** Announced politely when the visitor switches language. */

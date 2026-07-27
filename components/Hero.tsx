@@ -3,8 +3,9 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { RESTAURANT, waLink } from "@/lib/content";
+import { RESTAURANT } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
+import { openReserve } from "@/lib/reserve";
 import { useStageReady } from "@/lib/stage";
 import { Magnetic, SplitWords } from "./ui/Reveal";
 import OpenNow from "./ui/OpenNow";
@@ -96,17 +97,16 @@ export default function Hero() {
 
           <motion.div className="mt-11 flex flex-wrap items-center gap-x-8 gap-y-5" {...fadeIn(0.95)}>
             <Magnetic>
-              <a
-                href={waLink()}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={openReserve}
                 className="btn btn-solid micro group px-8 py-4"
               >
                 {t("احجز طاولة", "Reserve a table")}
                 <span className="transition-transform duration-500 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
                   →
                 </span>
-              </a>
+              </button>
             </Magnetic>
 
             <a href="#menu" className="micro link-line text-cream/85 hover:text-cream">

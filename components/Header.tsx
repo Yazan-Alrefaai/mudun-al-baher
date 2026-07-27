@@ -2,8 +2,9 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { A11Y, NAV, RESTAURANT, waLink } from "@/lib/content";
+import { A11Y, NAV, RESTAURANT } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
+import { openReserve } from "@/lib/reserve";
 import { useFocusTrap } from "@/lib/focus";
 import { lenisStart, lenisStop } from "@/lib/lenis";
 import Picture from "./ui/Picture";
@@ -82,14 +83,13 @@ export default function Header() {
               {lang === "ar" ? "EN" : "ع"}
             </button>
 
-            <a
-              href={waLink()}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={openReserve}
               className="btn btn-solid micro hidden px-6 py-2.5 md:inline-flex"
             >
               {t("احجز", "Reserve")}
-            </a>
+            </button>
 
             <button
               onClick={() => setOpen(true)}
@@ -156,9 +156,16 @@ export default function Header() {
                 transition={{ delay: 0.55, duration: 0.9 }}
               >
                 <OpenNow withHours />
-                <a href={waLink()} target="_blank" rel="noopener noreferrer" className="text-brass-300">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    openReserve();
+                  }}
+                  className="text-start text-brass-300"
+                >
                   {t("احجز على واتساب", "Book on WhatsApp")}
-                </a>
+                </button>
                 <a href={`tel:+${RESTAURANT.whatsapp}`} dir="ltr" className="tabular-nums text-muted">
                   {RESTAURANT.phones.join("  ·  ")}
                 </a>

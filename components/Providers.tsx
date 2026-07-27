@@ -17,6 +17,9 @@ const Cursor = dynamic(() => import("./Cursor"), { ssr: false });
 const ScrollProgress = dynamic(() => import("./ui/Reveal").then((m) => m.ScrollProgress), {
   ssr: false,
 });
+// Nothing of the booking composer is needed until someone asks to book, and it
+// is the only part of the page that ships a form.
+const ReserveDialog = dynamic(() => import("./ReserveDialog"), { ssr: false });
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -31,6 +34,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         <div className="grain" />
         <div className="vignette" />
         {children}
+        <ReserveDialog />
       </SmoothScroll>
     </LangProvider>
   );

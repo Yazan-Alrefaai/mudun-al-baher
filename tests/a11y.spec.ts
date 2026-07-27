@@ -143,6 +143,42 @@ test.describe("P0.4 — accessibility", () => {
     await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
   });
 
+  test("booking composer traps focus, composes, and restores", async ({ page }) => {
+    await seedLang(page, "en");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await waitForStage(page);
+
+    const opener = page.getByRole("button", { name: "Reserve a table" });
+    await opener.focus();
+    await opener.press("Enter");
+    await page.waitForTimeout(700);
+
+    const dialog = page.getByRole("dialog", { name: "Book your table" });
+    await expect(dialog).toBeVisible();
+    await settle(page);
+    await audit(page, "reserve");
+
+    // party size of six, and the message must carry it in Arabic digits
+    await dialog.getByLabel("Party size").selectOption("6");
+    const send = dialog.getByRole("link", { name: "Send on WhatsApp" });
+    const href = decodeURIComponent((await send.getAttribute("href")) ?? "");
+    expect(href).toContain("wa.me/963993315546");
+    expect(href).toContain("عدد الأشخاص: ٦");
+
+    for (let i = 0; i < 10; i += 1) {
+      await page.keyboard.press("Tab");
+      const inside = await page.evaluate(() =>
+        Boolean(document.querySelector("[role=dialog]")?.contains(document.activeElement)),
+      );
+      expect(inside, `focus escaped the composer after ${i + 1} tabs`).toBe(true);
+    }
+
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(700);
+    await expect(opener).toBeFocused();
+  });
+
   test("language change is announced", async ({ page }) => {
     await seedLang(page, "ar");
     await page.goto("/");
