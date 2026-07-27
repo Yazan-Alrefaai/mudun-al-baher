@@ -411,3 +411,74 @@ readable ones.
 
 Nothing above requires a decision from the owner. The content gaps in §6 of the handoff
 (hours, prices, the menu itself) still do.
+
+---
+
+## 8. Resolution
+
+Every finding above is closed except the two that need the owner. The captures in
+`docs/audit-01/` were regenerated against the fixed build, so the screenshots referenced
+in §1–§5 now show the corrected page; the descriptions are kept as the record of what
+was wrong.
+
+| Finding | Status | Commit |
+|---|---|---|
+| B1 invisible headings, B2 invisible Story photos, B3 English word spacing | fixed — the trigger moved off the clipped element | `dc5c7dd` |
+| B4 Visit backdrop | fixed — `isolate` on the section | `dc5c7dd` |
+| H1 `.btn` beats `hidden`, M2 dead `leading-none` | fixed — `globals.css` moved into `@layer base/components` | `dc5c7dd` |
+| H2 fish owns the hero, H3 fish defects | fixed — smaller fish opposite the copy, eye derived from the body, deeper fin inset | `dc5c7dd` |
+| H4 tab underline, H5 leader dots to nothing | fixed — underline on the button; dots dropped where there is no price | `dc5c7dd` |
+| M6 Signature scrim, M7 grain over chrome, M8 CTA over footer, M9 Gallery ignored reduced motion | fixed | `dc5c7dd` |
+| M1 three tokens below AA | fixed — `--color-faint` → `#857f77`, new `brass-600`; measured, not guessed | `59f968e` |
+| M4 lightbox, M5 mobile menu | fixed — dialog semantics, focus trap and restore, visible close, keyboard-operable gallery and menu tabs | `59f968e` |
+| M10 asset problems | fixed — manifest-driven AVIF/WebP with intrinsic sizes | `c03b520` |
+| **H6 photographs are Instagram screenshots** | **open — needs the owner's originals (P1.1)** | — |
+| Prices, hours, the menu itself | **open — owner's content (§6 of the handoff)** | — |
+
+### P0.3 Console and network
+
+Clean in both languages across all 17 captured states, on the exported build rather than
+`next dev`. One line remains: a `THREE.Clock` deprecation from `@react-three/fiber`
+9.6.1, which is the latest v9. No 404s, no hydration warnings; `next build` is
+warning-free.
+
+### P0.4 Accessibility
+
+axe (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`) reports zero violations on the page at
+rest in both languages, on the open mobile menu and on the open lightbox. Lighthouse
+accessibility scores 100. `tests/a11y.spec.ts` also asserts the keyboard behaviour, so a
+regression fails CI rather than a demo.
+
+### P0.5 Performance
+
+Lighthouse 12, mobile and desktop presets, against the exported build served with gzip
+and ordinary caching headers — the same shape GitHub Pages serves.
+
+| Run | Perf | A11y | Best practices | SEO | FCP | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| Desktop | 100 | 100 | 100 | 100 | 0.3s | 0.8s | 0.01 | 0ms |
+| Mobile, device throttling | 97 | 100 | 100 | 100 | 1.9s | 2.0s | 0.02 | 130ms |
+| Mobile, simulated throttling | 87 | 100 | 100 | 100 | 1.4s | 4.1s | 0.02 | 50ms |
+
+The two mobile rows disagree because of how they are measured, and the difference is an
+artefact of testing against localhost. Lighthouse's default *simulated* throttling loads
+the page at full local speed and then models a slow network afterwards. Against a server
+on the same machine every script finishes downloading before the observed largest paint
+at 265ms, so the model treats all of that JavaScript as a dependency of the paint and
+charges its 4×-slowed execution to LCP. Measured with real throttling, where the network
+is actually slow, the same build paints its largest element at 2.0s; a direct
+`PerformanceObserver` reading under 4G and 4× CPU puts it at 1.3s.
+
+**Re-run the simulated number against the deployed URL before quoting it.** That is the
+honest measurement, and it is the one PageSpeed Insights will report.
+
+What the work consisted of: fonts self-hosted through `next/font` and cut to the Arabic
+subset (seven preloaded woff2 → four, ~200 KiB → ~110 KiB); photographs served as AVIF
+and WebP at four widths from a manifest, with `width`/`height` on every `<img>`; the
+wordmark preloaded and its entrance animation stripped of the opacity ramp that was
+delaying the largest paint; the cursor and scroll hairline deferred to idle. three.js is
+already behind a dynamic import and does not block LCP.
+
+CLS is 0.02, not 0. The residual is the Aref Ruqaa swap reflowing the hero headline;
+removing it entirely means `font-display: optional`, which would show first-time
+visitors a fallback face instead of the brand type. Not worth 0.02 on a pitch.
