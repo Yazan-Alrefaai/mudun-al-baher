@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "motion/react";
 import dynamic from "next/dynamic";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RESTAURANT, waLink } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 import { useStageReady } from "@/lib/stage";
@@ -22,6 +22,23 @@ export default function Hero() {
   const fade = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
   const blur = useTransform(scrollYProgress, [0, 0.8], ["blur(0px)", "blur(6px)"]);
 
+  /**
+   * three.js is ~880 KiB and its scene build costs seconds of main thread. Held
+   * back until the curtain is up *and* the browser is idle, so it never
+   * competes with first paint — the fish is decoration, not content.
+   */
+  const [showFish, setShowFish] = useState(false);
+  useEffect(() => {
+    if (!ready) return;
+    const idle = window.requestIdleCallback;
+    if (idle) {
+      const handle = idle(() => setShowFish(true), { timeout: 2500 });
+      return () => window.cancelIdleCallback(handle);
+    }
+    const timer = window.setTimeout(() => setShowFish(true), 400);
+    return () => window.clearTimeout(timer);
+  }, [ready]);
+
   const fadeIn = (delay: number) => ({
     initial: { opacity: 0, y: 18 },
     animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 },
@@ -31,7 +48,7 @@ export default function Hero() {
   return (
     <section ref={ref} id="top" className="relative min-h-[100svh] overflow-hidden">
       {/* 3D brass fish */}
-      <FishScene />
+      {showFish && <FishScene />}
 
       {/* light behind the fish + slow underwater drift */}
       <div

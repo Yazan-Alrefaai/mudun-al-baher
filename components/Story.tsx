@@ -87,27 +87,30 @@ export default function Story() {
         <div className="grid grid-cols-2 gap-4">
           <motion.div style={{ y: y1 }} className="relative col-span-2">
             <ClipImage
-              src={asset("/images/sign.jpg")}
+              name="sign"
               alt={t("لافتة مطعم مدن البحر", "The Mudun Al Baher sign")}
               ratio="aspect-4/3"
+              sizes="(min-width: 1024px) 46vw, 92vw"
             />
             <span className="pointer-events-none absolute inset-3 border border-line" />
           </motion.div>
 
           <motion.div style={{ y: y2 }}>
             <ClipImage
-              src={asset("/images/fresh-catch.jpg")}
+              name="fresh-catch"
               alt={t("الصيد الطازج", "The fresh catch")}
               ratio="aspect-3/4"
+              sizes="(min-width: 1024px) 23vw, 46vw"
               delay={0.08}
             />
           </motion.div>
 
           <motion.div style={{ y: y1 }} className="mt-10">
             <ClipImage
-              src={asset("/images/terrace.jpg")}
+              name="terrace"
               alt={t("إطلالة المطعم", "The view")}
               ratio="aspect-3/4"
+              sizes="(min-width: 1024px) 23vw, 46vw"
               delay={0.16}
             />
           </motion.div>

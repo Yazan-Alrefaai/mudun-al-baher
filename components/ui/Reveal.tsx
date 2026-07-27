@@ -3,6 +3,8 @@
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useLang } from "@/lib/i18n";
+import type { ImageName } from "@/lib/images";
+import Picture from "./Picture";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -152,25 +154,26 @@ const SETTLE = { hidden: { scale: 1.18 }, shown: { scale: 1 } };
  * never appeared.
  */
 export function ClipImage({
-  src,
+  name,
   alt,
   className = "",
   ratio = "aspect-4/3",
+  sizes = "(min-width: 1024px) 40vw, 92vw",
   delay = 0,
 }: {
-  src: string;
+  name: ImageName;
   alt: string;
   className?: string;
   ratio?: string;
+  sizes?: string;
   delay?: number;
 }) {
   const reduce = useReducedMotionAfterMount();
+  const picture = <Picture name={name} alt={alt} sizes={sizes} className={`w-full object-cover ${ratio}`} />;
 
   if (reduce) {
     return (
-      <div className={`relative overflow-hidden bg-surface-2 ${className}`}>
-        <img src={src} alt={alt} loading="lazy" className={`w-full object-cover ${ratio}`} />
-      </div>
+      <div className={`relative overflow-hidden bg-surface-2 ${className}`}>{picture}</div>
     );
   }
 
@@ -182,14 +185,10 @@ export function ClipImage({
       viewport={{ once: true, amount: 0.2 }}
     >
       <motion.div variants={WIPE} transition={{ duration: 1.35, delay, ease: EASE }}>
-        <motion.img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className={`w-full object-cover ${ratio}`}
-          variants={SETTLE}
-          transition={{ duration: 1.9, delay, ease: EASE }}
-        />
+        {/* the settle scales the wrapper, so the <picture> stays a plain element */}
+        <motion.div variants={SETTLE} transition={{ duration: 1.9, delay, ease: EASE }}>
+          {picture}
+        </motion.div>
       </motion.div>
     </motion.div>
   );

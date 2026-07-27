@@ -4,9 +4,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { A11Y, NAV, RESTAURANT, waLink } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
-import { asset } from "@/lib/asset";
 import { useFocusTrap } from "@/lib/focus";
 import { lenisStart, lenisStop } from "@/lib/lenis";
+import Picture from "./ui/Picture";
 import OpenNow from "./ui/OpenNow";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -42,9 +42,12 @@ export default function Header() {
       >
         <div className="shell flex items-center justify-between gap-8">
           <a href="#top" className="shrink-0" aria-label={RESTAURANT.nameAr}>
-            <img
-              src={asset("/images/logo.png")}
+            <Picture
+              name="logo"
               alt="مدن البحر"
+              sizes="120px"
+              priority
+              placeholder={false}
               className={`w-auto transition-all duration-700 ${solid ? "h-12" : "h-16"}`}
             />
           </a>
@@ -72,7 +75,9 @@ export default function Header() {
             <button
               onClick={toggle}
               className="micro rounded-full border border-line px-4 py-2 text-brass-300 transition-colors duration-500 hover:border-line-strong hover:text-brass-100"
-              aria-label={t("تغيير اللغة", "Change language")}
+              /* WCAG 2.5.3: the accessible name has to contain the visible one,
+                 so the label starts with the glyph on the button */
+              aria-label={t("EN — التبديل إلى الإنجليزية", "ع — switch to Arabic")}
             >
               {lang === "ar" ? "EN" : "ع"}
             </button>

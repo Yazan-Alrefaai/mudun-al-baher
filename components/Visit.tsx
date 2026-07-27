@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { EVENTS, RESTAURANT, waLink } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
-import { asset } from "@/lib/asset";
+import Picture from "./ui/Picture";
 import { Magnetic, Reveal, SectionHead, SplitWords } from "./ui/Reveal";
 import OpenNow from "./ui/OpenNow";
 
@@ -43,12 +43,11 @@ export default function Visit() {
        falls into the root's negative layer and paints behind body's background. */
     <section id="visit" ref={ref} className="section-pad relative isolate overflow-hidden">
       <motion.div className="absolute inset-0 -z-10" style={{ y: bgY }}>
-        <img
-          src={asset("/images/tables-window.jpg")}
+        <Picture
+          name="tables-window"
           alt=""
-          aria-hidden
+          sizes="100vw"
           className="h-[128%] w-full object-cover opacity-40"
-          loading="lazy"
         />
         <div className="absolute inset-0 bg-linear-to-b from-ink via-ink/88 to-ink" />
         <div className="absolute inset-0 bg-sea-900/30 mix-blend-color" />

@@ -2,7 +2,7 @@
 
 import { NAV, RESTAURANT, waLink } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
-import { asset } from "@/lib/asset";
+import Picture from "./ui/Picture";
 
 const SOCIALS = [
   {
@@ -28,7 +28,13 @@ export default function Footer() {
       <div className="shell">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <img src={asset("/images/logo.png")} alt="مدن البحر" className="h-20 w-auto opacity-90" />
+            <Picture
+              name="logo"
+              alt="مدن البحر"
+              sizes="150px"
+              placeholder={false}
+              className="h-20 w-auto opacity-90"
+            />
             <p className="mt-7 max-w-[30ch] text-[0.95rem] text-muted">
               {t(
                 "مطعم أسماك ومأكولات بحرية في قلب دمشق — صيد طازج يومياً.",

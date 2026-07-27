@@ -6,6 +6,7 @@ import { A11Y, GALLERY } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 import { useFocusTrap } from "@/lib/focus";
 import { lenisStart, lenisStop } from "@/lib/lenis";
+import Picture from "./ui/Picture";
 import { Reveal, SectionHead, SplitWords } from "./ui/Reveal";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -73,7 +74,7 @@ export default function Gallery() {
         <ul className="mt-16 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-12">
           {GALLERY.map((shot, i) => (
             <motion.li
-              key={shot.src}
+              key={shot.name}
               className={`group relative overflow-hidden bg-surface-2 ${SPAN[i] ?? "md:col-span-4 aspect-4/3"}`}
               initial={{ opacity: 0, clipPath: "inset(12% 0 12% 0)" }}
               whileInView={{ opacity: 1, clipPath: "inset(0% 0 0% 0)" }}
@@ -88,10 +89,10 @@ export default function Gallery() {
                 className="block h-full w-full cursor-pointer"
                 data-cursor
               >
-                <img
-                  src={shot.src}
+                <Picture
+                  name={shot.name}
                   alt={shot.alt[lang]}
-                  loading="lazy"
+                  sizes="(min-width: 768px) 42vw, 92vw"
                   className="h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                 />
                 <span className="pointer-events-none absolute inset-0 bg-linear-to-t from-ink/80 via-ink/10 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
@@ -136,15 +137,23 @@ export default function Gallery() {
               {t("إغلاق", "Close")}
             </button>
 
-            <motion.img
-              key={GALLERY[open].src}
-              src={GALLERY[open].src}
-              alt={GALLERY[open].alt[lang]}
-              className="max-h-[84vh] max-w-[92vw] object-contain"
+            <motion.div
+              key={GALLERY[open].name}
+              /* a real box, not display:contents — the scale needs something to
+                 transform */
+              className="flex items-center justify-center"
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.7, ease: EASE }}
-            />
+            >
+              <Picture
+                name={GALLERY[open].name}
+                alt={GALLERY[open].alt[lang]}
+                sizes="92vw"
+                priority
+                className="max-h-[84vh] max-w-[92vw] object-contain"
+              />
+            </motion.div>
 
             <div className="absolute inset-x-0 bottom-8 flex items-center justify-center gap-8">
               <button

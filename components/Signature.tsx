@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { useLang } from "@/lib/i18n";
-import { asset } from "@/lib/asset";
+import Picture from "./ui/Picture";
 import { Reveal, SplitWords } from "./ui/Reveal";
 
 export default function Signature() {
@@ -17,13 +17,14 @@ export default function Signature() {
   return (
     <section ref={ref} className="relative h-[94svh] overflow-hidden">
       <motion.div className="absolute inset-0" style={{ y }}>
-        <motion.img
-          src={asset("/images/dish-calamari.jpg")}
-          alt={t("كاليماري مدن البحر", "Mudun Al Baher calamari")}
-          style={{ scale }}
-          className="h-full w-full object-cover"
-          loading="lazy"
-        />
+        <motion.div style={{ scale }} className="h-full w-full">
+          <Picture
+            name="dish-calamari"
+            alt={t("كاليماري مدن البحر", "Mudun Al Baher calamari")}
+            sizes="100vw"
+            className="h-full w-full object-cover"
+          />
+        </motion.div>
       </motion.div>
       <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/50 to-ink/80" />
       {/* the copy sits on the inline-start side, which in RTL is the bright half

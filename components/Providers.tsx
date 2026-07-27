@@ -1,11 +1,22 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { LangProvider } from "@/lib/i18n";
-import Cursor from "./Cursor";
 import Preloader from "./Preloader";
 import SmoothScroll from "./SmoothScroll";
 import SkipLink from "./ui/SkipLink";
-import { ScrollProgress } from "./ui/Reveal";
+import Chrome from "./ui/Chrome";
+
+/**
+ * The custom cursor and the scroll bar are decoration that nobody misses for
+ * the first second. Splitting them out keeps their motion code off the startup
+ * chunk, so hydration finishes sooner and the preloader wordmark — which is the
+ * LCP element — paints without competing for the main thread.
+ */
+const Cursor = dynamic(() => import("./Cursor"), { ssr: false });
+const ScrollProgress = dynamic(() => import("./ui/Reveal").then((m) => m.ScrollProgress), {
+  ssr: false,
+});
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -13,8 +24,10 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <SmoothScroll>
         <SkipLink />
         <Preloader />
-        <ScrollProgress />
-        <Cursor />
+        <Chrome>
+          <ScrollProgress />
+          <Cursor />
+        </Chrome>
         <div className="grain" />
         <div className="vignette" />
         {children}

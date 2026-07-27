@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
-    "serve:out": "node scripts/static-server.mjs"
+    "serve:out": "node scripts/static-server.mjs",
+    "images": "node scripts/optimise-images.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.6.1",
@@ -27,6 +28,7 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.0",
     "@types/three": "^0.185.1",
+    "sharp": "^0.35.3",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
   }

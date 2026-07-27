@@ -1,4 +1,4 @@
-import { asset } from "./asset";
+import type { ImageName } from "./images";
 
 /* ============================================================
    كل نصوص الموقع والقائمة في هذا الملف
@@ -282,13 +282,14 @@ export const MARQUEE: Bi[] = [
   { ar: "دنيس", en: "Sea Bream" },
 ];
 
-export const GALLERY: { src: string; alt: Bi }[] = [
-  { src: asset("/images/interior-hall.jpg"), alt: { ar: "القاعة الرئيسية", en: "The main hall" } },
-  { src: asset("/images/fresh-catch.jpg"), alt: { ar: "عرض الصيد الطازج", en: "The fresh catch display" } },
-  { src: asset("/images/dish-calamari.jpg"), alt: { ar: "كاليماري", en: "Calamari" } },
-  { src: asset("/images/tables-window.jpg"), alt: { ar: "طاولات على النافذة", en: "Tables by the window" } },
-  { src: asset("/images/terrace.jpg"), alt: { ar: "إطلالة المطعم", en: "The view" } },
-  { src: asset("/images/entrance.jpg"), alt: { ar: "مدخل المطعم", en: "The entrance" } },
+/** `name` keys into lib/image-manifest.json — see lib/images.ts. */
+export const GALLERY: { name: ImageName; alt: Bi }[] = [
+  { name: "interior-hall", alt: { ar: "القاعة الرئيسية", en: "The main hall" } },
+  { name: "fresh-catch", alt: { ar: "عرض الصيد الطازج", en: "The fresh catch display" } },
+  { name: "dish-calamari", alt: { ar: "كاليماري", en: "Calamari" } },
+  { name: "tables-window", alt: { ar: "طاولات على النافذة", en: "Tables by the window" } },
+  { name: "terrace", alt: { ar: "إطلالة المطعم", en: "The view" } },
+  { name: "entrance", alt: { ar: "مدخل المطعم", en: "The entrance" } },
 ];
 
 /* ------------------------------------------------------------

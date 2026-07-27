@@ -50,28 +50,29 @@
 
 @layer base {
   /* Language-aware typography -------------------------------- */
+  /* --font-* come from next/font in app/layout.tsx */
   html[dir="rtl"] {
-    --f-display: "Aref Ruqaa", "Amiri", serif;
-    --f-body: "IBM Plex Sans Arabic", system-ui, sans-serif;
-    --f-micro: "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --f-display: var(--font-display-ar), "Amiri", serif;
+    --f-body: var(--font-body-ar), system-ui, sans-serif;
+    --f-micro: var(--font-body-ar), system-ui, sans-serif;
     --display-tracking: 0em;
     --display-leading: 1.36;
     /* Aref Ruqaa is a Ruqaa-style calligraphic face: gorgeous at headline size,
        but its stacked letterforms collide below ~2rem. Small headings fall back
        to the text face in Arabic; in Latin the serif holds up fine. */
-    --f-display-sm: "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --f-display-sm: var(--font-body-ar), system-ui, sans-serif;
     --display-sm-leading: 1.5;
     --micro-tracking: 0.1em;
     --micro-size: 0.79rem;
     --micro-transform: none;
   }
   html[dir="ltr"] {
-    --f-display: "Instrument Serif", "Cormorant Garamond", serif;
-    --f-body: "Inter", system-ui, sans-serif;
-    --f-micro: "Inter", system-ui, sans-serif;
+    --f-display: var(--font-display-latin), "Cormorant Garamond", serif;
+    --f-body: var(--font-body-latin), system-ui, sans-serif;
+    --f-micro: var(--font-body-latin), system-ui, sans-serif;
     --display-tracking: -0.022em;
     --display-leading: 1.02;
-    --f-display-sm: "Instrument Serif", "Cormorant Garamond", serif;
+    --f-display-sm: var(--font-display-latin), "Cormorant Garamond", serif;
     --display-sm-leading: 1.16;
     --micro-tracking: 0.26em;
     --micro-size: 0.67rem;
@@ -270,6 +271,9 @@
   html[dir="rtl"] .marquee-track { animation-direction: reverse; }
   .marquee-track:hover { animation-play-state: paused; }
 
+  /* Preloader wordmark — see the note in components/Preloader.tsx */
+  .mark-in { animation: markIn 0.7s var(--ease-expo) both; }
+
   /* Menu leader dots (fine-dining detail) -------------------- */
   .leader {
     flex: 1 1 auto;
@@ -309,7 +313,12 @@
   to { transform: translateX(-50%); }
 }
 
+@keyframes markIn {
+  from { opacity: 0; transform: translateY(14px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
 /* Unlayered on purpose: this must outrank everything, layers included. */
 @media (prefers-reduced-motion: reduce) {
-  .grain, .gold-text, .marquee-track, .caustics { animation: none !important; }
+  .grain, .gold-text, .marquee-track, .caustics, .mark-in { animation: none !important; }
 }
