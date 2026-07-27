@@ -12,6 +12,7 @@ import {
   goldMaterial,
   makeDustTexture,
   makeEnvironment,
+  makeShaftTexture,
 } from "./fish";
 
 const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
@@ -84,12 +85,21 @@ function Fish({
   const intro = useRef(0);
   const viewport = useThree((s) => s.viewport);
 
-  const uniforms = useMemo(() => ({ uTime: { value: 0 }, uAmp: { value: 0.3 } }), []);
+  const uniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uAmp: { value: 0.3 },
+      // the caustic pass is three iterations of noise per fragment, so the
+      // low tier does without it entirely
+      uCaustic: { value: quality === "high" ? 0.55 : 0 },
+    }),
+    [quality],
+  );
   const material = useMemo(() => {
     const m = goldMaterial("hero");
-    applySwim(m, uniforms);
+    applySwim(m, quality === "high" ? uniforms : { uTime: uniforms.uTime, uAmp: uniforms.uAmp });
     return m;
-  }, [uniforms]);
+  }, [uniforms, quality]);
 
   const eyeGeo = useMemo(() => new THREE.SphereGeometry(EYE.radius, 24, 18), []);
   const eyeMat = useMemo(
@@ -105,13 +115,32 @@ function Fish({
     [],
   );
 
+  // The orbital rim. A dark sphere set straight into a metal head reads as a
+  // sticker; the ring gives the eye an edge to catch light on.
+  const socketGeo = useMemo(
+    () => new THREE.TorusGeometry(EYE.socket, EYE.radius * 0.3, 10, 28),
+    [],
+  );
+  const socketMat = useMemo(
+    () =>
+      new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color("#8a6a34"),
+        metalness: 1,
+        roughness: 0.34,
+        envMapIntensity: 1.5,
+      }),
+    [],
+  );
+
   useEffect(
     () => () => {
       material.dispose();
       eyeGeo.dispose();
       eyeMat.dispose();
+      socketGeo.dispose();
+      socketMat.dispose();
     },
-    [material, eyeGeo, eyeMat],
+    [material, eyeGeo, eyeMat, socketGeo, socketMat],
   );
 
   // Smaller than it was, and parked clear of the headline. At full size it
@@ -119,12 +148,17 @@ function Fish({
   // With fins and tail the silhouette runs ~3 world units, not FISH_LENGTH, so
   // the phone floor has to be well under 0.4 or the tips clip against the edges.
   const scale = THREE.MathUtils.clamp(
-    viewport.width / (compact ? 5.6 : 7.4),
-    compact ? 0.29 : 0.4,
-    0.8,
+    viewport.width / (compact ? 6.4 : 9.2),
+    compact ? 0.26 : 0.34,
+    0.62,
   );
-  const anchorX = compact ? 0 : side * viewport.width * 0.21;
-  const anchorY = compact ? viewport.height * 0.28 : 0.12;
+  const anchorX = compact ? 0 : side * viewport.width * 0.16;
+  const anchorY = compact ? viewport.height * 0.28 : 0.1;
+
+  // The silhouette is not centred on the group origin: the tail sweeps to
+  // x = -1.86 while the nose stops at +1.2, so the visual centre sits 0.33
+  // behind it. Without this the fish always hangs off the outer edge.
+  const centerOffset = 0.33 * scale;
 
   useFrame((state, delta) => {
     const d = Math.min(delta, 0.05);
@@ -151,7 +185,7 @@ function Fish({
     g.rotation.z = Math.sin(t * 0.31) * 0.05 - py * 0.09 + (1 - e) * 0.16;
     g.rotation.x = 0.05 + py * 0.06;
     // always enters from the left, because the fish is modelled swimming right
-    g.position.x = anchorX + Math.sin(t * 0.15) * 0.1 + px * 0.1 - (1 - e) * 5.6;
+    g.position.x = anchorX + centerOffset + Math.sin(t * 0.15) * 0.1 + px * 0.1 - (1 - e) * 5.6;
     g.position.y = anchorY + Math.sin(t * 0.46) * 0.07 + p * 0.62 - (1 - e) * 0.5;
     g.position.z = -p * 1.5;
 
@@ -162,8 +196,15 @@ function Fish({
   return (
     <group ref={group} scale={scale}>
       <mesh geometry={geometry} material={material} />
+      {/* Near eye only. The hero fish never turns past profile, so the far one
+          was never legitimately in shot — it was the far cap breaking through a
+          head barely thicker than the gap between the two sockets. */}
       <mesh geometry={eyeGeo} material={eyeMat} position={[EYE.x, EYE.y, EYE.z]} />
-      <mesh geometry={eyeGeo} material={eyeMat} position={[EYE.x, EYE.y, -EYE.z]} />
+      <mesh
+        geometry={socketGeo}
+        material={socketMat}
+        position={[EYE.x, EYE.y, EYE.surface - EYE.radius * 0.15]}
+      />
       {quality === "high" && (
         <pointLight
           position={[1.4, 0.5, 1.2]}
@@ -204,6 +245,74 @@ function GhostFish({ geometry, ready }: { geometry: THREE.BufferGeometry; ready:
   return (
     <group ref={group} scale={0.44} position={[3, -1.15, -4.8]}>
       <mesh geometry={geometry} material={material} />
+    </group>
+  );
+}
+
+/* ---------- shafts of lantern light through the water ---------- */
+function Shafts() {
+  const group = useRef<THREE.Group>(null);
+  const map = useMemo(() => makeShaftTexture(), []);
+
+  const material = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        map: map ?? undefined,
+        transparent: true,
+        opacity: 0.16,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        toneMapped: false,
+      }),
+    [map],
+  );
+  const geometry = useMemo(() => new THREE.PlaneGeometry(1, 1), []);
+
+  useEffect(
+    () => () => {
+      geometry.dispose();
+      material.dispose();
+      map?.dispose();
+    },
+    [geometry, material, map],
+  );
+
+  // width, height, x, z, tilt, drift speed
+  const shafts: [number, number, number, number, number, number][] = useMemo(
+    () => [
+      [1.5, 7.0, -1.9, -3.4, 0.22, 0.05],
+      [0.9, 6.2, -0.4, -2.8, 0.15, 0.08],
+      [2.1, 7.4, 1.6, -4.0, 0.3, 0.036],
+      [0.7, 5.6, 2.7, -2.4, 0.19, 0.065],
+    ],
+    [],
+  );
+
+  useFrame((state) => {
+    const g = group.current;
+    if (!g) return;
+    const t = state.clock.elapsedTime;
+    g.children.forEach((child, i) => {
+      const [, , , , tilt, speed] = shafts[i];
+      child.rotation.z = tilt + Math.sin(t * speed * 2.4 + i) * 0.03;
+      // each shaft breathes on its own cycle, so the set never pulses together
+      (child as THREE.Mesh).scale.x = 1 + Math.sin(t * speed * 3.1 + i * 1.7) * 0.12;
+    });
+  });
+
+  return (
+    <group ref={group} position={[0, 1.4, 0]}>
+      {shafts.map(([w, h, x, z, tilt], i) => (
+        <mesh
+          key={i}
+          geometry={geometry}
+          material={material}
+          position={[x, 0, z]}
+          rotation={[0, 0, tilt]}
+          scale={[w, h, 1]}
+        />
+      ))}
     </group>
   );
 }
@@ -327,18 +436,18 @@ export default function FishScene() {
           <Environment />
           <CameraRig enabled={!reduce} />
 
-          {/* warm key from the lanterns, cool sea rim from behind */}
-          <ambientLight intensity={0.32} color="#ffd9ac" />
-          <directionalLight position={[3.2, 4.4, 5]} intensity={2.35} color="#ffe3ba" />
-          <directionalLight position={[-4.6, -1.4, -3]} intensity={1.55} color="#7ba8b6" />
-          <pointLight
-            position={[-1.8, 1.6, -2.4]}
-            intensity={5}
-            distance={9}
-            decay={2}
-            color="#17505f"
-          />
+          {/* Three-point rig. On a metal surface these mostly serve the fins and
+              the eye — the flank is carried by the environment map — so the rim
+              is the strongest of them: it is what stops the lower silhouette
+              from dissolving into a black page. */}
+          <ambientLight intensity={0.35} color="#ffd9ac" />
+          <directionalLight position={[3.4, 4.2, 4.6]} intensity={2.1} color="#ffe3ba" />
+          <directionalLight position={[-3.8, 1.2, -4.2]} intensity={3.4} color="#9fd2e4" />
+          {/* Belly bounce, kept well under the key so the fish still reads as
+              lit from above rather than floodlit from every side. */}
+          <directionalLight position={[-0.6, -4.2, 2.6]} intensity={0.9} color="#d99a4e" />
 
+          {quality === "high" && <Shafts />}
           <Fish quality={quality} geometry={geometry} ready={ready} compact={compact} side={side} />
           {quality === "high" && <GhostFish geometry={geometry} ready={ready} />}
           {quality === "high" && <Dust />}
