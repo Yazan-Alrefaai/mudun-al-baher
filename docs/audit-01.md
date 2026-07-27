@@ -456,21 +456,33 @@ and ordinary caching headers — the same shape GitHub Pages serves.
 
 | Run | Perf | A11y | Best practices | SEO | FCP | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|---|
-| Desktop | 100 | 100 | 100 | 100 | 0.3s | 0.8s | 0.01 | 0ms |
-| Mobile, device throttling | 97 | 100 | 100 | 100 | 1.9s | 2.0s | 0.02 | 130ms |
-| Mobile, simulated throttling | 87 | 100 | 100 | 100 | 1.4s | 4.1s | 0.02 | 50ms |
+| Desktop, local | 100 | 100 | 100 | 100 | 0.3s | 0.8s | 0.01 | 0ms |
+| Mobile, device throttling, local | 97 | 100 | 100 | 100 | 1.9s | 2.0s | 0.02 | 130ms |
+| Mobile, simulated throttling, local | 87 | 100 | 100 | 100 | 1.4s | 4.1s | 0.02 | 50ms |
+| **Mobile, simulated throttling, deployed** | **85** | 100 | 100 | 100 | 1.6s | 3.8s | 0.02 | 30ms |
 
-The two mobile rows disagree because of how they are measured, and the difference is an
-artefact of testing against localhost. Lighthouse's default *simulated* throttling loads
-the page at full local speed and then models a slow network afterwards. Against a server
-on the same machine every script finishes downloading before the observed largest paint
-at 265ms, so the model treats all of that JavaScript as a dependency of the paint and
-charges its 4×-slowed execution to LCP. Measured with real throttling, where the network
-is actually slow, the same build paints its largest element at 2.0s; a direct
-`PerformanceObserver` reading under 4G and 4× CPU puts it at 1.3s.
+The deployed row is the one that counts: it is what PageSpeed Insights reports, and it
+misses the ≥90 target.
 
-**Re-run the simulated number against the deployed URL before quoting it.** That is the
-honest measurement, and it is the one PageSpeed Insights will report.
+An earlier draft of this section blamed the gap between the two mobile rows on measuring
+against localhost. That was wrong, and the deployed run disproves it — the number barely
+moved. The cause is ordinary: **LCP is charged the main thread, not the network.**
+
+The wordmark is 13 KiB of AVIF, preloaded, and finishes downloading at 1.5s. It is not
+painted until 3.8s. In between, ~190 KiB of JavaScript — React, motion, lenis, the app —
+finishes at 1.9s and then executes against a 4×-slowed CPU, and Lighthouse attributes
+that 1.85s of render delay to the largest paint. Main-thread work totals 1.9s, script
+evaluation 0.6s. Total blocking time is only 30ms, which is why the device-throttled run
+looks so much healthier: the page *feels* fine, it just cannot paint its hero until
+hydration lets go of the thread.
+
+The lever, therefore, is not another image format. It is getting `motion` and `lenis` off
+the critical path — lazy-loading the animation layer so the first paint does not queue
+behind it. That is a real refactor and it is not in this branch.
+
+CLS is 0.02, not 0. The residual is the Aref Ruqaa swap reflowing the hero headline;
+removing it entirely means `font-display: optional`, which would show first-time visitors
+a fallback face instead of the brand type. Not worth 0.02 on a pitch.
 
 What the work consisted of: fonts self-hosted through `next/font` and cut to the Arabic
 subset (seven preloaded woff2 → four, ~200 KiB → ~110 KiB); photographs served as AVIF
@@ -478,7 +490,3 @@ and WebP at four widths from a manifest, with `width`/`height` on every `<img>`;
 wordmark preloaded and its entrance animation stripped of the opacity ramp that was
 delaying the largest paint; the cursor and scroll hairline deferred to idle. three.js is
 already behind a dynamic import and does not block LCP.
-
-CLS is 0.02, not 0. The residual is the Aref Ruqaa swap reflowing the hero headline;
-removing it entirely means `font-display: optional`, which would show first-time
-visitors a fallback face instead of the brand type. Not worth 0.02 on a pitch.
