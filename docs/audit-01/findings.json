@@ -18,25 +18,25 @@
       {
         "tag": "div",
         "cls": "marquee-track",
-        "right": -555,
+        "right": -556,
         "left": -2859
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -555,
+        "right": -556,
         "left": -706
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -555,
-        "left": -699
+        "right": -556,
+        "left": -700
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -699,
+        "right": -700,
         "left": -706
       },
       {
@@ -61,7 +61,7 @@
         "tag": "span",
         "cls": "flex shrink-0 items-center",
         "right": -886,
-        "left": -1009
+        "left": -1010
       },
       {
         "tag": "span",
@@ -73,13 +73,13 @@
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
         "right": -1003,
-        "left": -1009
+        "left": -1010
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -1009,
-        "left": -1153
+        "right": -1010,
+        "left": -1154
       }
     ],
     "dir": "rtl",
@@ -109,67 +109,67 @@
         "tag": "div",
         "cls": "marquee-track",
         "right": 2448,
-        "left": -241
+        "left": -242
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -57,
-        "left": -241
+        "right": -58,
+        "left": -242
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
         "right": -64,
-        "left": -241
+        "left": -242
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -57,
+        "right": -58,
         "left": -64
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 138,
-        "left": -57
+        "right": 137,
+        "left": -58
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 131,
-        "left": -57
+        "right": 130,
+        "left": -58
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 435,
-        "left": 286
+        "right": 434,
+        "left": 285
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 429,
-        "left": 286
+        "right": 428,
+        "left": 285
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": 435,
-        "left": 429
+        "right": 434,
+        "left": 428
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 613,
-        "left": 435
+        "right": 612,
+        "left": 434
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 607,
-        "left": 435
+        "right": 606,
+        "left": 434
       }
     ],
     "dir": "ltr",
@@ -198,68 +198,68 @@
       {
         "tag": "div",
         "cls": "marquee-track",
-        "right": -700,
-        "left": -4274
+        "right": -698,
+        "left": -4272
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -700,
-        "left": -934
+        "right": -698,
+        "left": -932
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -700,
-        "left": -927
+        "right": -698,
+        "left": -926
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -927,
-        "left": -934
+        "right": -926,
+        "left": -932
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -934,
-        "left": -1215
+        "right": -932,
+        "left": -1213
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -934,
-        "left": -1209
+        "right": -932,
+        "left": -1207
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -1209,
-        "left": -1215
+        "right": -1207,
+        "left": -1213
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -1215,
-        "left": -1406
+        "right": -1213,
+        "left": -1404
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -1215,
-        "left": -1399
+        "right": -1213,
+        "left": -1398
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -1399,
-        "left": -1406
+        "right": -1398,
+        "left": -1404
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -1406,
-        "left": -1629
+        "right": -1404,
+        "left": -1627
       }
     ],
     "dir": "rtl",
@@ -284,186 +284,6 @@
         "cls": "caustics",
         "right": 963,
         "left": -166
-      },
-      {
-        "tag": "div",
-        "cls": "marquee-track",
-        "right": 3815,
-        "left": -376
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -89,
-        "left": -376
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -96,
-        "left": -376
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": -89,
-        "left": -96
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": 215,
-        "left": -89
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 209,
-        "left": -89
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": 956,
-        "left": 678
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 949,
-        "left": 678
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": 956,
-        "left": 949
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": 1164,
-        "left": 956
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 1158,
-        "left": 956
-      }
-    ],
-    "dir": "ltr",
-    "lang": "en"
-  },
-  "diagnostics.tablet-768.en": {
-    "console": [
-      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
-    ],
-    "pageErrors": [],
-    "requestFailures": [],
-    "badResponses": []
-  },
-  "layout.laptop-1440.ar": {
-    "scrollWidth": 1440,
-    "clientWidth": 1440,
-    "scrollHeight": 8038,
-    "horizontalOverflow": false,
-    "overflowing": [
-      {
-        "tag": "div",
-        "cls": "caustics",
-        "right": 1805,
-        "left": -312
-      },
-      {
-        "tag": "div",
-        "cls": "marquee-track",
-        "right": -28,
-        "left": -3602
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -28,
-        "left": -262
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -28,
-        "left": -255
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": -255,
-        "left": -262
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -262,
-        "left": -543
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -262,
-        "left": -537
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": -537,
-        "left": -543
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -543,
-        "left": -734
-      },
-      {
-        "tag": "span",
-        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -543,
-        "left": -727
-      },
-      {
-        "tag": "span",
-        "cls": "text-[0.5rem] text-brass-500",
-        "right": -727,
-        "left": -734
-      },
-      {
-        "tag": "span",
-        "cls": "flex shrink-0 items-center",
-        "right": -734,
-        "left": -957
-      }
-    ],
-    "dir": "rtl",
-    "lang": "ar"
-  },
-  "diagnostics.laptop-1440.ar": {
-    "console": [
-      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
-    ],
-    "pageErrors": [],
-    "requestFailures": [],
-    "badResponses": []
-  },
-  "layout.laptop-1440.en": {
-    "scrollWidth": 1440,
-    "clientWidth": 1440,
-    "scrollHeight": 7835,
-    "horizontalOverflow": false,
-    "overflowing": [
-      {
-        "tag": "div",
-        "cls": "caustics",
-        "right": 1805,
-        "left": -312
       },
       {
         "tag": "div",
@@ -504,32 +324,212 @@
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 1472,
-        "left": 1165
+        "right": 956,
+        "left": 678
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 950,
+        "left": 678
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": 956,
+        "left": 950
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 1165,
+        "left": 956
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 1159,
+        "left": 956
+      }
+    ],
+    "dir": "ltr",
+    "lang": "en"
+  },
+  "diagnostics.tablet-768.en": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.laptop-1440.ar": {
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 8038,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 1805,
+        "left": -312
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": -27,
+        "left": -3601
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -27,
+        "left": -260
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -27,
+        "left": -254
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -254,
+        "left": -260
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -260,
+        "left": -542
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -260,
+        "left": -536
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -536,
+        "left": -542
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -542,
+        "left": -733
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -542,
+        "left": -726
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -726,
+        "left": -733
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -733,
+        "left": -956
+      }
+    ],
+    "dir": "rtl",
+    "lang": "ar"
+  },
+  "diagnostics.laptop-1440.ar": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.laptop-1440.en": {
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 7835,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 1805,
+        "left": -311
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": 3815,
+        "left": -376
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -89,
+        "left": -376
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -96,
+        "left": -376
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -89,
+        "left": -96
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 215,
+        "left": -89
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 209,
+        "left": -89
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 1471,
+        "left": 1164
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
         "right": 1465,
-        "left": 1165
+        "left": 1164
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": 1472,
+        "right": 1471,
         "left": 1465
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 1720,
-        "left": 1472
+        "right": 1719,
+        "left": 1471
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 1714,
-        "left": 1472
+        "right": 1713,
+        "left": 1471
       }
     ],
     "dir": "ltr",
@@ -552,74 +552,74 @@
       {
         "tag": "div",
         "cls": "caustics",
-        "right": 2407,
+        "right": 2408,
         "left": -415
       },
       {
         "tag": "div",
         "cls": "marquee-track",
-        "right": 453,
-        "left": -3121
+        "right": 455,
+        "left": -3119
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 219,
-        "left": -62
+        "right": 222,
+        "left": -60
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 219,
-        "left": -56
+        "right": 222,
+        "left": -53
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -56,
-        "left": -62
+        "right": -53,
+        "left": -60
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -62,
-        "left": -253
+        "right": -60,
+        "left": -250
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -62,
-        "left": -247
+        "right": -60,
+        "left": -244
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -247,
-        "left": -253
+        "right": -244,
+        "left": -250
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -253,
-        "left": -476
+        "right": -250,
+        "left": -474
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -253,
-        "left": -470
+        "right": -250,
+        "left": -467
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -470,
-        "left": -476
+        "right": -467,
+        "left": -474
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -476,
-        "left": -685
+        "right": -474,
+        "left": -683
       }
     ],
     "dir": "rtl",
@@ -648,68 +648,68 @@
       {
         "tag": "div",
         "cls": "marquee-track",
-        "right": 3816,
-        "left": -375
+        "right": 3815,
+        "left": -376
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -88,
-        "left": -375
+        "right": -89,
+        "left": -376
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -94,
-        "left": -375
+        "right": -96,
+        "left": -376
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -88,
-        "left": -94
+        "right": -89,
+        "left": -96
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 217,
-        "left": -88
+        "right": 215,
+        "left": -89
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 210,
-        "left": -88
+        "right": 209,
+        "left": -89
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 2008,
-        "left": 1721
+        "right": 2006,
+        "left": 1719
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 2001,
-        "left": 1721
+        "right": 2000,
+        "left": 1719
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": 2008,
-        "left": 2001
+        "right": 2006,
+        "left": 2000
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 2312,
-        "left": 2008
+        "right": 2311,
+        "left": 2006
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 2306,
-        "left": 2008
+        "right": 2304,
+        "left": 2006
       }
     ],
     "dir": "ltr",

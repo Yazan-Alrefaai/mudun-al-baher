@@ -59,8 +59,12 @@ function bodyGeometry(segments: number, rings: number) {
       h *
       (0.4 + 0.16 * smoothstep(0.6, 0.95, t)) *
       (0.5 + 0.5 * smoothstep(0, 0.2, t));
-    // dorsal line sits a little higher than the belly
-    const height = h * (dirY > 0 ? 1.07 : 0.96);
+    // Dorsal line sits a little higher than the belly — blended, not switched.
+    // As a step at dirY > 0 the radius jumped from 1.07h to 0.96h across one
+    // ring of vertices, which put a crease down the whole lateral line: the
+    // two halves faced different directions and caught completely different
+    // reflections, so the fish read as gold below and black above.
+    const height = h * (0.96 + 0.11 * smoothstep(-0.45, 0.45, dirY));
     // gentle S in the spine so it never looks machined
     const spine = spineAt(t);
 
@@ -68,8 +72,26 @@ function bodyGeometry(segments: number, rings: number) {
   }
 
   pos.needsUpdate = true;
-  g.computeVertexNormals();
-  return g.index ? g.toNonIndexed() : g;
+
+  /* The remap above sends sphere (x, y, z) to fish (y, x, z) — swapping two
+     axes is a reflection, so every triangle comes out wound the wrong way and
+     computeVertexNormals() then points every normal into the body. The fish
+     was lit inside out: the key light fell on the belly, and the flank facing
+     the camera went black along a hard line. Flip the winding back first. */
+  const index = g.index;
+  if (index) {
+    for (let i = 0; i < index.count; i += 3) {
+      const b = index.getX(i + 1);
+      index.setX(i + 1, index.getX(i + 2));
+      index.setX(i + 2, b);
+    }
+    index.needsUpdate = true;
+  }
+
+  const flat = index ? g.toNonIndexed() : g;
+  flat.computeVertexNormals();
+  if (flat !== g) g.dispose();
+  return flat;
 }
 
 /* --- the silhouette of the body, so fins can grow out of it seamlessly --- */
@@ -92,10 +114,15 @@ function bodyHalfWidth(x: number) {
 /**
  * Where the eye belongs, derived from the body instead of guessed.
  *
- * The previous hardcoded `z = ±0.14` with `radius 0.055` put a third of each
- * sphere outside a head that is only ~0.14 half-thick there, so both eyeballs
- * stood proud of the surface and both were visible at once. This sinks the
- * sphere until only its cap shows.
+ * The head is only ~0.31 thick at the eye line while the two sockets sit 0.22
+ * apart, so any sphere that protrudes far enough to be seen on the near flank
+ * also breaks the far silhouette — which is why the hero read as two eyes side
+ * by side on one cheek. The scene now renders the near eye only (the hero fish
+ * never turns past profile), and the cap protrudes just 0.3 of a radius, enough
+ * to catch a highlight without ballooning out of the head.
+ *
+ * `socket` is the brass ring the eyeball sits in: a fish eye has a raised
+ * orbital rim, and without it a dark sphere on a metal head reads as a sticker.
  */
 export const EYE = (() => {
   const x = 0.86;
@@ -103,8 +130,9 @@ export const EYE = (() => {
   const t = tAt(x);
   const rel = 0.44; // fraction of the half-height above the mid-line
   const y = spineAt(t) + catmull(t) * 1.07 * rel;
-  const z = Math.sqrt(1 - rel * rel) * bodyHalfWidth(x) - radius * 0.62;
-  return { x, y, z, radius };
+  const surface = Math.sqrt(1 - rel * rel) * bodyHalfWidth(x);
+  const z = surface - radius * 0.7;
+  return { x, y, z, radius, surface, socket: radius * 1.32 };
 })();
 
 /**
@@ -191,15 +219,16 @@ export function buildFishGeometry(quality: "high" | "low" = "high") {
     [[-0.16, -0.3], [0, 0]],
   ]);
 
-  // dorsal — a long low sail that grows out of the back curve
+  // dorsal — a long low sail that grows out of the back curve. Kept off the
+  // head: running it to 0.54 crowded the skull and read as a cockscomb.
   const dorsal = ribbonShape(
-    -0.74,
-    0.54,
+    -0.78,
+    0.38,
     bodyTop,
-    (u) => 0.26 * Math.pow(Math.sin(Math.PI * Math.pow(u, 1.45)), 1.12),
+    (u) => 0.21 * Math.pow(Math.sin(Math.PI * Math.pow(u, 1.35)), 1.2),
     // deeper inset: at 0.07 the fin root ended on the silhouette and left a
     // bright seam along the back
-    0.12,
+    0.15,
   );
 
   // anal fin — small, following the belly line behind the middle
@@ -218,18 +247,19 @@ export function buildFishGeometry(quality: "high" | "low" = "high") {
     [[0.0, -0.04], [0, 0]],
   ]);
 
-  // seated on the flank rather than lying flat against it, and pitched out so
-  // the blade catches light edge-on instead of blowing out to a white crescent
-  const pectoralX = 0.58;
-  const pectoralZ = bodyHalfWidth(pectoralX) * 0.88;
+  // Standing off the flank, not lying on it. Flat against a bright body the
+  // blade had no silhouette of its own and read as an oval decal stuck to the
+  // cheek; pitched out and set further back it catches light along one edge.
+  const pectoralX = 0.44;
+  const pectoralZ = bodyHalfWidth(pectoralX) * 0.94;
 
   const parts: THREE.BufferGeometry[] = [
     bodyGeometry(seg, rings),
     finGeometry(tail, 0.022, mat4([-half + 0.04, 0.0, 0])),
     finGeometry(dorsal, 0.02, mat4([0, 0, 0])),
     finGeometry(anal, 0.016, mat4([0, 0, 0])),
-    finGeometry(pectoral, 0.012, mat4([pectoralX, -0.09, pectoralZ], [0.72, 0.26, -0.42], 0.76)),
-    finGeometry(pectoral, 0.012, mat4([pectoralX, -0.09, -pectoralZ], [-0.72, -0.26, -0.42], 0.76)),
+    finGeometry(pectoral, 0.01, mat4([pectoralX, -0.13, pectoralZ], [1.02, 0.44, -0.72], 0.6)),
+    finGeometry(pectoral, 0.01, mat4([pectoralX, -0.13, -pectoralZ], [-1.02, -0.44, -0.72], 0.6)),
   ];
 
   const merged = mergeGeometries(parts, false);
@@ -248,22 +278,27 @@ export function buildFishGeometry(quality: "high" | "low" = "high") {
 export function goldMaterial(variant: "hero" | "far" = "hero") {
   const hero = variant === "hero";
   return new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(hero ? "#bb9147" : "#5a482b"),
+    color: new THREE.Color(hero ? "#c69a4c" : "#5a482b"),
     metalness: 1,
-    roughness: hero ? 0.23 : 0.44,
-    anisotropy: hero ? 0.42 : 0.18,
-    anisotropyRotation: Math.PI / 2,
-    clearcoat: hero ? 0.6 : 0.18,
-    clearcoatRoughness: 0.26,
-    iridescence: hero ? 0.3 : 0.12,
-    iridescenceIOR: 1.5,
-    iridescenceThicknessRange: [140, 560],
-    sheen: hero ? 0.55 : 0.2,
-    sheenColor: new THREE.Color("#7ba8b6"),
-    sheenRoughness: 0.55,
-    envMapIntensity: hero ? 1.75 : 0.6,
+    // A mirror finish (0.16) sampled this high-contrast room in hard blotches —
+    // a blown highlight beside a black patch. Rougher averages the reflection
+    // into streaks, which is what actually reads as brushed metal.
+    roughness: hero ? 0.32 : 0.5,
+    // Along the body, not across it — brushed metal on a fish runs head to tail.
+    anisotropy: hero ? 0.55 : 0.18,
+    anisotropyRotation: 0,
+    // Wet, not lacquered: a thin clear layer over the brass, low roughness so it
+    // adds a second sharper highlight rather than fogging the first.
+    clearcoat: hero ? 0.85 : 0.18,
+    clearcoatRoughness: hero ? 0.08 : 0.26,
+    // Pulled back hard. At 0.3 the flank went petrol-blue in the mid-tones and
+    // the fish stopped reading as brass at all.
+    iridescence: hero ? 0.14 : 0.06,
+    iridescenceIOR: 1.38,
+    iridescenceThicknessRange: [180, 420],
+    envMapIntensity: hero ? 1.45 : 0.6,
     transparent: !hero,
-    opacity: hero ? 1 : 0.26,
+    opacity: hero ? 1 : 0.2,
     depthWrite: hero,
   });
 }
@@ -274,15 +309,26 @@ export function goldMaterial(variant: "hero" | "far" = "hero") {
  */
 export function applySwim(
   material: THREE.Material,
-  uniforms: { uTime: { value: number }; uAmp: { value: number } },
+  uniforms: {
+    uTime: { value: number };
+    uAmp: { value: number };
+    /** Strength of the water-light bands. 0 disables the whole fragment pass. */
+    uCaustic?: { value: number };
+  },
 ) {
   const halfLen = (FISH_LENGTH / 2).toFixed(3);
+  const caustic = uniforms.uCaustic;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = uniforms.uTime;
     shader.uniforms.uAmp = uniforms.uAmp;
+    if (caustic) shader.uniforms.uCaustic = caustic;
     shader.vertexShader =
       `uniform float uTime;
        uniform float uAmp;
+       varying vec3 vMabWorld;
+       varying vec3 vMabNormal;
+       varying vec3 vMabPos;
+       varying vec3 vMabTangent;
        float mabWave(float x, out float slope){
          float tt  = clamp((x + ${halfLen}) / ${FISH_LENGTH.toFixed(3)}, 0.0, 1.0);
          float amp = pow(1.0 - tt, 1.75) * uAmp;
@@ -309,17 +355,145 @@ export function applySwim(
       `#include <begin_vertex>
        float mabSlopeP;
        transformed.z += mabWave(position.x, mabSlopeP);
-       transformed.y += sin(uTime * 1.05 + position.x * 0.7) * 0.014;`,
+       transformed.y += sin(uTime * 1.05 + position.x * 0.7) * 0.014;
+       vMabWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;
+       vMabNormal = objectNormal;
+       vMabPos = position;
+       // Head-to-tail axis in view space. The scale rows run along it, and the
+       // fragment stage orthogonalises it against the shaded normal to get a
+       // tangent frame without a uv-derived one.
+       vMabTangent = normalize(normalMatrix * vec3(1.0, 0.0, 0.0));`,
+    );
+
+    /* Scale relief. The body is a smooth remapped sphere, and a perfectly
+       smooth metal surface reads as plastic at any size — the eye expects the
+       highlight to break up. This is an analytic cell pattern in body-space
+       cylindrical coordinates, perturbing the normal only: no map, no uv, no
+       extra texture fetch, and it costs a handful of instructions. */
+    shader.fragmentShader =
+      `varying vec3 vMabPos;
+       varying vec3 vMabTangent;
+      ` + shader.fragmentShader;
+
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <normal_fragment_begin>",
+      `#include <normal_fragment_begin>
+       {
+         // rows around the girth, columns along the length
+         float mabAng = atan(vMabPos.z, vMabPos.y);
+         vec2 mabCell = vec2(vMabPos.x * 15.0, mabAng * 3.2);
+         // stagger alternate rows so the scales interlock instead of gridding
+         mabCell.x += mod(floor(mabCell.y), 2.0) * 0.5;
+         vec2 mabF = fract(mabCell) - 0.5;
+         float mabLen = length(mabF * vec2(1.0, 1.45));
+         /* A smooth dome per scale. The first version used the normalised
+            offset from the cell centre, which is discontinuous at that centre
+            and full strength right up to the rim: on a metal surface, where the
+            normal is the whole appearance, that scattered the reflection so
+            badly the fish went black. sin() is zero at both the centre and the
+            edge, so neighbouring scales meet flush. */
+         float mabDome = sin(clamp(mabLen * 3.4, 0.0, 3.14159));
+         vec2 mabGrad = mabF * mabDome * 0.024;
+         // taper out at the nose and the tail joint, where scales get tiny
+         mabGrad *= smoothstep(1.18, 0.92, abs(vMabPos.x));
+         vec3 mabAxis = vMabTangent - normal * dot(normal, vMabTangent);
+         float mabAxisLen = length(mabAxis);
+         // near the nose and the tail tip the axis is parallel to the normal and
+         // the frame is degenerate; leave those fragments alone
+         if (mabAxisLen > 0.05) {
+           vec3 mabT = mabAxis / mabAxisLen;
+           vec3 mabB = cross(normal, mabT);
+           normal = normalize(normal + mabT * mabGrad.x + mabB * mabGrad.y);
+         }
+       }`,
+    );
+
+    if (!caustic) return;
+
+    /* Water light. Bands of focused light the way they fall through a moving
+       surface — the detail that makes a metal object read as underwater rather
+       than as a studio render. Three iterations is the cheapest count that
+       still breaks up into cells instead of stripes, and it is masked to
+       upward-facing surfaces so it never lights the belly. */
+    shader.fragmentShader =
+      `uniform float uTime;
+       uniform float uCaustic;
+       varying vec3 vMabWorld;
+       varying vec3 vMabNormal;
+       float mabCaustic(vec2 p, float t){
+         vec2 i = p;
+         float c = 1.0;
+         const float inten = 0.0055;
+         for (int n = 0; n < 3; n++) {
+           float tt = t * (1.0 - (3.2 / float(n + 1)));
+           i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));
+           c += 1.0 / length(vec2(p.x / (sin(i.x + tt) / inten), p.y / (cos(i.y + tt) / inten)));
+         }
+         c /= 3.0;
+         c = 1.17 - pow(c, 1.4);
+         return pow(abs(c), 8.0);
+       }
+      ` + shader.fragmentShader;
+
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <emissivemap_fragment>",
+      `#include <emissivemap_fragment>
+       float mabUp = max(0.0, normalize(vMabNormal).y);
+       float mabBands = mabCaustic(vMabWorld.xz * 1.9 + vec2(0.0, vMabWorld.y * 0.6), uTime * 0.42);
+       totalEmissiveRadiance += vec3(0.62, 0.78, 0.86) * mabBands * mabUp * uCaustic;`,
     );
   };
-  material.customProgramCacheKey = () => "mab-swim-v1";
+  material.customProgramCacheKey = () => (caustic ? "mab-swim-scales-caustic-v2" : "mab-swim-scales-v2");
   material.needsUpdate = true;
 }
 
 /* ------------------------------------------------------------
    Procedural environment — no HDRI download.
-   A warm lantern-lit room for the metal to reflect.
    ------------------------------------------------------------ */
+
+/** A soft-edged vertical strip light, the equirect equivalent of a softbox. */
+function strip(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  colour: string,
+  alpha: number,
+) {
+  const g = ctx.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
+  g.addColorStop(0, `rgba(${colour}, 0)`);
+  g.addColorStop(0.5, `rgba(${colour}, ${alpha})`);
+  g.addColorStop(1, `rgba(${colour}, 0)`);
+  const fade = ctx.createLinearGradient(0, y - h / 2, 0, y + h / 2);
+  fade.addColorStop(0, "rgba(0,0,0,0)");
+  fade.addColorStop(0.5, "rgba(0,0,0,1)");
+  fade.addColorStop(1, "rgba(0,0,0,0)");
+
+  // paint the strip into an offscreen pass so both gradients multiply
+  const off = document.createElement("canvas");
+  off.width = ctx.canvas.width;
+  off.height = ctx.canvas.height;
+  const o = off.getContext("2d");
+  if (!o) return;
+  o.fillStyle = g;
+  o.fillRect(x - w / 2, y - h / 2, w, h);
+  o.globalCompositeOperation = "destination-in";
+  o.fillStyle = fade;
+  o.fillRect(x - w / 2, y - h / 2, w, h);
+  ctx.drawImage(off, 0, 0);
+}
+
+/**
+ * A lantern-lit room for the metal to reflect.
+ *
+ * At `metalness: 1` there is no diffuse term, so almost everything the fish
+ * looks like comes from this image rather than from the lights in the scene.
+ * That is why it is built like a photographic set: two soft strip lights either
+ * side of the camera to draw long specular streaks down the flank, a warm
+ * lantern band low and behind for the brass, and one cold window high on the
+ * opposite side so the top edge separates from the black page.
+ */
 export function makeEnvironment() {
   const c = document.createElement("canvas");
   c.width = 1024;
@@ -328,45 +502,119 @@ export function makeEnvironment() {
   if (!ctx) return null;
 
   const grad = ctx.createLinearGradient(0, 0, 0, 512);
-  grad.addColorStop(0.0, "#05080a");
-  grad.addColorStop(0.3, "#123039");
-  grad.addColorStop(0.42, "#8a5f24");
-  grad.addColorStop(0.48, "#fdf0cf");
-  grad.addColorStop(0.55, "#8a5c22");
-  grad.addColorStop(0.78, "#0d1a1f");
-  grad.addColorStop(1.0, "#05070a");
+  // The ceiling carries the back of the fish, and it has to be warm. Brass
+  // multiplies whatever it reflects by its own colour, so a teal ceiling —
+  // which looked right in the environment image — came back off the dorsal
+  // surface as black. The cold accent survives only as a narrow rim strip.
+  grad.addColorStop(0.0, "#2e2418");
+  grad.addColorStop(0.26, "#4a3a24");
+  grad.addColorStop(0.44, "#3a2a17");
+  grad.addColorStop(0.52, "#6b4a1e");
+  grad.addColorStop(0.62, "#2a1d10");
+  // The floor is not black. A metal surface has no diffuse term to fall back
+  // on, so a dark lower hemisphere turned the whole belly into a silhouette
+  // with a hard line across the flank — this is the bounce that fills it.
+  grad.addColorStop(0.82, "#3b2d1c");
+  grad.addColorStop(1.0, "#4e3a23");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1024, 512);
 
-  // lantern pools of light
-  const lanterns: [number, number, number, number][] = [
-    [140, 250, 150, 0.62],
-    [420, 190, 110, 0.45],
-    [690, 280, 130, 0.5],
-    [910, 210, 90, 0.38],
-  ];
   ctx.globalCompositeOperation = "lighter";
+
+  // broad warm bounce off the floor, directly under the subject
+  const floor = ctx.createRadialGradient(300, 470, 0, 300, 470, 520);
+  floor.addColorStop(0, "rgba(224, 170, 104, 0.62)");
+  floor.addColorStop(1, "rgba(224, 170, 104, 0)");
+  ctx.fillStyle = floor;
+  ctx.fillRect(0, 290, 1024, 222);
+
+  // key and kicker: the two streaks that give the flank its shape
+  strip(ctx, 250, 210, 180, 320, "255, 226, 178", 0.6);
+  strip(ctx, 760, 250, 120, 260, "255, 205, 140", 0.42);
+  // cold window opposite, for the rim along the back
+  strip(ctx, 520, 120, 240, 240, "150, 196, 255", 0.3);
+
+  // lantern pools sitting low, where a room's lanterns actually hang
+  const lanterns: [number, number, number, number][] = [
+    [120, 300, 130, 0.5],
+    [430, 330, 100, 0.34],
+    [700, 300, 120, 0.4],
+    [930, 320, 90, 0.3],
+  ];
   for (const [x, y, r, a] of lanterns) {
     const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
-    rg.addColorStop(0, `rgba(255, 214, 148, ${a})`);
-    rg.addColorStop(1, "rgba(255, 214, 148, 0)");
+    rg.addColorStop(0, `rgba(255, 206, 138, ${a})`);
+    rg.addColorStop(1, "rgba(255, 206, 138, 0)");
     ctx.fillStyle = rg;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
   }
-  // a cool window on one side for contrast in the highlights
-  const win = ctx.createRadialGradient(512, 90, 0, 512, 90, 220);
-  win.addColorStop(0, "rgba(150, 190, 255, 0.3)");
-  win.addColorStop(1, "rgba(150, 190, 255, 0)");
-  ctx.fillStyle = win;
-  ctx.fillRect(300, 0, 430, 260);
   ctx.globalCompositeOperation = "source-over";
 
   const tex = new THREE.CanvasTexture(c);
   tex.mapping = THREE.EquirectangularReflectionMapping;
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
+  return tex;
+}
+
+/**
+ * A single shaft of light: bright along the spine, gone at both edges, fading
+ * out at the far end. Drawn additively on a quad, which is a fraction of the
+ * cost of any volumetric method and, against a near-black page, reads the same.
+ */
+export function makeShaftTexture() {
+  const c = document.createElement("canvas");
+  c.width = 128;
+  c.height = 512;
+  const ctx = c.getContext("2d");
+  if (!ctx) return null;
+
+  const across = ctx.createLinearGradient(0, 0, 128, 0);
+  across.addColorStop(0, "rgba(255, 226, 176, 0)");
+  across.addColorStop(0.5, "rgba(255, 235, 200, 1)");
+  across.addColorStop(1, "rgba(255, 226, 176, 0)");
+  ctx.fillStyle = across;
+  ctx.fillRect(0, 0, 128, 512);
+
+  const along = ctx.createLinearGradient(0, 0, 0, 512);
+  along.addColorStop(0, "rgba(0,0,0,0.95)");
+  along.addColorStop(0.45, "rgba(0,0,0,0.45)");
+  along.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.globalCompositeOperation = "destination-in";
+  ctx.fillStyle = along;
+  ctx.fillRect(0, 0, 128, 512);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/**
+ * The glow that sits behind the fish.
+ *
+ * This is bloom by another route. A real bloom pass was tried and removed: on a
+ * transparent canvas with additive light shafts the threshold pass reads raw RGB
+ * behind a low alpha, so the beams — and then the whole hero — smeared to white,
+ * and postprocessing v3 has no selective bloom to exclude them with. Against a
+ * near-black page an additive sprite is visually the same thing for none of the
+ * cost: no HDR target, no mip chain, no second full-screen pass.
+ */
+export function makeGlowTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const ctx = c.getContext("2d");
+  if (!ctx) return null;
+  const rg = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  rg.addColorStop(0, "rgba(255, 226, 170, 0.85)");
+  rg.addColorStop(0.24, "rgba(233, 186, 118, 0.4)");
+  rg.addColorStop(0.55, "rgba(196, 146, 82, 0.13)");
+  rg.addColorStop(1, "rgba(160, 118, 64, 0)");
+  ctx.fillStyle = rg;
+  ctx.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 

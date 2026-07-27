@@ -11,8 +11,11 @@ permissions:
   pages: write
   id-token: write
 
+# Per-ref, not one global "pages" group. Shared, a push to main cancelled the
+# pull request's own test run mid-flight — the checks came back grey on a branch
+# whose tests had actually passed.
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
