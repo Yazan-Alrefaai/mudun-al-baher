@@ -11,6 +11,8 @@ import { createServer } from "node:http";
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { extname, join, normalize, resolve, sep } from "node:path";
+import { createGzip } from "node:zlib";
+import { pipeline } from "node:stream";
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -65,6 +67,9 @@ async function locate(urlPath) {
   return null;
 }
 
+/** GitHub Pages gzips text; without this a Lighthouse run here is not honest. */
+const COMPRESSIBLE = new Set([".html", ".js", ".mjs", ".css", ".json", ".svg", ".txt", ".xml", ".webmanifest"]);
+
 createServer(async (req, res) => {
   const hit = await locate(req.url ?? "/");
   if (!hit) {
@@ -73,12 +78,25 @@ createServer(async (req, res) => {
     if (fallback) return createReadStream(fallback.file).pipe(res);
     return res.end("404");
   }
+
+  const ext = extname(hit.file);
+  const type = TYPES[ext] ?? "application/octet-stream";
+  const gzip =
+    COMPRESSIBLE.has(ext) && /\bgzip\b/.test(req.headers["accept-encoding"] ?? "");
+
   res.writeHead(200, {
-    "content-type": TYPES[extname(hit.file)] ?? "application/octet-stream",
-    "content-length": hit.size,
-    "cache-control": "no-store",
+    "content-type": type,
+    // `no-store` would disqualify the page from the back/forward cache and skew
+    // a Lighthouse run; Pages serves ordinary caching headers.
+    "cache-control": hit.file.includes(`${sep}_next${sep}`)
+      ? "public, max-age=31536000, immutable"
+      : "public, max-age=0, must-revalidate",
+    ...(gzip ? { "content-encoding": "gzip", vary: "accept-encoding" } : { "content-length": hit.size }),
   });
-  createReadStream(hit.file).pipe(res);
+
+  const source = createReadStream(hit.file);
+  if (gzip) pipeline(source, createGzip(), res, () => {});
+  else source.pipe(res);
 }).listen(port, () => {
   console.log(`static-server: ${root} → http://localhost:${port}${base || ""}/`);
 });

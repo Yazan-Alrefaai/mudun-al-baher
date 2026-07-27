@@ -151,7 +151,8 @@ test.describe("P0.4 — accessibility", () => {
     const live = page.locator("[aria-live='polite']");
     await expect(live).toHaveText("");
 
-    await page.getByRole("button", { name: "تغيير اللغة" }).click();
+    // WCAG 2.5.3 puts the visible glyph first, so match on the descriptive tail.
+    await page.getByRole("button", { name: /التبديل إلى الإنجليزية/ }).click();
     await expect(live).toHaveText("Page language changed to English");
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
   });
