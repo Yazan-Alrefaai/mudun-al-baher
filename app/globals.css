@@ -313,9 +313,13 @@
   to { transform: translateX(-50%); }
 }
 
+/* Deliberately no opacity ramp: this is the LCP element, and a paint at
+   opacity 0 does not count, so fading in from nothing pushed the largest
+   paint a full animation-length behind first paint. Blur plus a short rise
+   reads as the same reveal and paints on the first frame. */
 @keyframes markIn {
-  from { opacity: 0; transform: translateY(14px); filter: blur(10px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  from { transform: translateY(14px); filter: blur(12px); }
+  to { transform: none; filter: blur(0); }
 }
 
 /* Unlayered on purpose: this must outrank everything, layers included. */

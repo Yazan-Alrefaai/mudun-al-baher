@@ -109,9 +109,13 @@ export default function Preloader() {
             transition={{ duration: 1.15, ease: [0.76, 0, 0.24, 1] }}
           />
 
+          {/* Scales *down* on the way out. Scaling up made the wordmark a larger
+              paint area than its own first paint, so the browser logged a fresh
+              LCP candidate mid-curtain and mobile LCP came out at 4.1s for an
+              image that had finished loading at 69ms. */}
           <motion.div
             className="absolute inset-0 flex flex-col items-center justify-center"
-            exit={{ opacity: 0, scale: 1.04 }}
+            exit={{ opacity: 0, scale: 0.985 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             {/* The entrance is a CSS animation, not a motion one, because this

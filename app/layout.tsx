@@ -18,8 +18,12 @@ const display = Aref_Ruqaa({
   variable: "--font-display-ar",
   display: "swap",
 });
+// Arabic subset only. Pulling the Latin one too meant three more preloaded
+// woff2 (~55 KiB) competing with the wordmark on the critical path, to style
+// the handful of Latin characters an Arabic page shows — a phone number and
+// the language toggle, which system-ui renders acceptably.
 const bodyAr = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
+  subsets: ["arabic"],
   weight: ["300", "400", "500"],
   variable: "--font-body-ar",
   display: "swap",
