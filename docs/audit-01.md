@@ -23,7 +23,7 @@ is not.** Two animation helpers deadlock against their own `IntersectionObserver
 the result is that a first-time visitor sees a page with **no section headings and no
 Story photography at all**.
 
-The proof is `degraded/reduced-motion-en.png`: with `prefers-reduced-motion: reduce`
+The proof is `degraded/reduced-motion-en.webp`: with `prefers-reduced-motion: reduce`
 the motion helpers bail out early and the page renders essentially as designed —
 headings present, images present, spacing correct. Every animated path is broken;
 every static path is fine.
@@ -70,7 +70,7 @@ The hero escapes it only because `Hero` passes `play={ready}`, which takes the
 `animate` branch instead of `whileInView`.
 
 `components/ui/Reveal.tsx:62-73`
-Evidence: `laptop-1440/ar-section-story.png`, `-menu.png`, `-gallery.png`, `-visit.png`, `-signature.png`
+Evidence: `laptop-1440/ar-section-story.webp`, `-menu.webp`, `-gallery.webp`, `-visit.webp`, `-signature.webp`
 — each shows the numbered eyebrow, then a heading-sized void, then the body copy.
 
 ### B2. All three Story photographs are invisible
@@ -94,7 +94,7 @@ in the Story column is the `absolute inset-3 border` frame that sits over the si
 photo — an empty rectangle.
 
 `components/ui/Reveal.tsx:120-140` · used at `components/Story.tsx:89,98,107`
-Evidence: `laptop-1440/ar-section-story.png`, `laptop-1440/en-section-marquee.png`
+Evidence: `laptop-1440/ar-section-story.webp`, `laptop-1440/en-section-marquee.webp`
 
 ### B3. English headings lose every word space
 
@@ -108,7 +108,7 @@ x=332) but Arabic word shapes stay legible without it. In English it is fatal, a
 affects every heading once B1 is fixed.
 
 `components/ui/Reveal.tsx:71-72`
-Evidence: `laptop-1440/en-hero.png`
+Evidence: `laptop-1440/en-hero.webp`
 
 ### B4. The Visit section's background photograph never paints
 
@@ -127,7 +127,7 @@ BODY           background: rgb(7, 8, 11)           ← paints over it
 The reserve section is meant to sit on a dimmed shot of the tables by the window. It
 is pure black.
 
-Evidence: `laptop-1440/ar-section-visit.png`
+Evidence: `laptop-1440/ar-section-visit.webp`
 
 ---
 
@@ -151,7 +151,7 @@ Confirmed in the browser at 390px — the rules that matched, in cascade order:
 Result: at 390px the header carries logo + language toggle + a full-size Reserve pill +
 hamburger. It is cramped in both languages.
 
-Evidence: `mobile-390/ar-hero.png`, `mobile-390/en-section-footer.png`
+Evidence: `mobile-390/ar-hero.webp`, `mobile-390/en-section-footer.webp`
 
 ### H2. The fish owns the hero, and the copy is unreadable underneath it
 
@@ -160,7 +160,7 @@ on the brightest part of its flank. At 390 the headline is entirely over the bod
 h1 does **not** overflow (measured: left 20, right 370, viewport 390), it is simply
 occluded.
 
-Compare `degraded/no-webgl-ar.png`: with the canvas gone, the same hero reads
+Compare `degraded/no-webgl-ar.webp`: with the canvas gone, the same hero reads
 beautifully. That is the strongest evidence that the problem is scale and placement,
 not the copy.
 
@@ -168,7 +168,7 @@ The ghost fish (`FishScene.tsx:154`) is not reading as depth either — at 1440 
 legible second fish sitting under the headline, so it reads as clutter rather than as a
 blurred background element.
 
-Evidence: `laptop-1440/ar-hero.png`, `laptop-1440/en-hero.png`, `mobile-390/ar-hero.png`
+Evidence: `laptop-1440/ar-hero.webp`, `laptop-1440/en-hero.webp`, `mobile-390/ar-hero.webp`
 
 ### H3. The fish has visible rendering defects
 
@@ -184,7 +184,7 @@ Things the offline rasteriser could not show:
 4. **The head is teal and the body is gold** with an abrupt transition, which reads as a
    material error rather than iridescence.
 
-Evidence: `laptop-1440/en-hero.png` (largest, clearest view)
+Evidence: `laptop-1440/en-hero.webp` (largest, clearest view)
 
 ### H4. The active menu tab underline lands on the wrong row
 
@@ -192,7 +192,7 @@ Evidence: `laptop-1440/en-hero.png` (largest, clearest view)
 assumes the category rail is a single line. At 390 the rail wraps to three rows, and the
 underline for the active tab (01, row 1) paints under **03** on row 2.
 
-Evidence: `mobile-390/ar-section-menu.png`
+Evidence: `mobile-390/ar-section-menu.webp`
 
 ### H5. The leader dots lead to nothing
 
@@ -201,7 +201,7 @@ rule from each dish name to the container edge and stops at empty space. It read
 unfinished table rather than a menu.
 
 `components/MenuSection.tsx:109-112`
-Evidence: `states/menu-cat-01.png` … `menu-cat-06.png`
+Evidence: `states/menu-cat-01.webp` … `menu-cat-06.webp`
 
 ### H6. The photographs are visibly Instagram screenshots
 
@@ -210,7 +210,7 @@ Evidence: `states/menu-cat-01.png` … `menu-cat-06.png`
   size.
 - `fresh-catch.jpg` is soft and motion-blurred; it looks like a paused video frame.
 
-Evidence: `states/lightbox-ar.png`, `laptop-1440/ar-section-gallery.png`
+Evidence: `states/lightbox-ar.webp`, `laptop-1440/ar-section-gallery.webp`
 
 ---
 
@@ -248,12 +248,12 @@ instead of bleeding cleanly off the bottom edge.
 
 ### M3. The header logo is illegible
 
-`logo.png` is 406×279 and contains three tiers of type (fish mark, Arabic wordmark, a
+`logo.webp` is 406×279 and contains three tiers of type (fish mark, Arabic wordmark, a
 faint "Sea Cities" line and a faint latin "MUDUN ALBAHER" line). At `h-12` → `h-10` it
 renders about 70px wide and the two faint tiers disappear entirely; what is left reads
 as a smudge. It is legible in the preloader at 250px and in the footer at `h-20`.
 
-Evidence: `laptop-1440/ar-hero.png` (top-right) vs `preloader/ar-t1900.png`
+Evidence: `laptop-1440/ar-hero.webp` (top-right) vs `preloader/ar-t1900.webp`
 
 ### M4. The lightbox
 
@@ -265,7 +265,7 @@ Evidence: `laptop-1440/ar-hero.png` (top-right) vs `preloader/ar-t1900.png`
 - No `role="dialog"`, no `aria-modal`, no focus trap, no focus restore on close.
 
 `components/Gallery.tsx:98-148`
-Evidence: `states/lightbox-ar.png`
+Evidence: `states/lightbox-ar.webp`
 
 ### M5. The mobile menu
 
@@ -282,7 +282,7 @@ horizontally. In RTL the copy sits on the right, which is exactly where the lit 
 is. In LTR the copy is on the left over the dark pan and reads fine.
 
 `components/Signature.tsx:28`
-Evidence: `laptop-1440/ar-section-signature.png` vs `degraded/reduced-motion-en.png`
+Evidence: `laptop-1440/ar-section-signature.webp` vs `degraded/reduced-motion-en.webp`
 
 ### M7. Grain and vignette paint over the header and the floating CTA
 
@@ -298,7 +298,7 @@ the green WhatsApp button gets a grey wash.
 At 390 it sits on top of the opening-hours line. The footer needs bottom padding that
 clears it.
 
-Evidence: `mobile-390/en-section-footer.png`
+Evidence: `mobile-390/en-section-footer.webp`
 
 ### M9. `Gallery` is the only component that ignores `prefers-reduced-motion`
 
@@ -313,7 +313,7 @@ rule #5 and leaves the grid blank in any renderer that does not scroll.
 
 | File | Size | Note |
 |---|---|---|
-| `favicon.png` | 64×43 | **not square** — will be letterboxed in tab bars |
+| `favicon.webp` | 64×43 | **not square** — will be letterboxed in tab bars |
 | `tables-window.jpg` | 900×340 | used as a full-bleed 1440px+ background; heavily upscaled |
 | `terrace.jpg` | 541×590 | below 2× for its 249px slot |
 | all photos | ~925 KB total | JPEG only — no AVIF/WebP, no width variants, no `width`/`height` |
@@ -367,12 +367,12 @@ Worth stating, because it narrows where the risk actually is:
   viewport are `.caustics` and `.marquee-track`, both deliberate.
 - **`dir` and `lang` flip correctly** and are asserted in the capture suite.
 - **WebGL disabled degrades cleanly** — the canvas renders nothing, no exception, no
-  error box, and the hero still reads (`degraded/no-webgl-ar.png`).
+  error box, and the hero still reads (`degraded/no-webgl-ar.webp`).
 - **The preloader always finishes.** Blocking `interior-hall.jpg` still lets the curtain
-  lift (`preloader/blocked-image-after.png`).
+  lift (`preloader/blocked-image-after.webp`).
 - **`asset()` is used consistently** — every `<img>` and the OG image go through it.
 - **Marquee descenders are not clipped.** Measured ink extent sits 26px inside the
-  wrapper's padding box in LTR; the half-cut row in `en-section-marquee.png` is a
+  wrapper's padding box in LTR; the half-cut row in `en-section-marquee.webp` is a
   scroll-position artifact of the capture, not a layout bug.
 - **The `.leader` dots align correctly** to the baseline. The problem with them (H5) is
   the missing prices, not the geometry.
@@ -385,14 +385,17 @@ Worth stating, because it narrows where the risk actually is:
 
 | Folder | Contents |
 |---|---|
-| `mobile-390/`, `tablet-768/`, `laptop-1440/`, `desktop-1920/` | `{ar,en}-full.png`, `{ar,en}-hero.png`; the 390 and 1440 folders also carry per-section crops (`-section-story`, `-signature`, `-menu`, `-gallery`, `-visit`, `-footer`, `-marquee`) |
+| `mobile-390/`, `tablet-768/`, `laptop-1440/`, `desktop-1920/` | `{ar,en}-full.webp`, `{ar,en}-hero.webp`; the 390 and 1440 folders also carry per-section crops (`-section-story`, `-signature`, `-menu`, `-gallery`, `-visit`, `-footer`, `-marquee`) |
 | `preloader/` | `{ar,en}` at 300/900/1500/1700/1900/2200/2600 ms, `-after`, and `blocked-image-after` |
 | `states/` | mobile menu (ar+en), gallery grid, lightbox, each of the six menu categories, full menu |
 | `degraded/` | `reduced-motion-{ar,en}`, `no-webgl-ar`, `no-webgl-ar-full` |
+| `states/print-menu.webp`, `states/not-found.webp` | the print stylesheet and the 404 |
 | `findings.json` | layout metrics, per-state console/network diagnostics, focus targets |
 
-Full-page PNGs of the mobile document are ~10,300px tall; the per-section crops are the
-readable ones.
+Full-page captures of the mobile document are ~10,300px tall; the per-section crops are the
+readable ones. They are WebP rather than PNG: the matrix was 41 MB in the tree and every
+run rewrote all of it, which is why pushing the repository took several attempts. At
+quality 82 the set is 3 MB and still shows what these are read for.
 
 ---
 

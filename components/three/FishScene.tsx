@@ -125,6 +125,7 @@ function Fish({
   geometry,
   ready,
   compact,
+  short,
   side,
 }: {
   quality: "high" | "low";
@@ -132,6 +133,8 @@ function Fish({
   ready: boolean;
   /** phone-sized: stack the fish above the copy instead of beside it */
   compact: boolean;
+  /** a squat window — a laptop with devtools open, or a phone in landscape */
+  short: boolean;
   /** +1 puts the fish on the right of the copy, -1 on the left */
   side: 1 | -1;
 }) {
@@ -206,13 +209,16 @@ function Fish({
   // covered ~70% of the hero and the copy sat unreadably on its flank.
   // With fins and tail the silhouette runs ~3 world units, not FISH_LENGTH, so
   // the phone floor has to be well under 0.4 or the tips clip against the edges.
+  // Stacked above the copy, the fish is competing with it for height rather
+  // than width, so a squat window has to shrink it and lift it — otherwise the
+  // tail lands across the open/closed chip and the first line of the headline.
   const scale = THREE.MathUtils.clamp(
     viewport.width / (compact ? 6.4 : 9.2),
     compact ? 0.26 : 0.34,
     0.62,
-  );
+  ) * (compact && short ? 0.68 : 1);
   const anchorX = compact ? 0 : side * viewport.width * 0.16;
-  const anchorY = compact ? viewport.height * 0.28 : 0.1;
+  const anchorY = compact ? viewport.height * (short ? 0.36 : 0.28) : 0.1;
 
   // The silhouette is not centred on the group origin: the tail sweeps to
   // x = -1.86 while the nose stops at +1.2, so the visual centre sits 0.33
@@ -508,6 +514,7 @@ export default function FishScene() {
   const [active, setActive] = useState(true);
   const [quality, setQuality] = useState<"high" | "low">("low");
   const [compact, setCompact] = useState(true);
+  const [short, setShort] = useState(false);
   const [reduce, setReduce] = useState(false);
   const [hasWebGL, setHasWebGL] = useState(true);
 
@@ -516,6 +523,7 @@ export default function FishScene() {
 
   useEffect(() => {
     const small = window.matchMedia("(max-width: 820px)").matches;
+    setShort(window.matchMedia("(max-height: 620px)").matches);
     const noMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReduce(noMotion);
     setCompact(small);
@@ -578,7 +586,14 @@ export default function FishScene() {
 
           {quality === "high" && <AreaKey />}
           {quality === "high" && <Shafts />}
-          <Fish quality={quality} geometry={geometry} ready={ready} compact={compact} side={side} />
+          <Fish
+            quality={quality}
+            geometry={geometry}
+            ready={ready}
+            compact={compact}
+            short={short}
+            side={side}
+          />
           {quality === "high" && <GhostFish geometry={geometry} ready={ready} />}
           {quality === "high" && <Dust />}
 

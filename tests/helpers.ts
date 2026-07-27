@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import sharp from "sharp";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -108,10 +109,19 @@ export async function scrollTo(page: Page, selector: string) {
   return found;
 }
 
+/**
+ * Captures to WebP rather than PNG.
+ *
+ * The matrix is ~80 full-page shots of a 10,000px document, and as PNG it was
+ * 41 MB in the tree — every audit run rewrote all of it, and pushing the repo
+ * started taking several attempts. WebP at 82 is a tenth of the size and still
+ * shows everything these are read for: layout, spacing, contrast, type.
+ */
 export async function shoot(page: Page, name: string, opts: { fullPage?: boolean } = {}) {
-  const path = join(SHOTS, `${name}.png`);
+  const path = join(SHOTS, `${name}.webp`);
   await mkdir(dirname(path), { recursive: true });
-  await page.screenshot({ path, fullPage: opts.fullPage ?? true, animations: "disabled" });
+  const png = await page.screenshot({ fullPage: opts.fullPage ?? true, animations: "disabled" });
+  await sharp(png).webp({ quality: 82 }).toFile(path);
   return path;
 }
 
