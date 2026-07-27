@@ -24,6 +24,9 @@ export type ImageMeta = {
 
 const IMAGES = manifest as Record<ImageName, ImageMeta>;
 
+/** Every image the site knows about, for callers that need the whole set. */
+export const IMAGE_NAMES = Object.keys(IMAGES) as ImageName[];
+
 export function image(name: ImageName): ImageMeta {
   const meta = IMAGES[name];
   if (!meta) throw new Error(`Unknown image "${name}" — run \`npm run images\`?`);
