@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { DOC_TITLE, LANG_ANNOUNCEMENT } from "./content";
 
 export type Lang = "ar" | "en";
 
@@ -21,6 +22,8 @@ const LangCtx = createContext<Ctx>({
 
 export function LangProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Lang>("ar");
+  /** stays empty on first paint so the switch is announced, not the default */
+  const [announcement, setAnnouncement] = useState("");
 
   useEffect(() => {
     try {
@@ -35,10 +38,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     const html = document.documentElement;
     html.lang = lang;
     html.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title =
-      lang === "ar"
-        ? "مدن البحر | مطعم أسماك في دمشق"
-        : "Mudun Al Baher | Seafood Restaurant in Damascus";
+    document.title = DOC_TITLE[lang];
     try {
       window.localStorage.setItem("mab-lang", lang);
     } catch {
@@ -47,9 +47,26 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
   }, [lang]);
 
   const t = useCallback((ar: string, en: string) => (lang === "ar" ? ar : en), [lang]);
-  const toggle = useCallback(() => setLang((l) => (l === "ar" ? "en" : "ar")), []);
+  const toggle = useCallback(
+    () =>
+      setLang((l) => {
+        const next = l === "ar" ? "en" : "ar";
+        setAnnouncement(LANG_ANNOUNCEMENT[next]);
+        return next;
+      }),
+    [],
+  );
 
-  return <LangCtx.Provider value={{ lang, setLang, toggle, t }}>{children}</LangCtx.Provider>;
+  return (
+    <LangCtx.Provider value={{ lang, setLang, toggle, t }}>
+      {children}
+      {/* the toggle swaps every string on the page at once, which is silent to
+          a screen reader without this */}
+      <p aria-live="polite" lang={lang} className="sr-only">
+        {announcement}
+      </p>
+    </LangCtx.Provider>
+  );
 }
 
 export const useLang = () => useContext(LangCtx);

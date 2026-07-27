@@ -87,27 +87,30 @@ export default function Story() {
         <div className="grid grid-cols-2 gap-4">
           <motion.div style={{ y: y1 }} className="relative col-span-2">
             <ClipImage
-              src={asset("/images/sign.jpg")}
+              name="sign"
               alt={t("لافتة مطعم مدن البحر", "The Mudun Al Baher sign")}
               ratio="aspect-4/3"
+              sizes="(min-width: 1024px) 46vw, 92vw"
             />
             <span className="pointer-events-none absolute inset-3 border border-line" />
           </motion.div>
 
           <motion.div style={{ y: y2 }}>
             <ClipImage
-              src={asset("/images/fresh-catch.jpg")}
+              name="fresh-catch"
               alt={t("الصيد الطازج", "The fresh catch")}
               ratio="aspect-3/4"
+              sizes="(min-width: 1024px) 23vw, 46vw"
               delay={0.08}
             />
           </motion.div>
 
           <motion.div style={{ y: y1 }} className="mt-10">
             <ClipImage
-              src={asset("/images/terrace.jpg")}
+              name="terrace"
               alt={t("إطلالة المطعم", "The view")}
               ratio="aspect-3/4"
+              sizes="(min-width: 1024px) 23vw, 46vw"
               delay={0.16}
             />
           </motion.div>
@@ -123,8 +126,8 @@ export default function Story() {
               delay={i * 0.1}
               className="group relative border-b border-line px-2 py-10 md:border-s md:px-8 md:first:border-s-0"
             >
-              <span className="micro tabular-nums text-brass-700">{p.n}</span>
-              <h3 className="display mt-5 text-[1.9rem] text-cream transition-colors duration-500 group-hover:text-brass-300">
+              <span className="micro tabular-nums text-brass-600">{p.n}</span>
+              <h3 className="display-sm mt-5 text-[1.9rem] text-cream transition-colors duration-500 group-hover:text-brass-300">
                 {p.title[lang]}
               </h3>
               <p className="mt-4 max-w-[34ch] text-[0.97rem] text-muted">{p.body[lang]}</p>

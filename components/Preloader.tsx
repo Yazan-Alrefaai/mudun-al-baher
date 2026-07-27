@@ -3,12 +3,23 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
-import { asset } from "@/lib/asset";
+import { variant } from "@/lib/images";
 import { lenisStart, lenisStop } from "@/lib/lenis";
 import { markStageReady } from "@/lib/stage";
+import Picture from "./ui/Picture";
 
-/** Assets the first screen actually needs before the curtain lifts. */
-const CRITICAL = [asset("/images/logo.png"), asset("/images/interior-hall.jpg")];
+/**
+ * Assets the first screen actually needs before the curtain lifts.
+ *
+ * Only the logo: the first screen is the wordmark and the 3D canvas, nothing
+ * else. Waiting on interior-hall.jpg held the curtain down for a 150 KiB
+ * photograph that does not appear until the gallery, and pushed LCP past 12s.
+ *
+ * The AVIF variant specifically, so this shares a cache entry with the <picture>
+ * below instead of pulling the PNG down a second time. Browsers without AVIF
+ * take the onerror path, which counts the same.
+ */
+const CRITICAL = [variant("logo", "avif")];
 const MIN_MS = 1500;
 
 export default function Preloader() {
@@ -98,19 +109,29 @@ export default function Preloader() {
             transition={{ duration: 1.15, ease: [0.76, 0, 0.24, 1] }}
           />
 
+          {/* Scales *down* on the way out. Scaling up made the wordmark a larger
+              paint area than its own first paint, so the browser logged a fresh
+              LCP candidate mid-curtain and mobile LCP came out at 4.1s for an
+              image that had finished loading at 69ms. */}
           <motion.div
             className="absolute inset-0 flex flex-col items-center justify-center"
-            exit={{ opacity: 0, scale: 1.04 }}
+            exit={{ opacity: 0, scale: 0.985 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <motion.img
-              src={asset("/images/logo.png")}
-              alt="مدن البحر"
-              className="w-[min(250px,56vw)]"
-              initial={{ opacity: 0, y: 14, filter: "blur(10px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
-            />
+            {/* The entrance is a CSS animation, not a motion one, because this
+                is the LCP element. A JS-driven fade cannot start until React
+                has hydrated, which was 3.6s of pure render delay on 4G; a
+                keyframe runs as soon as the HTML and CSS land. */}
+            <div className="mark-in w-[min(250px,56vw)]">
+              <Picture
+                name="logo"
+                alt="مدن البحر"
+                sizes="250px"
+                priority
+                placeholder={false}
+                className="h-auto w-full"
+              />
+            </div>
 
             <div className="mt-12 h-px w-[min(320px,58vw)] bg-line">
               <motion.div

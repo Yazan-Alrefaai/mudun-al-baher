@@ -1,0 +1,778 @@
+{
+  "axe.rest.ar": [],
+  "axe.rest.en": [],
+  "axe.mobileMenu": [],
+  "axe.lightbox": [],
+  "layout.mobile-390.ar": {
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 10472,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 489,
+        "left": -84
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": -555,
+        "left": -2859
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -555,
+        "left": -706
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -555,
+        "left": -699
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -699,
+        "left": -706
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -706,
+        "left": -886
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -706,
+        "left": -880
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -880,
+        "left": -886
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -886,
+        "left": -1009
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -886,
+        "left": -1003
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -1003,
+        "left": -1009
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -1009,
+        "left": -1153
+      }
+    ],
+    "dir": "rtl",
+    "lang": "ar"
+  },
+  "diagnostics.mobile-390.ar": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.mobile-390.en": {
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 10555,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 489,
+        "left": -84
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": 2448,
+        "left": -241
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -57,
+        "left": -241
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -64,
+        "left": -241
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -57,
+        "left": -64
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 138,
+        "left": -57
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 131,
+        "left": -57
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 435,
+        "left": 286
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 429,
+        "left": 286
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": 435,
+        "left": 429
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 613,
+        "left": 435
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 607,
+        "left": 435
+      }
+    ],
+    "dir": "ltr",
+    "lang": "en"
+  },
+  "diagnostics.mobile-390.en": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.tablet-768.ar": {
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 8610,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 963,
+        "left": -166
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": -700,
+        "left": -4274
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -700,
+        "left": -934
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -700,
+        "left": -927
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -927,
+        "left": -934
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -934,
+        "left": -1215
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -934,
+        "left": -1209
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -1209,
+        "left": -1215
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -1215,
+        "left": -1406
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -1215,
+        "left": -1399
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -1399,
+        "left": -1406
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -1406,
+        "left": -1629
+      }
+    ],
+    "dir": "rtl",
+    "lang": "ar"
+  },
+  "diagnostics.tablet-768.ar": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.tablet-768.en": {
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 8636,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 963,
+        "left": -166
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": 3815,
+        "left": -376
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -89,
+        "left": -376
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -96,
+        "left": -376
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -89,
+        "left": -96
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 215,
+        "left": -89
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 209,
+        "left": -89
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 956,
+        "left": 678
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 949,
+        "left": 678
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": 956,
+        "left": 949
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 1164,
+        "left": 956
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 1158,
+        "left": 956
+      }
+    ],
+    "dir": "ltr",
+    "lang": "en"
+  },
+  "diagnostics.tablet-768.en": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.laptop-1440.ar": {
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 8038,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 1805,
+        "left": -312
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": -28,
+        "left": -3602
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -28,
+        "left": -262
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -28,
+        "left": -255
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -255,
+        "left": -262
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -262,
+        "left": -543
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -262,
+        "left": -537
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -537,
+        "left": -543
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -543,
+        "left": -734
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -543,
+        "left": -727
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -727,
+        "left": -734
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -734,
+        "left": -957
+      }
+    ],
+    "dir": "rtl",
+    "lang": "ar"
+  },
+  "diagnostics.laptop-1440.ar": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.laptop-1440.en": {
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 7835,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 1805,
+        "left": -312
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": 3815,
+        "left": -375
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -88,
+        "left": -375
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -95,
+        "left": -375
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -88,
+        "left": -95
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 216,
+        "left": -88
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 210,
+        "left": -88
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 1472,
+        "left": 1165
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 1465,
+        "left": 1165
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": 1472,
+        "left": 1465
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 1720,
+        "left": 1472
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 1714,
+        "left": 1472
+      }
+    ],
+    "dir": "ltr",
+    "lang": "en"
+  },
+  "diagnostics.laptop-1440.en": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.desktop-1920.ar": {
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "scrollHeight": 8487,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 2407,
+        "left": -415
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": 453,
+        "left": -3121
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 219,
+        "left": -62
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 219,
+        "left": -56
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -56,
+        "left": -62
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -62,
+        "left": -253
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -62,
+        "left": -247
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -247,
+        "left": -253
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -253,
+        "left": -476
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -253,
+        "left": -470
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -470,
+        "left": -476
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -476,
+        "left": -685
+      }
+    ],
+    "dir": "rtl",
+    "lang": "ar"
+  },
+  "diagnostics.desktop-1920.ar": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "layout.desktop-1920.en": {
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "scrollHeight": 8376,
+    "horizontalOverflow": false,
+    "overflowing": [
+      {
+        "tag": "div",
+        "cls": "caustics",
+        "right": 2407,
+        "left": -415
+      },
+      {
+        "tag": "div",
+        "cls": "marquee-track",
+        "right": 3816,
+        "left": -375
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": -88,
+        "left": -375
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": -94,
+        "left": -375
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": -88,
+        "left": -94
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 217,
+        "left": -88
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 210,
+        "left": -88
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 2008,
+        "left": 1721
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 2001,
+        "left": 1721
+      },
+      {
+        "tag": "span",
+        "cls": "text-[0.5rem] text-brass-500",
+        "right": 2008,
+        "left": 2001
+      },
+      {
+        "tag": "span",
+        "cls": "flex shrink-0 items-center",
+        "right": 2312,
+        "left": 2008
+      },
+      {
+        "tag": "span",
+        "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
+        "right": 2306,
+        "left": 2008
+      }
+    ],
+    "dir": "ltr",
+    "lang": "en"
+  },
+  "diagnostics.desktop-1920.en": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "focus.mobileMenu.ar": "BUTTON",
+  "focus.mobileMenu.en": "BUTTON",
+  "diagnostics.mobileMenu": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "focus.lightbox": "BUTTON",
+  "focus.afterLightboxClose": "BUTTON",
+  "diagnostics.lightbox": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "menu.categoryCount": 6,
+  "diagnostics.menu": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "diagnostics.reducedMotion.ar": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "diagnostics.reducedMotion.en": {
+    "console": [
+      "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  },
+  "diagnostics.noWebGL": {
+    "console": [],
+    "pageErrors": [],
+    "requestFailures": [],
+    "badResponses": []
+  }
+}

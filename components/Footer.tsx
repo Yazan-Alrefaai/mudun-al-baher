@@ -2,7 +2,7 @@
 
 import { NAV, RESTAURANT, waLink } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
-import { asset } from "@/lib/asset";
+import Picture from "./ui/Picture";
 
 const SOCIALS = [
   {
@@ -22,11 +22,19 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-ink pt-20 pb-10">
+    /* extra bottom padding on mobile so the floating WhatsApp button does not
+       land on the opening hours */
+    <footer className="relative overflow-hidden border-t border-line bg-ink pt-20 pb-28 md:pb-10">
       <div className="shell">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <img src={asset("/images/logo.png")} alt="مدن البحر" className="h-20 w-auto opacity-90" />
+            <Picture
+              name="logo"
+              alt="مدن البحر"
+              sizes="150px"
+              placeholder={false}
+              className="h-20 w-auto opacity-90"
+            />
             <p className="mt-7 max-w-[30ch] text-[0.95rem] text-muted">
               {t(
                 "مطعم أسماك ومأكولات بحرية في قلب دمشق — صيد طازج يومياً.",
@@ -85,6 +93,7 @@ export default function Footer() {
       {/* oversized wordmark bleeding off the bottom */}
       <span
         aria-hidden
+        data-decorative
         className="display pointer-events-none absolute inset-x-0 -bottom-[3.5vw] text-center text-[19vw] leading-none text-cream/[0.022] select-none"
       >
         {t("مدن البحر", "Mudun Al Baher")}

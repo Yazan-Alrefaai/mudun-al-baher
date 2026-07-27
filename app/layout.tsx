@@ -1,17 +1,66 @@
 import type { Metadata, Viewport } from "next";
+import { Aref_Ruqaa, IBM_Plex_Sans_Arabic, Instrument_Serif, Inter } from "next/font/google";
+import ReactDOM from "react-dom";
 import Providers from "@/components/Providers";
 import { asset } from "@/lib/asset";
+import { variant } from "@/lib/images";
 import "./globals.css";
+
+/**
+ * Self-hosted at build time rather than fetched from fonts.googleapis.com. The
+ * stylesheet link was two extra round trips on the critical path before a
+ * single glyph could paint; this emits subsetted woff2 next to the app and
+ * inlines the @font-face rules.
+ */
+const display = Aref_Ruqaa({
+  subsets: ["arabic"],
+  weight: "400",
+  variable: "--font-display-ar",
+  display: "swap",
+});
+// Arabic subset only. Pulling the Latin one too meant three more preloaded
+// woff2 (~55 KiB) competing with the wordmark on the critical path, to style
+// the handful of Latin characters an Arabic page shows — a phone number and
+// the language toggle, which system-ui renders acceptably.
+const bodyAr = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["300", "400", "500"],
+  variable: "--font-body-ar",
+  display: "swap",
+});
+
+// The page renders Arabic first, so the Latin pair is not on the critical path
+// — it is needed only after the visitor uses the language toggle.
+const displayLatin = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-display-latin",
+  display: "swap",
+  preload: false,
+});
+const bodyLatin = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-body-latin",
+  display: "swap",
+  preload: false,
+});
+
+const fontVars = [display, bodyAr, displayLatin, bodyLatin].map((f) => f.variable).join(" ");
 
 /**
  * Origin only — no path. The deploy workflow sets it; asset() supplies the
  * base path, so together they make one correct absolute URL for previews.
  * With your own domain later: NEXT_PUBLIC_SITE_URL=https://mudunalbaher.com
+ *
+ * The fallback keeps `next build` from warning — and from silently resolving
+ * social images against localhost — when someone builds without the variable.
  */
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yazan-alrefaai.github.io";
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(siteUrl),
   title: "مدن البحر | Mudun Al Baher — مطعم أسماك في دمشق",
   description:
     "مدن البحر — مطعم أسماك ومأكولات بحرية في دمشق، فوق سينما سيتي عند جسر فيكتوريا. صيد طازج يومياً في أجواء دمشقية عريقة.",
@@ -29,16 +78,17 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // The wordmark is the LCP element — first paint, and the preloader gates the
+  // curtain on it. ReactDOM.preload emits exactly one hoisted <link>; a literal
+  // <link> in <head> ends up in the prerendered HTML twice.
+  ReactDOM.preload(variant("logo", "avif"), {
+    as: "image",
+    type: "image/avif",
+    fetchPriority: "high",
+  });
+
   return (
-    <html lang="ar" dir="rtl">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@200;300;400;500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="ar" dir="rtl" className={fontVars}>
       <body>
         <Providers>{children}</Providers>
       </body>

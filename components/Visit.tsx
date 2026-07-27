@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { EVENTS, RESTAURANT, waLink } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
-import { asset } from "@/lib/asset";
+import Picture from "./ui/Picture";
 import { Magnetic, Reveal, SectionHead, SplitWords } from "./ui/Reveal";
 import OpenNow from "./ui/OpenNow";
 
@@ -39,14 +39,15 @@ export default function Visit() {
   ];
 
   return (
-    <section id="visit" ref={ref} className="section-pad relative overflow-hidden">
+    /* `isolate` is required: without a stacking context here the -z-10 backdrop
+       falls into the root's negative layer and paints behind body's background. */
+    <section id="visit" ref={ref} className="section-pad relative isolate overflow-hidden">
       <motion.div className="absolute inset-0 -z-10" style={{ y: bgY }}>
-        <img
-          src={asset("/images/tables-window.jpg")}
+        <Picture
+          name="tables-window"
           alt=""
-          aria-hidden
+          sizes="100vw"
           className="h-[128%] w-full object-cover opacity-40"
-          loading="lazy"
         />
         <div className="absolute inset-0 bg-linear-to-b from-ink via-ink/88 to-ink" />
         <div className="absolute inset-0 bg-sea-900/30 mix-blend-color" />
@@ -109,7 +110,7 @@ export default function Visit() {
           <Reveal delay={0.2} className="self-end">
             <div className="relative border border-line bg-surface-2/60 p-9 backdrop-blur-xl">
               <span className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brass-500 to-transparent" />
-              <h3 className="display text-[1.7rem] text-cream">{EVENTS.title[lang]}</h3>
+              <h3 className="display-sm text-[1.7rem] text-cream">{EVENTS.title[lang]}</h3>
               <p className="mt-4 text-[0.97rem] text-muted">{EVENTS.body[lang]}</p>
               <a
                 href={waLink()}

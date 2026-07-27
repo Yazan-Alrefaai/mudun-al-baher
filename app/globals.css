@@ -4,6 +4,12 @@
    MUDUN AL BAHER — design system
    Cool near-black shadows + warm brass highlights (the cinematic
    teal/amber contrast), with deep sea teal as the single accent.
+
+   Everything below the tokens is declared inside `@layer base` or
+   `@layer components`. That is not cosmetic: unlayered CSS beats
+   *any* layered rule regardless of specificity, so an unlayered
+   `.btn { display: inline-flex }` silently defeated `hidden` and
+   `.display { line-height }` silently defeated `leading-none`.
    ============================================================ */
 @theme {
   /* surfaces — cool, layered, so warm light reads as light */
@@ -18,17 +24,22 @@
   --color-sea-500: #17505f;
   --color-sea-300: #7ba8b6;
 
-  /* brass ramp */
+  /* brass ramp — 900 and 700 are gradient/fill stops, not text colours.
+     brass-600 is the dimmest brass that still clears AA (5.35:1 on ink,
+     4.92:1 on surface-2), so small numerals use that. */
   --color-brass-900: #5f4620;
   --color-brass-700: #936f31;
+  --color-brass-600: #a37e3b;
   --color-brass-500: #c9a153;
   --color-brass-300: #e3c78e;
   --color-brass-100: #fbf0d8;
 
-  /* text */
+  /* text — every value below clears WCAG AA (4.5:1) on ink, surface-1 and
+     surface-2. `faint` was #6d675f at 3.30:1 on surface-2, which is a fail at
+     the .micro sizes it is actually used at. */
   --color-cream: #f2ece1;
   --color-muted: #9d968c;
-  --color-faint: #6d675f;
+  --color-faint: #857f77;
 
   --color-line: rgba(227, 199, 142, 0.14);
   --color-line-strong: rgba(227, 199, 142, 0.3);
@@ -37,155 +48,252 @@
   --ease-swift: cubic-bezier(0.3, 0.8, 0.2, 1);
 }
 
-/* Language-aware typography ---------------------------------- */
-html[dir="rtl"] {
-  --f-display: "Aref Ruqaa", "Amiri", serif;
-  --f-body: "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --f-micro: "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --display-tracking: 0em;
-  --micro-tracking: 0.1em;
-  --micro-size: 0.79rem;
-  --micro-transform: none;
-}
-html[dir="ltr"] {
-  --f-display: "Instrument Serif", "Cormorant Garamond", serif;
-  --f-body: "Inter", system-ui, sans-serif;
-  --f-micro: "Inter", system-ui, sans-serif;
-  --display-tracking: -0.022em;
-  --micro-tracking: 0.26em;
-  --micro-size: 0.67rem;
-  --micro-transform: uppercase;
-}
+@layer base {
+  /* Language-aware typography -------------------------------- */
+  /* --font-* come from next/font in app/layout.tsx */
+  html[dir="rtl"] {
+    --f-display: var(--font-display-ar), "Amiri", serif;
+    --f-body: var(--font-body-ar), system-ui, sans-serif;
+    --f-micro: var(--font-body-ar), system-ui, sans-serif;
+    --display-tracking: 0em;
+    --display-leading: 1.36;
+    /* Aref Ruqaa is a Ruqaa-style calligraphic face: gorgeous at headline size,
+       but its stacked letterforms collide below ~2rem. Small headings fall back
+       to the text face in Arabic; in Latin the serif holds up fine. */
+    --f-display-sm: var(--font-body-ar), system-ui, sans-serif;
+    --display-sm-leading: 1.5;
+    --micro-tracking: 0.1em;
+    --micro-size: 0.79rem;
+    --micro-transform: none;
+  }
+  html[dir="ltr"] {
+    --f-display: var(--font-display-latin), "Cormorant Garamond", serif;
+    --f-body: var(--font-body-latin), system-ui, sans-serif;
+    --f-micro: var(--font-body-latin), system-ui, sans-serif;
+    --display-tracking: -0.022em;
+    --display-leading: 1.02;
+    --f-display-sm: var(--font-display-latin), "Cormorant Garamond", serif;
+    --display-sm-leading: 1.16;
+    --micro-tracking: 0.26em;
+    --micro-size: 0.67rem;
+    --micro-transform: uppercase;
+  }
 
-* { box-sizing: border-box; }
+  * { box-sizing: border-box; }
 
-html {
-  background: var(--color-ink);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
+  html {
+    background: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
 
-body {
-  margin: 0;
-  background: var(--color-ink);
-  color: var(--color-cream);
-  font-family: var(--f-body);
-  font-weight: 300;
-  font-size: clamp(0.98rem, 0.95rem + 0.2vw, 1.06rem);
-  line-height: 1.78;
-  overflow-x: hidden;
-  text-wrap: pretty;
-}
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--f-body);
+    font-weight: 300;
+    font-size: clamp(0.98rem, 0.95rem + 0.2vw, 1.06rem);
+    line-height: 1.78;
+    overflow-x: hidden;
+    text-wrap: pretty;
+  }
 
-::selection { background: var(--color-brass-500); color: var(--color-ink); }
+  ::selection { background: var(--color-brass-500); color: var(--color-ink); }
 
-:focus-visible {
-  outline: 1px solid var(--color-brass-300);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
+  :focus-visible {
+    outline: 1px solid var(--color-brass-300);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
 
-/* Type ------------------------------------------------------- */
-.display {
-  font-family: var(--f-display);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: var(--display-tracking);
-  text-wrap: balance;
-  font-optical-sizing: auto;
-}
-html[dir="rtl"] .display { line-height: 1.36; }
-
-.micro {
-  font-family: var(--f-micro);
-  font-size: var(--micro-size);
-  font-weight: 400;
-  letter-spacing: var(--micro-tracking);
-  text-transform: var(--micro-transform);
-  line-height: 1.6;
+  /* Scrollbar ------------------------------------------------ */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--color-ink); }
+  ::-webkit-scrollbar-thumb { background: #2a2c33; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-brass-700); }
 }
 
-.lede { font-size: clamp(1.02rem, 0.98rem + 0.35vw, 1.2rem); color: var(--color-muted); }
+@layer components {
+  /* Type ----------------------------------------------------- */
+  .display {
+    font-family: var(--f-display);
+    font-weight: 400;
+    /* one property, direction-aware, so `leading-*` utilities can still win */
+    line-height: var(--display-leading);
+    letter-spacing: var(--display-tracking);
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
 
-/* Layout ----------------------------------------------------- */
-.shell { width: 100%; max-width: 1340px; margin-inline: auto; padding-inline: clamp(20px, 4.2vw, 68px); }
-.section-pad { padding-block: clamp(84px, 13vh, 176px); }
+  /** Sub-headline scale (roughly 1.5–2rem). See --f-display-sm. */
+  .display-sm {
+    font-family: var(--f-display-sm);
+    font-weight: 500;
+    line-height: var(--display-sm-leading);
+    letter-spacing: var(--display-tracking);
+    text-wrap: balance;
+  }
 
-/* Brass treatments ------------------------------------------- */
-.gold-text {
-  background-image: linear-gradient(
-    100deg,
-    #8a6a2f 0%, #c9a153 18%, #e3c78e 34%, #fbf0d8 46%,
-    #e3c78e 58%, #c9a153 74%, #8a6a2f 100%
-  );
-  background-size: 260% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: sheen 11s ease-in-out infinite;
+  .micro {
+    font-family: var(--f-micro);
+    font-size: var(--micro-size);
+    font-weight: 400;
+    letter-spacing: var(--micro-tracking);
+    text-transform: var(--micro-transform);
+    line-height: 1.6;
+  }
+
+  .lede { font-size: clamp(1.02rem, 0.98rem + 0.35vw, 1.2rem); color: var(--color-muted); }
+
+  /* Layout --------------------------------------------------- */
+  .shell { width: 100%; max-width: 1340px; margin-inline: auto; padding-inline: clamp(20px, 4.2vw, 68px); }
+  .section-pad { padding-block: clamp(84px, 13vh, 176px); }
+
+  /* Brass treatments ----------------------------------------- */
+  .gold-text {
+    background-image: linear-gradient(
+      100deg,
+      #8a6a2f 0%, #c9a153 18%, #e3c78e 34%, #fbf0d8 46%,
+      #e3c78e 58%, #c9a153 74%, #8a6a2f 100%
+    );
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 11s ease-in-out infinite;
+  }
+
+  .hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--color-line-strong), transparent); }
+
+  /* Button with a brass fill that wipes in -------------------- */
+  /* padding is supplied by utilities so it can differ per placement */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    border-radius: 999px;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.5s var(--ease-expo), border-color 0.5s var(--ease-expo);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, var(--color-brass-500), var(--color-brass-300));
+    transform: translateY(101%);
+    transition: transform 0.62s var(--ease-expo);
+  }
+  .btn:hover::before { transform: translateY(0); }
+
+  .btn-solid { background: linear-gradient(100deg, var(--color-brass-500), var(--color-brass-300)); color: var(--color-ink); }
+  .btn-solid::before { background: var(--color-brass-100); }
+  .btn-ghost { border: 1px solid var(--color-line-strong); color: var(--color-brass-300); }
+  .btn-ghost:hover { color: var(--color-ink); border-color: transparent; }
+
+  /* Underline that draws on hover ---------------------------- */
+  .link-line { position: relative; }
+  .link-line::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.35em;
+    height: 1px;
+    background: var(--color-brass-300);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s var(--ease-expo);
+  }
+  html[dir="rtl"] .link-line::after { transform-origin: right; }
+  .link-line:hover::after { transform: scaleX(1); }
+
+  /* Atmosphere ----------------------------------------------- */
+  /* Atmosphere sits above page content but below the chrome (header, floating
+     CTA, overlays) — otherwise the vignette's top band greys out the header
+     and the WhatsApp button. Full stack: vignette 40 · grain 42 ·
+     floating CTA 60 · header 70 · scroll progress 75 · menu 110 · lightbox 120
+     · cursor 125 · preloader 140. */
+  .grain {
+    position: fixed;
+    inset: -60%;
+    z-index: 42;
+    pointer-events: none;
+    opacity: 0.042;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grainShift 0.8s steps(4) infinite;
+  }
+
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 42%, transparent 38%, rgba(4, 5, 7, 0.62) 100%),
+      linear-gradient(180deg, rgba(4, 5, 7, 0.5) 0%, transparent 18%);
+  }
+
+  /* slow drifting underwater light */
+  .caustics {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+    opacity: 0.5;
+    background:
+      radial-gradient(38% 28% at 22% 30%, rgba(123, 168, 182, 0.5), transparent 70%),
+      radial-gradient(30% 24% at 74% 62%, rgba(227, 199, 142, 0.42), transparent 72%),
+      radial-gradient(26% 20% at 52% 18%, rgba(255, 244, 220, 0.3), transparent 70%);
+    animation: drift 26s ease-in-out infinite alternate;
+  }
+
+  /* Cursor --------------------------------------------------- */
+  .cursor-dot, .cursor-ring {
+    position: fixed; top: 0; left: 0; z-index: 125;
+    pointer-events: none; border-radius: 999px;
+    will-change: transform; translate: -50% -50%;
+  }
+  .cursor-dot { width: 5px; height: 5px; background: var(--color-brass-100); }
+  .cursor-ring { width: 40px; height: 40px; border: 1px solid rgba(227, 199, 142, 0.5); }
+  @media (hover: none), (pointer: coarse) {
+    .cursor-dot, .cursor-ring { display: none; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    body, a, button, .magnetic { cursor: none; }
+  }
+
+  /* Marquee -------------------------------------------------- */
+  .marquee-track { display: flex; width: max-content; animation: marquee 52s linear infinite; }
+  html[dir="rtl"] .marquee-track { animation-direction: reverse; }
+  .marquee-track:hover { animation-play-state: paused; }
+
+  /* Preloader wordmark — see the note in components/Preloader.tsx */
+  .mark-in { animation: markIn 0.7s var(--ease-expo) both; }
+
+  /* Menu leader dots (fine-dining detail) -------------------- */
+  .leader {
+    flex: 1 1 auto;
+    height: 1px;
+    margin-inline: 0.9rem;
+    background-image: radial-gradient(circle, var(--color-line-strong) 1px, transparent 1px);
+    background-size: 6px 1px;
+    background-repeat: repeat-x;
+    background-position: 0 100%;
+    opacity: 0.75;
+    transform: translateY(-0.28em);
+  }
 }
+
+/* Keyframes sit outside the layers — they are not part of the cascade. */
 @keyframes sheen {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
 }
 
-.hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--color-line-strong), transparent); }
-
-/* Button with a brass fill that wipes in ---------------------- */
-/* padding is supplied by utilities so it can differ per placement */
-.btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  border-radius: 999px;
-  overflow: hidden;
-  isolation: isolate;
-  transition: color 0.5s var(--ease-expo), border-color 0.5s var(--ease-expo);
-}
-.btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(100deg, var(--color-brass-500), var(--color-brass-300));
-  transform: translateY(101%);
-  transition: transform 0.62s var(--ease-expo);
-}
-.btn:hover::before { transform: translateY(0); }
-
-.btn-solid { background: linear-gradient(100deg, var(--color-brass-500), var(--color-brass-300)); color: var(--color-ink); }
-.btn-solid::before { background: var(--color-brass-100); }
-.btn-ghost { border: 1px solid var(--color-line-strong); color: var(--color-brass-300); }
-.btn-ghost:hover { color: var(--color-ink); border-color: transparent; }
-
-/* Underline that draws on hover ------------------------------ */
-.link-line { position: relative; }
-.link-line::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: -0.35em;
-  height: 1px;
-  background: var(--color-brass-300);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.55s var(--ease-expo);
-}
-html[dir="rtl"] .link-line::after { transform-origin: right; }
-.link-line:hover::after { transform: scaleX(1); }
-
-/* Atmosphere ------------------------------------------------- */
-.grain {
-  position: fixed;
-  inset: -60%;
-  z-index: 92;
-  pointer-events: none;
-  opacity: 0.042;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grainShift 0.8s steps(4) infinite;
-}
 @keyframes grainShift {
   0% { transform: translate(0, 0); }
   25% { transform: translate(-1.5%, 1%); }
@@ -194,78 +302,27 @@ html[dir="rtl"] .link-line::after { transform-origin: right; }
   100% { transform: translate(0, 0); }
 }
 
-.vignette {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 42%, transparent 38%, rgba(4, 5, 7, 0.62) 100%),
-    linear-gradient(180deg, rgba(4, 5, 7, 0.5) 0%, transparent 18%);
-}
-
-/* slow drifting underwater light */
-.caustics {
-  position: absolute;
-  inset: -20%;
-  pointer-events: none;
-  mix-blend-mode: soft-light;
-  opacity: 0.5;
-  background:
-    radial-gradient(38% 28% at 22% 30%, rgba(123, 168, 182, 0.5), transparent 70%),
-    radial-gradient(30% 24% at 74% 62%, rgba(227, 199, 142, 0.42), transparent 72%),
-    radial-gradient(26% 20% at 52% 18%, rgba(255, 244, 220, 0.3), transparent 70%);
-  animation: drift 26s ease-in-out infinite alternate;
-}
 @keyframes drift {
   0% { transform: translate3d(-2%, -1%, 0) scale(1); }
   50% { transform: translate3d(2%, 2%, 0) scale(1.06); }
   100% { transform: translate3d(-1%, 1%, 0) scale(1.02); }
 }
 
-/* Cursor ----------------------------------------------------- */
-.cursor-dot, .cursor-ring {
-  position: fixed; top: 0; left: 0; z-index: 125;
-  pointer-events: none; border-radius: 999px;
-  will-change: transform; translate: -50% -50%;
-}
-.cursor-dot { width: 5px; height: 5px; background: var(--color-brass-100); }
-.cursor-ring { width: 40px; height: 40px; border: 1px solid rgba(227, 199, 142, 0.5); }
-@media (hover: none), (pointer: coarse) {
-  .cursor-dot, .cursor-ring { display: none; }
-}
-@media (hover: hover) and (pointer: fine) {
-  body, a, button, .magnetic { cursor: none; }
-}
-
-/* Marquee ---------------------------------------------------- */
-.marquee-track { display: flex; width: max-content; animation: marquee 52s linear infinite; }
-html[dir="rtl"] .marquee-track { animation-direction: reverse; }
-.marquee-track:hover { animation-play-state: paused; }
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
-/* Menu leader dots (fine-dining detail) ---------------------- */
-.leader {
-  flex: 1 1 auto;
-  height: 1px;
-  margin-inline: 0.9rem;
-  background-image: radial-gradient(circle, var(--color-line-strong) 1px, transparent 1px);
-  background-size: 6px 1px;
-  background-repeat: repeat-x;
-  background-position: 0 100%;
-  opacity: 0.75;
-  transform: translateY(-0.28em);
+/* Deliberately no opacity ramp: this is the LCP element, and a paint at
+   opacity 0 does not count, so fading in from nothing pushed the largest
+   paint a full animation-length behind first paint. Blur plus a short rise
+   reads as the same reveal and paints on the first frame. */
+@keyframes markIn {
+  from { transform: translateY(14px); filter: blur(12px); }
+  to { transform: none; filter: blur(0); }
 }
 
-/* Scrollbar -------------------------------------------------- */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--color-ink); }
-::-webkit-scrollbar-thumb { background: #2a2c33; border-radius: 8px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-brass-700); }
-
+/* Unlayered on purpose: this must outrank everything, layers included. */
 @media (prefers-reduced-motion: reduce) {
-  .grain, .gold-text, .marquee-track, .caustics { animation: none !important; }
+  .grain, .gold-text, .marquee-track, .caustics, .mark-in { animation: none !important; }
 }
