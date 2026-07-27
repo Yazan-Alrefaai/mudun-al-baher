@@ -45,7 +45,7 @@ test.describe("P0.4 — accessibility", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     await waitForStage(page);
-    await page.getByRole("button", { name: "القائمة" }).click();
+    await page.getByRole("button", { name: "القائمة", exact: true }).click();
     await page.waitForTimeout(1_000);
     await settle(page);
     await audit(page, "mobileMenu");
@@ -82,7 +82,11 @@ test.describe("P0.4 — accessibility", () => {
     await page.goto("/");
     await waitForStage(page);
 
-    const opener = page.getByRole("button", { name: "Menu" });
+    /* Exact, because the name option is a case-insensitive *substring* match by
+       default and the dialog's own "Close menu" button also contains it. While
+       the panel plays its 0.85s exit the two coexist, so on a slow runner the
+       final assertion resolved to two elements and failed in strict mode. */
+    const opener = page.getByRole("button", { name: "Menu", exact: true });
     await opener.focus();
     await opener.press("Enter");
     await page.waitForTimeout(900);
