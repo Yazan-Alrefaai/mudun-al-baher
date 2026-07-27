@@ -3,6 +3,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLightUniformsLib.js";
 import { useLang } from "@/lib/i18n";
 import { useStageReady } from "@/lib/stage";
 import {
@@ -12,6 +13,7 @@ import {
   goldMaterial,
   makeDustTexture,
   makeEnvironment,
+  makeGlowTexture,
   makeShaftTexture,
 } from "./fish";
 
@@ -47,20 +49,74 @@ function Environment() {
   return null;
 }
 
-/* ---------- camera parallax: the room moves, not just the fish ---------- */
+/* ---------- camera parallax and dolly ---------- */
 function CameraRig({ enabled }: { enabled: boolean }) {
   const camera = useThree((s) => s.camera);
   const smooth = useRef({ x: 0, y: 0 });
+  const scroll = useScrollProgress();
+  const dolly = useRef(0);
+  const base = useMemo(() => camera.position.z, [camera]);
+
   useFrame((state, delta) => {
     if (!enabled) return;
     const d = Math.min(delta, 0.05);
     smooth.current.x += (state.pointer.x - smooth.current.x) * Math.min(1, d * 1.8);
     smooth.current.y += (state.pointer.y - smooth.current.y) * Math.min(1, d * 1.8);
-    camera.position.x = smooth.current.x * 0.5;
-    camera.position.y = smooth.current.y * 0.3;
-    camera.lookAt(0, 0, 0);
+
+    // The camera pulls back and rises as the hero scrolls away, so the fish
+    // swims past rather than merely sliding up the page. Damped rather than
+    // driven straight off scrollY: lenis emits fast, and a hard follow makes
+    // the parallax feel attached to the wheel instead of to the room.
+    dolly.current += (scroll.current - dolly.current) * Math.min(1, d * 3.2);
+    const p = dolly.current;
+
+    camera.position.x = smooth.current.x * 0.5 - p * 0.35;
+    camera.position.y = smooth.current.y * 0.3 + p * 0.42;
+    camera.position.z = base + p * 1.15;
+    camera.lookAt(0, p * 0.24, 0);
   });
   return null;
+}
+
+/* ---------- soft-box key, the way metal is actually photographed ---------- */
+function AreaKey() {
+  const key = useRef<THREE.RectAreaLight>(null);
+  const kicker = useRef<THREE.RectAreaLight>(null);
+
+  // The rect-area BRDF ships as a pair of lookup textures that have to be
+  // uploaded before the first light is used, or the term evaluates to black.
+  useEffect(() => RectAreaLightUniformsLib.init(), []);
+
+  useEffect(() => {
+    key.current?.lookAt(0, 0, 0);
+    kicker.current?.lookAt(0, 0, 0);
+  }, []);
+
+  /* A point light on a mirror finish is a round dot; a rectangle is a streak,
+     which is why every studio shot of metal uses a soft box. These two draw the
+     long highlight down the flank and the cold edge along the back — the
+     environment map alone gave the shape but nothing crisp enough to read as a
+     specular. */
+  return (
+    <>
+      <rectAreaLight
+        ref={key}
+        position={[2.6, 2.2, 3.4]}
+        width={5.5}
+        height={1.6}
+        intensity={0.9}
+        color="#ffdfb2"
+      />
+      <rectAreaLight
+        ref={kicker}
+        position={[-3.2, 0.9, -2.6]}
+        width={4.2}
+        height={0.9}
+        intensity={0.5}
+        color="#9fd2e4"
+      />
+    </>
+  );
 }
 
 /* ---------- the hero fish ---------- */
@@ -132,6 +188,9 @@ function Fish({
     [],
   );
 
+  const glowMap = useMemo(() => (quality === "high" ? makeGlowTexture() : null), [quality]);
+  useEffect(() => () => glowMap?.dispose(), [glowMap]);
+
   useEffect(
     () => () => {
       material.dispose();
@@ -195,6 +254,22 @@ function Fish({
 
   return (
     <group ref={group} scale={scale}>
+      {/* Bloom, without a bloom pass. A sprite ignores the group's rotation, so
+          it stays square to the camera as the fish turns, and against a page
+          this dark an additive halo is what the composer was being asked to
+          produce anyway — for one draw call instead of a second full-screen
+          pass over an HDR target. */}
+      {quality === "high" && glowMap && (
+        <sprite scale={[3.6, 2.0, 1]} position={[-0.16, 0.02, -0.3]}>
+          <spriteMaterial
+            map={glowMap}
+            transparent
+            opacity={0.34}
+            depthWrite={false}
+            blending={THREE.AdditiveBlending}
+          />
+        </sprite>
+      )}
       <mesh geometry={geometry} material={material} />
       {/* Near eye only. The hero fish never turns past profile, so the far one
           was never legitimately in shot — it was the far cap breaking through a
@@ -259,11 +334,14 @@ function Shafts() {
       new THREE.MeshBasicMaterial({
         map: map ?? undefined,
         transparent: true,
-        opacity: 0.16,
+        opacity: 0.12,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
         side: THREE.DoubleSide,
-        toneMapped: false,
+        // Tone-mapped like everything else. Left unmapped these additive quads
+        // stayed at full intensity through the composer, and the depth blur then
+        // smeared them into one white sheet across the whole hero.
+        toneMapped: true,
       }),
     [map],
   );
@@ -322,17 +400,25 @@ function Dust({ count = 220 }: { count?: number }) {
   const points = useRef<THREE.Points>(null);
   const map = useMemo(() => makeDustTexture(), []);
 
-  const geometry = useMemo(() => {
-    const g = new THREE.BufferGeometry();
+  /* Where each mote would be with nothing disturbing it. The rendered position
+     is this plus a displacement that decays back to zero, which is what makes
+     the cloud part around the cursor and then close again — pushing the render
+     buffer directly just drove the dust permanently out of the frame. */
+  const home = useMemo(() => {
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       arr[i * 3] = (Math.random() - 0.5) * 9.5;
       arr[i * 3 + 1] = (Math.random() - 0.5) * 5.8;
       arr[i * 3 + 2] = (Math.random() - 0.5) * 5.4 - 0.4;
     }
-    g.setAttribute("position", new THREE.BufferAttribute(arr, 3));
-    return g;
+    return arr;
   }, [count]);
+
+  const geometry = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(home.slice(), 3));
+    return g;
+  }, [home]);
 
   const material = useMemo(
     () =>
@@ -358,15 +444,55 @@ function Dust({ count = 220 }: { count?: number }) {
     [geometry, material, map],
   );
 
-  useFrame((_, delta) => {
+  const push = useMemo(() => new Float32Array(count * 2), [count]);
+  const cursor = useMemo(() => new THREE.Vector3(), []);
+  const dir = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame((state, delta) => {
     const p = points.current;
     if (!p) return;
-    p.rotation.y += delta * 0.016;
+    const d = Math.min(delta, 0.05);
+    p.rotation.y += d * 0.016;
+
+    /* The pointer is normalised device coordinates; the dust occupies a slab
+       around z = -0.4, so cast the pointer ray and intersect that plane. Using
+       the pointer as if it were world x/y put the repulsion in the wrong place
+       at every viewport but one. */
+    cursor.set(state.pointer.x, state.pointer.y, 0.5).unproject(state.camera);
+    dir.copy(cursor).sub(state.camera.position).normalize();
+    const hit = Math.abs(dir.z) < 1e-4 ? 0 : (-0.4 - state.camera.position.z) / dir.z;
+    cursor.copy(state.camera.position).addScaledVector(dir, hit);
+
+    // the cloud rotates, so the cursor has to come into its frame to be compared
+    const cos = Math.cos(-p.rotation.y);
+    const sin = Math.sin(-p.rotation.y);
+    const cx = cursor.x * cos - cursor.z * sin;
+
     const attr = p.geometry.attributes.position as THREE.BufferAttribute;
+    const radius = 1.2;
+    const relax = Math.min(1, d * 1.7);
+
     for (let i = 0; i < attr.count; i++) {
-      let y = attr.getY(i) + delta * 0.048;
-      if (y > 2.95) y = -2.95;
-      attr.setY(i, y);
+      // drift: the home position rises and wraps, the displacement rides on top
+      let hy = home[i * 3 + 1] + d * 0.048;
+      if (hy > 2.95) hy = -2.95;
+      home[i * 3 + 1] = hy;
+
+      const hx = home[i * 3];
+      const dx = hx + push[i * 2] - cx;
+      const dy = hy + push[i * 2 + 1] - cursor.y;
+      const len = Math.hypot(dx, dy);
+      if (len < radius && len > 1e-4) {
+        // squared falloff, so the cloud parts around the cursor instead of
+        // snapping outward the instant it crosses the boundary
+        const f = (1 - len / radius) ** 2 * d * 4.2;
+        push[i * 2] += (dx / len) * f;
+        push[i * 2 + 1] += (dy / len) * f;
+      }
+      push[i * 2] -= push[i * 2] * relax;
+      push[i * 2 + 1] -= push[i * 2 + 1] * relax;
+
+      attr.setXY(i, hx + push[i * 2], hy + push[i * 2 + 1]);
     }
     attr.needsUpdate = true;
   });
@@ -440,17 +566,23 @@ export default function FishScene() {
               the eye — the flank is carried by the environment map — so the rim
               is the strongest of them: it is what stops the lower silhouette
               from dissolving into a black page. */}
-          <ambientLight intensity={0.35} color="#ffd9ac" />
-          <directionalLight position={[3.4, 4.2, 4.6]} intensity={2.1} color="#ffe3ba" />
-          <directionalLight position={[-3.8, 1.2, -4.2]} intensity={3.4} color="#9fd2e4" />
+          <ambientLight intensity={0.3} color="#ffd9ac" />
+          {/* Pulled down from 2.1 / 3.4 / 0.9 when the soft boxes arrived: the
+              directionals were carrying the whole exposure on their own, and
+              adding area light on top blew the flank to white. */}
+          <directionalLight position={[3.4, 4.2, 4.6]} intensity={1.7} color="#ffe3ba" />
+          <directionalLight position={[-3.8, 1.2, -4.2]} intensity={2.6} color="#9fd2e4" />
           {/* Belly bounce, kept well under the key so the fish still reads as
               lit from above rather than floodlit from every side. */}
-          <directionalLight position={[-0.6, -4.2, 2.6]} intensity={0.9} color="#d99a4e" />
+          <directionalLight position={[-0.6, -4.2, 2.6]} intensity={0.7} color="#d99a4e" />
 
+          {quality === "high" && <AreaKey />}
           {quality === "high" && <Shafts />}
           <Fish quality={quality} geometry={geometry} ready={ready} compact={compact} side={side} />
           {quality === "high" && <GhostFish geometry={geometry} ready={ready} />}
           {quality === "high" && <Dust />}
+
+
         </Canvas>
       )}
     </div>

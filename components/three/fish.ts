@@ -327,6 +327,8 @@ export function applySwim(
        uniform float uAmp;
        varying vec3 vMabWorld;
        varying vec3 vMabNormal;
+       varying vec3 vMabPos;
+       varying vec3 vMabTangent;
        float mabWave(float x, out float slope){
          float tt  = clamp((x + ${halfLen}) / ${FISH_LENGTH.toFixed(3)}, 0.0, 1.0);
          float amp = pow(1.0 - tt, 1.75) * uAmp;
@@ -355,7 +357,55 @@ export function applySwim(
        transformed.z += mabWave(position.x, mabSlopeP);
        transformed.y += sin(uTime * 1.05 + position.x * 0.7) * 0.014;
        vMabWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;
-       vMabNormal = objectNormal;`,
+       vMabNormal = objectNormal;
+       vMabPos = position;
+       // Head-to-tail axis in view space. The scale rows run along it, and the
+       // fragment stage orthogonalises it against the shaded normal to get a
+       // tangent frame without a uv-derived one.
+       vMabTangent = normalize(normalMatrix * vec3(1.0, 0.0, 0.0));`,
+    );
+
+    /* Scale relief. The body is a smooth remapped sphere, and a perfectly
+       smooth metal surface reads as plastic at any size — the eye expects the
+       highlight to break up. This is an analytic cell pattern in body-space
+       cylindrical coordinates, perturbing the normal only: no map, no uv, no
+       extra texture fetch, and it costs a handful of instructions. */
+    shader.fragmentShader =
+      `varying vec3 vMabPos;
+       varying vec3 vMabTangent;
+      ` + shader.fragmentShader;
+
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <normal_fragment_begin>",
+      `#include <normal_fragment_begin>
+       {
+         // rows around the girth, columns along the length
+         float mabAng = atan(vMabPos.z, vMabPos.y);
+         vec2 mabCell = vec2(vMabPos.x * 15.0, mabAng * 3.2);
+         // stagger alternate rows so the scales interlock instead of gridding
+         mabCell.x += mod(floor(mabCell.y), 2.0) * 0.5;
+         vec2 mabF = fract(mabCell) - 0.5;
+         float mabLen = length(mabF * vec2(1.0, 1.45));
+         /* A smooth dome per scale. The first version used the normalised
+            offset from the cell centre, which is discontinuous at that centre
+            and full strength right up to the rim: on a metal surface, where the
+            normal is the whole appearance, that scattered the reflection so
+            badly the fish went black. sin() is zero at both the centre and the
+            edge, so neighbouring scales meet flush. */
+         float mabDome = sin(clamp(mabLen * 3.4, 0.0, 3.14159));
+         vec2 mabGrad = mabF * mabDome * 0.024;
+         // taper out at the nose and the tail joint, where scales get tiny
+         mabGrad *= smoothstep(1.18, 0.92, abs(vMabPos.x));
+         vec3 mabAxis = vMabTangent - normal * dot(normal, vMabTangent);
+         float mabAxisLen = length(mabAxis);
+         // near the nose and the tail tip the axis is parallel to the normal and
+         // the frame is degenerate; leave those fragments alone
+         if (mabAxisLen > 0.05) {
+           vec3 mabT = mabAxis / mabAxisLen;
+           vec3 mabB = cross(normal, mabT);
+           normal = normalize(normal + mabT * mabGrad.x + mabB * mabGrad.y);
+         }
+       }`,
     );
 
     if (!caustic) return;
@@ -393,7 +443,7 @@ export function applySwim(
        totalEmissiveRadiance += vec3(0.62, 0.78, 0.86) * mabBands * mabUp * uCaustic;`,
     );
   };
-  material.customProgramCacheKey = () => (caustic ? "mab-swim-caustic-v1" : "mab-swim-v1");
+  material.customProgramCacheKey = () => (caustic ? "mab-swim-scales-caustic-v2" : "mab-swim-scales-v2");
   material.needsUpdate = true;
 }
 
@@ -536,6 +586,33 @@ export function makeShaftTexture() {
   ctx.fillStyle = along;
   ctx.fillRect(0, 0, 128, 512);
 
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/**
+ * The glow that sits behind the fish.
+ *
+ * This is bloom by another route. A real bloom pass was tried and removed: on a
+ * transparent canvas with additive light shafts the threshold pass reads raw RGB
+ * behind a low alpha, so the beams — and then the whole hero — smeared to white,
+ * and postprocessing v3 has no selective bloom to exclude them with. Against a
+ * near-black page an additive sprite is visually the same thing for none of the
+ * cost: no HDR target, no mip chain, no second full-screen pass.
+ */
+export function makeGlowTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const ctx = c.getContext("2d");
+  if (!ctx) return null;
+  const rg = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  rg.addColorStop(0, "rgba(255, 226, 170, 0.85)");
+  rg.addColorStop(0.24, "rgba(233, 186, 118, 0.4)");
+  rg.addColorStop(0.55, "rgba(196, 146, 82, 0.13)");
+  rg.addColorStop(1, "rgba(160, 118, 64, 0)");
+  ctx.fillStyle = rg;
+  ctx.fillRect(0, 0, 256, 256);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
