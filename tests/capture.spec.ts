@@ -97,7 +97,9 @@ test.describe("P0.1 — interactive states", () => {
       await waitForStage(page);
       await settle(page);
 
-      await page.getByRole("button", { name: lang === "ar" ? "القائمة" : "Menu" }).click();
+      await page
+        .getByRole("button", { name: lang === "ar" ? "القائمة" : "Menu", exact: true })
+        .click();
       await page.waitForTimeout(1_000);
       await shoot(page, `states/mobile-menu-${lang}`, { fullPage: false });
 
