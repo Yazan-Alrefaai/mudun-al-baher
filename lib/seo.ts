@@ -8,9 +8,23 @@ import { IMAGE_NAMES, image } from "./images";
    name, hours, phone, menu and address in a shape it parses, not prose.
    ============================================================ */
 
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://yazan-alrefaai.github.io"
-).replace(/\/$/, "");
+/**
+ * Normalised through URL, which lowercases the host.
+ *
+ * The deploy workflow builds this from `github.repository_owner`, and that
+ * keeps its capitals: "https://Yazan-Alrefaai.github.io". Next's own
+ * metadataBase lowercases it, so the canonical tag and the sitemap disagreed on
+ * the address of the same page — which is exactly the signal a canonical exists
+ * to prevent splitting.
+ */
+export const SITE_URL = (() => {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yazan-alrefaai.github.io";
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return raw.replace(/\/$/, "");
+  }
+})();
 
 /** Absolute URL for a public asset, base path included. */
 export const absolute = (path: string) => `${SITE_URL}${asset(path)}`;

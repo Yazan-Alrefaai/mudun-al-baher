@@ -59,6 +59,21 @@ test.describe("SEO artefacts", () => {
     expect(await sitemap.text()).toContain("hreflang");
   });
 
+  test("the sitemap and the canonical name the same URL", async ({ page, baseURL }) => {
+    await page.goto("/");
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    const sitemap = await (await page.request.get(`${baseURL}/sitemap.xml`)).text();
+    const loc = sitemap.match(/<loc>([^<]+)<\/loc>/)?.[1];
+
+    /* Not a formality. The workflow builds NEXT_PUBLIC_SITE_URL from
+       github.repository_owner, which keeps its capitals, while Next's
+       metadataBase lowercases the host — so the sitemap advertised
+       Yazan-Alrefaai.github.io while the canonical said yazan-alrefaai, and the
+       two disagreed about the address of the same page. */
+    expect(loc).toBe(canonical);
+    expect(loc).toBe(loc?.toLowerCase());
+  });
+
   test("the social card is a real 1200x630 image", async ({ page, baseURL }) => {
     await page.goto("/");
     const og = await page.locator('meta[property="og:image"]').getAttribute("content");
