@@ -326,3 +326,68 @@
 @media (prefers-reduced-motion: reduce) {
   .grain, .gold-text, .marquee-track, .caustics, .mark-in { animation: none !important; }
 }
+
+/* ------------------------------------------------------------
+   الطباعة — القائمة على ورقة واحدة
+   Print. A guest who prints this wants the menu and the address, not a
+   black page, a 3D canvas and eleven screens of photography. Ink-saving
+   too: a dark theme printed as-is empties a cartridge.
+   ------------------------------------------------------------ */
+@media print {
+  /* everything that is atmosphere rather than information */
+  header, footer, canvas, video,
+  #top, #story, #gallery, .marquee-track, .grain, .vignette,
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  html, body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 11pt;
+    overflow: visible !important;
+  }
+
+  /* the sections worth carrying out of the building */
+  #menu, #visit {
+    display: block !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  #menu *, #visit * {
+    color: #111 !important;
+    background: transparent !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  .display, .display-sm { color: #111 !important; }
+  .leader { background-image: radial-gradient(circle, #999 1px, transparent 1px) !important; }
+
+  /* The tab rail and its one open panel are a screen affordance; printing a
+     sixth of the menu is worse than useless. MenuSection renders the whole
+     card for print instead — see the `print:block` block there. */
+  [role="tablist"], #menu-panel { display: none !important; }
+
+  /* Decoration inside the sections we *do* print: the ghost wordmark behind
+     the menu is 24vw of near-invisible text on screen and a page-filling black
+     letterform once everything is forced to ink. */
+  #menu [aria-hidden="true"], #menu picture, #menu img,
+  #visit picture, #visit img, #visit svg {
+    display: none !important;
+  }
+
+  /* A menu reads as a column, not as a 1340px screen layout. Capping the
+     printed card keeps the leader dots short enough that a price stays beside
+     its dish instead of stranded at the other margin. */
+  .shell { max-width: none !important; padding-inline: 0 !important; }
+  #menu .print\:block { max-width: 150mm; margin-inline: auto; }
+  #menu .section-pad, #visit .section-pad { padding-block: 0 !important; }
+
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; }
+  a[href^="#"]::after, a[href^="tel"]::after { content: none; }
+
+  section { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}

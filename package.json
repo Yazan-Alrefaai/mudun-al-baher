@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "serve:out": "node scripts/static-server.mjs",
-    "images": "node scripts/optimise-images.mjs"
+    "images": "node scripts/optimise-images.mjs",
+    "brand": "node scripts/make-brand-assets.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.6.1",

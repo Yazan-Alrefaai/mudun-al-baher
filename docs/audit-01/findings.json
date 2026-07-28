@@ -3,6 +3,7 @@
   "axe.rest.en": [],
   "axe.mobileMenu": [],
   "axe.lightbox": [],
+  "axe.reserve": [],
   "layout.mobile-390.ar": {
     "scrollWidth": 390,
     "clientWidth": 390,
@@ -67,12 +68,12 @@
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
         "right": -886,
-        "left": -1003
+        "left": -1004
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -1003,
+        "right": -1004,
         "left": -1010
       },
       {
@@ -87,6 +88,7 @@
   },
   "diagnostics.mobile-390.ar": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -108,68 +110,68 @@
       {
         "tag": "div",
         "cls": "marquee-track",
-        "right": 2448,
-        "left": -242
+        "right": 2449,
+        "left": -241
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -58,
-        "left": -242
+        "right": -57,
+        "left": -241
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -64,
-        "left": -242
+        "right": -63,
+        "left": -241
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -58,
-        "left": -64
+        "right": -57,
+        "left": -63
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 137,
-        "left": -58
+        "right": 138,
+        "left": -57
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 130,
-        "left": -58
+        "right": 131,
+        "left": -57
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 434,
-        "left": 285
+        "right": 435,
+        "left": 286
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 428,
-        "left": 285
+        "right": 429,
+        "left": 286
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": 434,
-        "left": 428
+        "right": 435,
+        "left": 429
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 612,
-        "left": 434
+        "right": 613,
+        "left": 435
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 606,
-        "left": 434
+        "right": 607,
+        "left": 435
       }
     ],
     "dir": "ltr",
@@ -177,6 +179,7 @@
   },
   "diagnostics.mobile-390.en": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -198,19 +201,19 @@
       {
         "tag": "div",
         "cls": "marquee-track",
-        "right": -698,
-        "left": -4272
+        "right": -699,
+        "left": -4273
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -698,
+        "right": -699,
         "left": -932
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -698,
+        "right": -699,
         "left": -926
       },
       {
@@ -223,43 +226,43 @@
         "tag": "span",
         "cls": "flex shrink-0 items-center",
         "right": -932,
-        "left": -1213
+        "left": -1214
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
         "right": -932,
-        "left": -1207
+        "left": -1208
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -1207,
-        "left": -1213
+        "right": -1208,
+        "left": -1214
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -1213,
-        "left": -1404
+        "right": -1214,
+        "left": -1405
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -1213,
+        "right": -1214,
         "left": -1398
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
         "right": -1398,
-        "left": -1404
+        "left": -1405
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -1404,
-        "left": -1627
+        "right": -1405,
+        "left": -1628
       }
     ],
     "dir": "rtl",
@@ -267,6 +270,7 @@
   },
   "diagnostics.tablet-768.ar": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -289,37 +293,37 @@
         "tag": "div",
         "cls": "marquee-track",
         "right": 3815,
-        "left": -375
+        "left": -376
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -88,
-        "left": -375
+        "right": -89,
+        "left": -376
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
         "right": -95,
-        "left": -375
+        "left": -376
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -88,
+        "right": -89,
         "left": -95
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 216,
-        "left": -88
+        "right": 215,
+        "left": -89
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 210,
-        "left": -88
+        "right": 209,
+        "left": -89
       },
       {
         "tag": "span",
@@ -330,25 +334,25 @@
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 950,
+        "right": 949,
         "left": 678
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
         "right": 956,
-        "left": 950
+        "left": 949
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 1165,
+        "right": 1164,
         "left": 956
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 1159,
+        "right": 1158,
         "left": 956
       }
     ],
@@ -357,6 +361,7 @@
   },
   "diagnostics.tablet-768.en": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -385,61 +390,61 @@
         "tag": "span",
         "cls": "flex shrink-0 items-center",
         "right": -27,
-        "left": -260
+        "left": -261
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
         "right": -27,
-        "left": -254
+        "left": -255
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -254,
-        "left": -260
+        "right": -255,
+        "left": -261
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -260,
-        "left": -542
+        "right": -261,
+        "left": -543
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -260,
+        "right": -261,
         "left": -536
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
         "right": -536,
-        "left": -542
+        "left": -543
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -542,
+        "right": -543,
         "left": -733
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -542,
-        "left": -726
+        "right": -543,
+        "left": -727
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -726,
+        "right": -727,
         "left": -733
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
         "right": -733,
-        "left": -956
+        "left": -957
       }
     ],
     "dir": "rtl",
@@ -447,6 +452,7 @@
   },
   "diagnostics.laptop-1440.ar": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -480,14 +486,14 @@
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -96,
+        "right": -95,
         "left": -376
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
         "right": -89,
-        "left": -96
+        "left": -95
       },
       {
         "tag": "span",
@@ -537,6 +543,7 @@
   },
   "diagnostics.laptop-1440.en": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -552,74 +559,74 @@
       {
         "tag": "div",
         "cls": "caustics",
-        "right": 2408,
+        "right": 2407,
         "left": -415
       },
       {
         "tag": "div",
         "cls": "marquee-track",
-        "right": 455,
-        "left": -3119
+        "right": 453,
+        "left": -3121
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": 222,
-        "left": -60
+        "right": 220,
+        "left": -62
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": 222,
-        "left": -53
+        "right": 220,
+        "left": -56
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -53,
-        "left": -60
+        "right": -56,
+        "left": -62
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -60,
-        "left": -250
+        "right": -62,
+        "left": -253
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -60,
-        "left": -244
+        "right": -62,
+        "left": -246
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -244,
-        "left": -250
+        "right": -246,
+        "left": -253
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -250,
-        "left": -474
+        "right": -253,
+        "left": -476
       },
       {
         "tag": "span",
         "cls": "display px-9 text-2xl text-cream/65 md:px-14 md:text-[2.4rem]",
-        "right": -250,
-        "left": -467
+        "right": -253,
+        "left": -470
       },
       {
         "tag": "span",
         "cls": "text-[0.5rem] text-brass-500",
-        "right": -467,
-        "left": -474
+        "right": -470,
+        "left": -476
       },
       {
         "tag": "span",
         "cls": "flex shrink-0 items-center",
-        "right": -474,
-        "left": -683
+        "right": -476,
+        "left": -685
       }
     ],
     "dir": "rtl",
@@ -627,6 +634,7 @@
   },
   "diagnostics.desktop-1920.ar": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -717,6 +725,7 @@
   },
   "diagnostics.desktop-1920.en": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -727,7 +736,9 @@
   "focus.mobileMenu.en": "BUTTON",
   "diagnostics.mobileMenu": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -738,6 +749,7 @@
   "focus.afterLightboxClose": "BUTTON",
   "diagnostics.lightbox": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -747,6 +759,7 @@
   "menu.categoryCount": 6,
   "diagnostics.menu": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -755,6 +768,7 @@
   },
   "diagnostics.reducedMotion.ar": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -763,6 +777,7 @@
   },
   "diagnostics.reducedMotion.en": {
     "console": [
+      "[warning] Ignoring Event: localhost",
       "[warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
     ],
     "pageErrors": [],
@@ -770,7 +785,9 @@
     "badResponses": []
   },
   "diagnostics.noWebGL": {
-    "console": [],
+    "console": [
+      "[warning] Ignoring Event: localhost"
+    ],
     "pageErrors": [],
     "requestFailures": [],
     "badResponses": []

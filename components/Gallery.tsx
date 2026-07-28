@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { A11Y, GALLERY } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
@@ -73,7 +74,7 @@ export default function Gallery() {
 
         <ul className="mt-16 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-12">
           {GALLERY.map((shot, i) => (
-            <motion.li
+            <m.li
               key={shot.name}
               className={`group relative overflow-hidden bg-surface-2 ${SPAN[i] ?? "md:col-span-4 aspect-4/3"}`}
               initial={{ opacity: 0, clipPath: "inset(12% 0 12% 0)" }}
@@ -106,14 +107,14 @@ export default function Gallery() {
                   {shot.alt[lang]}
                 </span>
               </p>
-            </motion.li>
+            </m.li>
           ))}
         </ul>
       </div>
 
       <AnimatePresence>
         {open !== null && (
-          <motion.div
+          <m.div
             ref={dialog}
             role="dialog"
             aria-modal="true"
@@ -137,7 +138,7 @@ export default function Gallery() {
               {t("إغلاق", "Close")}
             </button>
 
-            <motion.div
+            <m.div
               key={GALLERY[open].name}
               /* a real box, not display:contents — the scale needs something to
                  transform */
@@ -153,7 +154,7 @@ export default function Gallery() {
                 priority
                 className="max-h-[84vh] max-w-[92vw] object-contain"
               />
-            </motion.div>
+            </m.div>
 
             <div className="absolute inset-x-0 bottom-8 flex items-center justify-center gap-8">
               <button
@@ -187,7 +188,7 @@ export default function Gallery() {
             <span className="micro absolute inset-x-0 top-8 px-32 text-center text-cream/70">
               {GALLERY[open].alt[lang]}
             </span>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

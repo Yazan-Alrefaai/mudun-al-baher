@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { track } from "./analytics";
 import { DOC_TITLE, LANG_ANNOUNCEMENT } from "./content";
 
 export type Lang = "ar" | "en";
@@ -52,6 +53,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
       setLang((l) => {
         const next = l === "ar" ? "en" : "ar";
         setAnnouncement(LANG_ANNOUNCEMENT[next]);
+        track("lang_switch", { to: next });
         return next;
       }),
     [],

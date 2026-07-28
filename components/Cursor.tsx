@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "motion/react";
+import * as m from "motion/react-m";
+import { useMotionValue, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
 
 export default function Cursor() {
@@ -24,8 +25,8 @@ export default function Cursor() {
 
   return (
     <>
-      <motion.div className="cursor-dot" style={{ x, y }} />
-      <motion.div
+      <m.div className="cursor-dot" style={{ x, y }} />
+      <m.div
         className="cursor-ring"
         style={{ x: rx, y: ry }}
         animate={{ scale: hot ? 1.75 : 1, opacity: hot ? 1 : 0.55 }}

@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Aref_Ruqaa, IBM_Plex_Sans_Arabic, Instrument_Serif, Inter } from "next/font/google";
 import ReactDOM from "react-dom";
+import Analytics from "@/components/Analytics";
 import Providers from "@/components/Providers";
 import { asset } from "@/lib/asset";
 import { variant } from "@/lib/images";
+import { restaurantJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 /**
@@ -64,13 +66,33 @@ export const metadata: Metadata = {
   title: "مدن البحر | Mudun Al Baher — مطعم أسماك في دمشق",
   description:
     "مدن البحر — مطعم أسماك ومأكولات بحرية في دمشق، فوق سينما سيتي عند جسر فيكتوريا. صيد طازج يومياً في أجواء دمشقية عريقة.",
+  // One page serving both readings, so both hreflang values point at it. Google
+  // treats a missing x-default as "guess", and it guesses English.
+  alternates: {
+    canonical: asset("/"),
+    languages: { ar: asset("/"), en: asset("/"), "x-default": asset("/") },
+  },
   openGraph: {
     title: "مدن البحر | Mudun Al Baher",
     description: "Historic dining from the sea — fresh seafood in the heart of Damascus.",
-    images: [asset("/images/interior-hall.jpg")],
+    // Pre-rendered at build time by `npm run brand`: a static export cannot run
+    // next/og, which needs a server at request time.
+    images: [{ url: asset("/og.png"), width: 1200, height: 630, alt: "مدن البحر" }],
+    locale: "ar_SY",
+    alternateLocale: "en_GB",
+    siteName: "مدن البحر",
     type: "website",
   },
-  icons: { icon: asset("/images/favicon.png") },
+  twitter: {
+    card: "summary_large_image",
+    title: "مدن البحر | Mudun Al Baher",
+    images: [asset("/og.png")],
+  },
+  icons: {
+    icon: asset("/images/favicon.png"),
+    apple: asset("/icons/apple-touch-icon.png"),
+  },
+  manifest: asset("/manifest.webmanifest"),
 };
 
 export const viewport: Viewport = {
@@ -90,7 +112,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl" className={fontVars}>
       <body>
+        {/* Hours, phone, address and the whole menu in the shape Google parses.
+            Rendered from lib/content.ts, so the client editing his copy edits
+            his structured data too. */}
+        <script
+          type="application/ld+json"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd()) }}
+        />
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );

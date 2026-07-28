@@ -30,6 +30,15 @@ export const RESTAURANT = {
   whatsapp: "963993315546",
   whatsappMsg: "مرحباً، أود حجز طاولة في مدن البحر",
   instagram: "https://www.instagram.com/mudun_albaher",
+  /**
+   * ⚠ A search query, not a pin.
+   *
+   * The right value is the restaurant's Google Business Profile link — the one
+   * that opens *his* listing with the reviews, photos and "Directions" button,
+   * rather than a search that may surface a competitor first. Ask him to share
+   * it from the Google Maps app (Share → Copy link) and paste it here; the
+   * `maps.app.goo.gl/...` form is fine.
+   */
   maps: "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AF%D9%86+%D8%A7%D9%84%D8%A8%D8%AD%D8%B1+%D8%AF%D9%85%D8%B4%D9%82",
   address: {
     ar: "دمشق، جسر فيكتوريا — فوق سينما سيتي",
@@ -40,25 +49,93 @@ export const RESTAURANT = {
     ar: "يومياً · ١٢:٠٠ ظهراً — ١٢:٠٠ منتصف الليل",
     en: "Daily · 12:00 noon — midnight",
   },
-  /** 24h clock, Damascus time. closeHour may pass 24 (e.g. 26 = 2am). */
+  /**
+   * Default hours, 24h Damascus clock. `closeHour` may pass 24 (26 = 2am).
+   *
+   * ⚠ These are a guess and must be confirmed before the site is shown to
+   * anyone as final — see §6 of the handoff.
+   */
   openHour: 12,
   closeHour: 24,
 };
 
-/** Is the kitchen open right now, in Damascus time? */
-export function isOpenNow(): boolean {
+/**
+ * أوقات العمل حسب اليوم / per-day hours.
+ *
+ * 0 = Sunday. A day set to `null` is a closing day. Every day currently repeats
+ * the default because the real week is one of the things the owner still owes
+ * us — but the shape is here, so changing Friday is one line rather than a
+ * refactor.
+ */
+export type DayHours = { open: number; close: number } | null;
+
+export const WEEK: DayHours[] = Array.from({ length: 7 }, () => ({
+  open: RESTAURANT.openHour,
+  close: RESTAURANT.closeHour,
+}));
+
+/**
+ * رمضان / Ramadan.
+ *
+ * The month moves ~11 days earlier each year, so this is a plain date window
+ * the owner updates once a year rather than a lunar calculation nobody can
+ * check. During it the kitchen opens at iftar instead of noon.
+ *
+ * `from`/`to` are inclusive ISO dates. Set to null to disable.
+ */
+export const RAMADAN: { from: string; to: string; open: number; close: number } | null = null;
+
+/**
+ * The hours in force on a given Damascus date: Ramadan first, then the weekday.
+ */
+export function hoursOn(isoDate: string, weekday: number): DayHours {
+  if (RAMADAN && isoDate >= RAMADAN.from && isoDate <= RAMADAN.to) {
+    return { open: RAMADAN.open, close: RAMADAN.close };
+  }
+  return WEEK[weekday] ?? null;
+}
+
+/**
+ * Is the kitchen open right now, in Damascus time?
+ *
+ * Past midnight belongs to the *previous* day's sitting: at 01:00 with a 02:00
+ * close, the day that matters is yesterday. Checking today's row instead made
+ * the chip read "closed" for the two busiest hours of the night.
+ */
+export function isOpenNow(now = new Date()): boolean {
   try {
-    const hour = Number(
-      new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Damascus",
-        hour: "numeric",
-        hour12: false,
-      }).format(new Date()),
-    );
-    const { openHour, closeHour } = RESTAURANT;
-    return closeHour > 24
-      ? hour >= openHour || hour < closeHour - 24
-      : hour >= openHour && hour < closeHour;
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Damascus",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      weekday: "short",
+    }).formatToParts(now);
+    const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+    const date = `${get("year")}-${get("month")}-${get("day")}`;
+    const hour = Number(get("hour")) % 24;
+    const weekday = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+
+    const today = hoursOn(date, weekday);
+    if (today && hour >= today.open && (today.close <= 24 ? hour < today.close : true)) return true;
+
+    // the tail of yesterday's sitting, for kitchens that close after midnight
+    const yesterday = new Date(now.getTime() - 24 * 3600 * 1000);
+    const yParts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Damascus",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      weekday: "short",
+    }).formatToParts(yesterday);
+    const yGet = (type: string) => yParts.find((p) => p.type === type)?.value ?? "";
+    const yDate = `${yGet("year")}-${yGet("month")}-${yGet("day")}`;
+    const yWeekday = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(yGet("weekday"));
+    const last = hoursOn(yDate, yWeekday);
+    return Boolean(last && last.close > 24 && hour < last.close - 24);
   } catch {
     return true;
   }
@@ -304,6 +381,49 @@ export const A11Y: Record<string, Bi> = {
   gallery: { ar: "معرض الصور", en: "Image gallery" },
   openImage: { ar: "تكبير الصورة", en: "Enlarge image" },
   closeGallery: { ar: "إغلاق المعرض", en: "Close gallery" },
+  closeReserve: { ar: "إغلاق نموذج الحجز", en: "Close the booking form" },
+};
+
+/* ------------------------------------------------------------
+   نموذج الحجز عبر واتساب
+   The WhatsApp booking composer.
+   ------------------------------------------------------------ */
+export const RESERVE: Record<string, Bi> = {
+  title: { ar: "احجز طاولتك", en: "Book your table" },
+  lede: {
+    ar: "اختر الموعد وعدد الأشخاص، وسنفتح واتساب برسالة جاهزة.",
+    en: "Pick a time and a party size — we will open WhatsApp with the message ready.",
+  },
+  date: { ar: "التاريخ", en: "Date" },
+  time: { ar: "الوقت", en: "Time" },
+  party: { ar: "عدد الأشخاص", en: "Party size" },
+  name: { ar: "الاسم (اختياري)", en: "Name (optional)" },
+  note: { ar: "ملاحظة (اختياري)", en: "Note (optional)" },
+  notePlaceholder: {
+    ar: "طاولة قرب النافذة، مناسبة خاصة…",
+    en: "Table by the window, special occasion…",
+  },
+  preview: { ar: "الرسالة التي ستُرسل", en: "The message you will send" },
+  submit: { ar: "إرسال عبر واتساب", en: "Send on WhatsApp" },
+  or: { ar: "أو اتصل بنا", en: "or call us" },
+  /** Shown when every slot for the chosen day is already behind us. */
+  closedToday: {
+    ar: "انتهت مواعيد اليوم — اختر يوماً آخر.",
+    en: "Today's sittings have passed — pick another day.",
+  },
+  guest: { ar: "شخص", en: "guest" },
+  guests: { ar: "أشخاص", en: "guests" },
+  guestsPlus: { ar: "أكثر من ١٢", en: "more than 12" },
+};
+
+/** صفحة غير موجودة / the 404. */
+export const NOT_FOUND: Record<string, Bi> = {
+  title: { ar: "هذه الصفحة ليست هنا", en: "This page isn't here" },
+  body: {
+    ar: "ربما تغيّر الرابط، أو أن الصفحة لم تعد موجودة. المطعم في مكانه — تفضّل بالعودة إلى الصفحة الرئيسية.",
+    en: "The link may have changed, or the page is gone. The restaurant is still here — head back to the home page.",
+  },
+  home: { ar: "العودة إلى الرئيسية", en: "Back to the home page" },
 };
 
 /** Announced politely when the visitor switches language. */

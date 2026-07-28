@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { useRef, useState } from "react";
 import { A11Y, MENU } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
@@ -92,7 +93,7 @@ export default function MenuSection() {
               </span>
               <span className="text-[1.05rem]">{cat.name[lang]}</span>
               {i === active && (
-                <motion.span
+                <m.span
                   layoutId="menu-underline"
                   /* sits on the button, not on the rail's bottom border: the
                      rail wraps to three rows on mobile and the old offset put
@@ -106,7 +107,7 @@ export default function MenuSection() {
         </div>
 
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={active}
             id="menu-panel"
             role="tabpanel"
@@ -123,7 +124,7 @@ export default function MenuSection() {
 
             <div className="grid gap-x-24 md:grid-cols-2">
               {category.items.map((dish, i) => (
-                <motion.article
+                <m.article
                   key={dish.name.en}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -157,11 +158,38 @@ export default function MenuSection() {
                       {dish.desc[lang]}
                     </p>
                   )}
-                </motion.article>
+                </m.article>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
+
+        {/* The whole card, for paper only. On screen the tabs are the better
+            interface; printed, one category out of six is a torn-out page. */}
+        <div className="hidden print:block">
+          {MENU.map((cat) => (
+            <section key={cat.name.en} className="mt-8">
+              <h3 className="display-sm text-[1.5rem]">{cat.name[lang]}</h3>
+              {cat.note && <p className="micro mt-1">{cat.note[lang]}</p>}
+              <ul className="mt-3 list-none p-0">
+                {cat.items.map((dish) => (
+                  <li key={dish.name.en} className="flex items-baseline py-1">
+                    <span>
+                      {dish.name[lang]}
+                      {dish.star && " ✦"}
+                    </span>
+                    {dish.price?.[lang] && (
+                      <>
+                        <span className="leader" />
+                        <span className="shrink-0">{dish.price[lang]}</span>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
 
         <Reveal>
           <p className="micro mt-14 text-faint">

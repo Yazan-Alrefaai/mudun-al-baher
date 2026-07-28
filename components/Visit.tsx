@@ -1,9 +1,11 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
+import * as m from "motion/react-m";
+import { useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { EVENTS, RESTAURANT, waLink } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
+import { openReserve } from "@/lib/reserve";
 import Picture from "./ui/Picture";
 import { Magnetic, Reveal, SectionHead, SplitWords } from "./ui/Reveal";
 import OpenNow from "./ui/OpenNow";
@@ -42,7 +44,7 @@ export default function Visit() {
     /* `isolate` is required: without a stacking context here the -z-10 backdrop
        falls into the root's negative layer and paints behind body's background. */
     <section id="visit" ref={ref} className="section-pad relative isolate overflow-hidden">
-      <motion.div className="absolute inset-0 -z-10" style={{ y: bgY }}>
+      <m.div className="absolute inset-0 -z-10" style={{ y: bgY }}>
         <Picture
           name="tables-window"
           alt=""
@@ -51,7 +53,7 @@ export default function Visit() {
         />
         <div className="absolute inset-0 bg-linear-to-b from-ink via-ink/88 to-ink" />
         <div className="absolute inset-0 bg-sea-900/30 mix-blend-color" />
-      </motion.div>
+      </m.div>
 
       <div className="shell">
         <div className="grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
@@ -84,17 +86,16 @@ export default function Visit() {
             <Reveal delay={0.26}>
               <div className="mt-11 flex flex-wrap items-center gap-5">
                 <Magnetic>
-                  <a
-                    href={waLink()}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={openReserve}
                     className="btn btn-solid micro px-9 py-4"
                   >
                     <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
                       <path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-1.9-.2-4-1.9-2.1-1.8-2.7-3.4-2.9-3.9-.1-.5.3-1.5.8-1.9.2-.2.4-.2.6-.2h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.1-.2.3-.1.5.2.4.7 1.2 1.4 1.8.9.8 1.6 1 1.9 1.1.2.1.4 0 .5-.1l.6-.7c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .1 0 .5-.1.7Z" />
                     </svg>
                     {t("احجز على واتساب", "Book on WhatsApp")}
-                  </a>
+                  </button>
                 </Magnetic>
 
                 <Magnetic strength={0.18}>

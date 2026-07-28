@@ -8,7 +8,7 @@ export default function Marquee() {
   const row = [...MARQUEE, ...MARQUEE];
 
   return (
-    <div className="relative overflow-hidden border-y border-line bg-surface-1 py-7">
+    <div data-print="hide" className="relative overflow-hidden border-y border-line bg-surface-1 py-7">
       <div className="marquee-track">
         {row.map((item, i) => (
           <span key={i} className="flex shrink-0 items-center">
