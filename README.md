@@ -116,3 +116,15 @@ out/            static build, ready to deploy
 
 The opening is driven by one signal so the curtain, the words and the fish stay
 in step. Everything stops for `prefers-reduced-motion`.
+
+---
+
+## الترخيص / Licence
+
+الشيفرة مرخّصة تحت MIT — انظر [LICENSE](LICENSE).
+Source code is MIT-licensed — see [LICENSE](LICENSE).
+
+الرخصة تغطي الشيفرة فقط. اسم «مدن البحر» وشعاره والصور والنصوص في `lib/content.ts`
+ملك المطعم وليست مشمولة بالرخصة.
+The licence covers the code only. The «مدن البحر» name, logo, photography and the
+copy in `lib/content.ts` belong to the restaurant and are not licensed for reuse.
